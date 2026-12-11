@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 3.9
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.0
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -22,7 +22,11 @@ manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
 
-NOVEDADES DE LA VERSIÓN 3.9
+NOVEDADES DE LA VERSIÓN 4.0
+- Zapatas de lindero: marque en Proyecto > Suelo de cimentación los lados donde la zapata no puede
+  salir del terreno. El programa las hace excéntricas, con su viga de conexión, y las lleva a la
+  planta, los planos, el metrado y las verificaciones.
+- Vigas de cimentación: la sección crece hasta que las barras corridas quepan en su ancho.
 - Nuevo proyecto de ejemplo: vivienda de 3 pisos entre medianeras (lote de 8 x 15 m), con retiro en el
   tercer piso, en dos versiones: como está en el plano de arquitectura y con placas (cumple).
   Están en la pestaña Proyecto > Proyectos de ejemplo.

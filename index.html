@@ -601,6 +601,9 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 /* v3.9 · proyectos de ejemplo en la pestaña Proyecto */
 .ejs{display:flex;flex-wrap:wrap;gap:8px}.ejs .btn{flex:1 1 220px;justify-content:center;text-align:center}.bkp .mb{flex-wrap:wrap}
 
+/* v4.0 · linderos */
+.lnd{display:flex;flex-wrap:wrap;gap:6px 18px}
+
 </style>
 </head>
 <body>
@@ -618,7 +621,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v3.9 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.0 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -750,7 +753,7 @@ function defaultProject() {
     alc: { losa: true, vigas: true, cols: true, placas: true, zap: true, vcim: true },
     cargas: { uso: 'Viviendas', acab: 100, tab: 150, acabT: 100, cv: 200, cvt: 100, perim: 0, parapeto: 0 },
     sismo: { zona: 2, perfil: 'S2', vs30: 0, Sman: 1.2, Ts: 0, cat: 'C', sisX: 'dual', sisY: 'dual', ctX: 0, ctY: 0, metodo: 'modal', Tsel: 'ct', t085: false, auto: true, irrA: {}, irrP: {} },
-    suelo: { qadm: 2.5, df: 1.5, gm: 1.8, sc: 200, hzmin: 60 },
+    suelo: { qadm: 2.5, df: 1.5, gm: 1.8, sc: 200, hzmin: 60, lind: { izq: false, der: false, fre: false, fon: false, dist: 0 } },
     esc: { on: true, ancho: 1.2, paso: 25, cp: 17.5, desc: 1.2, t: 17, cv: 0, acab: 100, apoyo: 'ss', pisos: 0 },
     etabs: { Tx: 0, Ty: 0, P: 0, Vx: 0, Vy: 0, Vdx: 0, Vdy: 0, drx: 0, dry: 0 },
     costo: { gg: 10, util: 10, igv: 18, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46 } },
@@ -781,7 +784,7 @@ function exampleCasa(comoPlano) { const P = defaultProject(); P.sistema = 'CA';
   P.geo.np = 3; P.geo.h1 = 3.0; P.geo.ht = 2.8; P.geo.forma = 'rect'; Object.assign(P.geo.par, { lx: [2.6, 5.0], ly: [3.6, 3.6, 3.25], off: [], ret: { desde: 3, off: ['0,0', '1,0'] } });
   P.sec.colE = { b: 40, h: 25 }; P.sec.colB = { b: 40, h: 25 }; P.sec.colI = { b: 40, h: 25 }; P.sec.vx = { b: 25, h: 40 }; P.sec.vy = { b: 25, h: 40 }; Object.assign(P.sec.losa, { tipo: 'alig', h: 20, dir: 'Y' });
   P.placas = [{ nudo: '1B', ang: 90, L: 1.5, t: 25, desde: 1, hasta: 99 }, { nudo: '3B', ang: 90, L: 1.5, t: 25, desde: 1, hasta: 99 }]; Object.assign(P.cargas, { uso: 'Viviendas', cv: 200, cvt: 100, acab: 100, acabT: 100, tab: 150, perim: 680, parapeto: 285 });
-  Object.assign(P.sismo, { zona: 2, perfil: 'S2', cat: 'C', sisX: 'porticos', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 1.5, df: 1.2 });
+  Object.assign(P.sismo, { zona: 2, perfil: 'S2', cat: 'C', sisX: 'porticos', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 1.5, df: 1.2 }); Object.assign(P.suelo.lind, { izq: true, der: true });   // vivienda entre medianeras: los ejes 1 y 3 están sobre el lindero
   Object.assign(P.esc, { on: true, ancho: 1.0, paso: 25, cp: 17.5, desc: 1.0, t: 15, apoyo: 'ss' });
   if (comoPlano) { P.placas = []; P.sismo.sisY = 'porticos'; P.proy.nombre = 'Vivienda de 3 pisos · lote 8 × 15 m (como está en arquitectura)'; }   // tal como está en la imagen: solo las 12 columnas de 40 × 25
   return P; }
@@ -1675,6 +1678,8 @@ function pickBars(need, cont, b, opts = ['1/2"', '5/8"', '3/4"', '1"']) {      /
   const ok = c.filter(o => o.As >= need), o = ok.find(fits) || ok[0] || c[c.length - 1];
   return { txt: `${o.k} ø ${o.dia}`, As: o.As, n: o.k, dia: o.dia, capas2: !fits(o), short: o.As < need };
 }
+/* ¿hay una combinación de 2 a 4 barras corridas que quepa en el ancho b y cubra el acero pedido? */
+function contFits(need, b) { for (const k of [2, 3, 4]) for (const dia of ['5/8"', '3/4"', '1"']) if (k * BAR[dia].a >= need && (k === 2 || b >= 30 + (k - 3) * 10)) return true; return false; }
 function pickCont(need, b) {
   for (const k of [2, 3, 4]) for (const dia of ['5/8"', '3/4"', '1"']) if (k * BAR[dia].a >= need && (k === 2 || b >= 30 + (k - 3) * 10)) return { n: k, dia, As: k * BAR[dia].a, txt: `${k} ø ${dia}` };
   return { n: 4, dia: '1"', As: 4 * 5.1, txt: '4 ø 1"' };
@@ -1880,15 +1885,16 @@ function designCA(R) {
     if (st.length) cols.push({ a, i: a, j: 0, v: st[0].v, id: 'C-' + p.name, st, dc: Math.max(...st.map(q => q.dc)), ok: st.every(q => q.ok && q.okV) });
   }
   /* cimentación: vigas de cimentación (si se eligen), zapatas de columnas y zapatas de placas */
-  let ties = null;
+  let ties = null, edge = null;
   if (on('zap')) {
     if (on('vcim') && R.geo.beams.length) { ties = designTieBeams(R, cols); const nd = R.nodes; ties.dir = nd.map(p => { const v = R.vert[p.a]; let d1 = false, d2 = false; for (const q of ties.list) if (q.i === p.a || q.j === p.a) { const cs = (nd[q.j].x - nd[q.i].x) / q.L, sn = (nd[q.j].y - nd[q.i].y) / q.L; if (Math.abs(cs * v.s1[0] + sn * v.s1[1]) > 0.7) d1 = true; if (Math.abs(cs * v.s2[0] + sn * v.s2[1]) > 0.7) d2 = true; } return { d1, d2 }; }); }
     for (const c of cols) if (R.vert[c.a].kind === 'C') foots.push(designFooting(R, c.a, c.st[0], ties ? ties.dir[c.a] : null));
+    edge = edgeFootings(R, foots, ties); if (edge.n && ties) { const dir = ties.dir; ties = designTieBeams(R, cols, edge.extra); ties.dir = dir; }
     combineFootings(R, foots, ties);
     for (const w of walls) if (w.k0 === 0) wfoots.push(designWallFooting(R, w, foots));
   }
   const slab = designSlab(R); slab.def = slabDeflection(R, slab); const stair = designStair(R);
-  return { beams, cols, walls, slab, foots, wfoots, ties, stair, alc: { esc: !!stair, losa: on('losa'), vigas: on('vigas'), cols: on('cols'), placas: on('placas'), zap: on('zap'), vcim: on('zap') && on('vcim') } };
+  return { beams, cols, walls, slab, foots, wfoots, ties, stair, edge, alc: { esc: !!stair, losa: on('losa'), vigas: on('vigas'), cols: on('cols'), placas: on('placas'), zap: on('zap'), vcim: on('zap') && on('vcim') } };
 }
 
 /* ===== E.060 · Deflexiones (9.6.2) y cimentación completa: vigas de cimentación y zapatas de placas ===== */
@@ -1933,7 +1939,7 @@ function beamDeflection(bd, R) {
 }
 
 /* Vigas de cimentación (E.030 Art. 65; E.060 Cap. 15 y 21): toman los momentos de la base de las columnas y amarran las zapatas */
-function designTieBeams(R, colsDes) {
+function designTieBeams(R, colsDes, extra) {
   const P = R.P, fc = P.mat.fc, fy = P.mat.fy, nd = R.nodes, up5 = v => Math.ceil(v / 5 - 1e-6) * 5, act = {}, isCol = a => R.vert[a].kind === 'C';
   for (const p of nd) act[p.a] = colActions(R, p.a, 0);
   const Mnode = (a, cs, sn) => {                       // momento de diseño en la base del nudo a, en el plano de la viga (cs, sn)
@@ -1946,11 +1952,11 @@ function designTieBeams(R, colsDes) {
   /* cada columna reparte su momento entre las vigas de cimentación que llegan a ella en proporción a su alineación con ese plano */
   const share = (a, b) => { const cs = (nd[b.j].x - nd[b.i].x) / b.L, sn = (nd[b.j].y - nd[b.i].y) / b.L; let s = 0; for (const o of bm) if (o.i === a || o.j === a) { const c2 = (nd[o.j].x - nd[o.i].x) / o.L, s2 = (nd[o.j].y - nd[o.i].y) / o.L; s += Math.abs(cs * c2 + sn * s2) > 0.7 ? 1 : 0; } return isCol(a) ? Mnode(a, cs, sn) / Math.max(1, s) : 0; };
   const calc = (b, hFix, bFix) => {
-    const Mi = share(b.i, b), Mj = share(b.j, b), Mu = Math.max(Mi, Mj), ln = Math.max(0.5, b.L - 0.6), Vu = (Mi + Mj) / ln, Tu = 0.10 * Math.max(Pu(b.i), Pu(b.j));
+    const ex = extra ? extra[b.i + '-' + b.j] || extra[b.j + '-' + b.i] : null, Mi = share(b.i, b), Mj = share(b.j, b), Mu = Math.max(Mi, Mj) + (ex ? ex.M : 0), ln = Math.max(0.5, b.L - 0.6), Vu = (Mi + Mj) / ln + (ex ? ex.V : 0), Tu = 0.10 * Math.max(Pu(b.i), Pu(b.j));
     let h = hFix || Math.max(40, up5(b.L * 100 / 10)), bb = bFix || Math.max(25, Math.min(30, up5(h / 2))), d, r, As, Amin, Amax, fit = false;
-    for (; h <= 150; h += 5) { d = h - 7; r = E060.flexAs(Mu, bb, d, fc, fy); Amin = E060.AsMin(bb, d, fc, fy); Amax = 0.75 * E060.rhoB(fc, fy) * bb * d; As = Math.max(r.As, Amin) + Tu * 1000 / (0.9 * fy) / 2; fit = r.ok && As <= Amax && Vu <= 0.85 * (0.53 + 2.1) * Math.sqrt(fc) * bb * d / 1000; if (fit || hFix) break; bb = Math.max(bb, Math.min(40, up5(h / 2.2))); }
+    for (; h <= 150; h += 5) { d = h - 7; r = E060.flexAs(Mu, bb, d, fc, fy); Amin = E060.AsMin(bb, d, fc, fy); Amax = 0.75 * E060.rhoB(fc, fy) * bb * d; As = Math.max(r.As, Amin) + Tu * 1000 / (0.9 * fy) / 2; fit = r.ok && As <= Amax && Vu <= 0.85 * (0.53 + 2.1) * Math.sqrt(fc) * bb * d / 1000 && contFits(As, bb); if (fit || hFix) break; bb = Math.max(bb, Math.min(40, up5(h / 2.2))); }
     const bars = pickCont(As, bb), Vc = 0.53 * Math.sqrt(fc) * bb * d / 1000, Vs = Math.max(0, Vu / 0.85 - Vc), s = Vs > 0 ? Math.min(2 * 0.71 * fy * d / (Vs * 1000), d / 2, 30) : Math.min(d / 2, 30), sr = roundS(s, [30, 25, 20, 17.5, 15, 12.5, 10, 7.5]);
-    return { b, id: `VC-${nd[b.i].name}/${nd[b.j].name}`, i: b.i, j: b.j, L: b.L, Mu, Vu, Tu, bb, h, d, As, Amin, bars, txt: bars.txt, est: `[] ø 3/8" @ ${fmtS(sr)} m`, phiMn: 0.9 * E060.Mn(bars.As, bb, d, fc, fy), dc: As / Math.max(bars.As, 1e-9), ok: fit && bars.As >= As - 1e-6 };
+    return { b, strap: ex || null, id: `VC-${nd[b.i].name}/${nd[b.j].name}`, i: b.i, j: b.j, L: b.L, Mu, Vu, Tu, bb, h, d, As, Amin, bars, txt: bars.txt, est: `[] ø 3/8" @ ${fmtS(sr)} m`, phiMn: 0.9 * E060.Mn(bars.As, bb, d, fc, fy), dc: As / Math.max(bars.As, 1e-9), ok: fit && bars.As >= As - 1e-6 };
   };
   /* una sola sección para todas (la mayor que resulte), como se construye en obra; el acero de cada una se calcula con esa sección */
   const pre = bm.map(b => calc(b)), hT = Math.max(...pre.map(q => q.h)), bT = Math.max(...pre.map(q => q.bb)), list = bm.map(b => calc(b, hT, bT)), gov = list.reduce((a, q) => (q.As > a.As ? q : a), list[0]);
@@ -2029,7 +2035,7 @@ function designCombined(R, f1, f2) {
 function combineFootings(R, foots, ties) {
   const made = []; let guard = 0;
   for (;;) { let hit = null; if (guard++ > 40) break;
-    for (let p = 0; p < foots.length && !hit; p++) for (let q = p + 1; q < foots.length; q++) { const f = foots[p], g = foots[q]; if (f.comb || g.comb) continue; if (Math.abs(g.v.x - f.v.x) < (f.Bx + g.Bx) / 2 + 0.05 && Math.abs(g.v.y - f.v.y) < (f.By + g.By) / 2 + 0.05 && (Math.abs(f.v.x - g.v.x) < 0.05 || Math.abs(f.v.y - g.v.y) < 0.05)) { hit = [p, q]; break; } }
+    for (let p = 0; p < foots.length && !hit; p++) for (let q = p + 1; q < foots.length; q++) { const f = foots[p], g = foots[q]; if (f.comb || g.comb || f.edge || g.edge) continue; if (Math.abs(g.v.x - f.v.x) < (f.Bx + g.Bx) / 2 + 0.05 && Math.abs(g.v.y - f.v.y) < (f.By + g.By) / 2 + 0.05 && (Math.abs(f.v.x - g.v.x) < 0.05 || Math.abs(f.v.y - g.v.y) < 0.05)) { hit = [p, q]; break; } }
     if (!hit) break; const c = designCombined(R, foots[hit[0]], foots[hit[1]]); foots.splice(hit[1], 1); foots.splice(hit[0], 1, c); made.push(c);
     if (ties && ties.list) { const pr = c.comb.cols.map(o => o.a); ties.list = ties.list.filter(t => !(pr.includes(t.i) && pr.includes(t.j))); } }
   return made;
@@ -2050,6 +2056,55 @@ function drawCombFooting(f, R) {
   for (let i = 0; i < nt; i++) g += S.circle(sx + 12 + i * (Lp - 24) / Math.max(1, nt - 1), yB - 11.5, 1.8, 'bar');
   g += S.dimV(yT, yB, sx + Lp + 26, nf(f.hz, 2)) + S.text(sx - 14, yB + 48, `Pu de diseño: ${c.cols.map(q => `${q.name} = ${nf(q.Ru, 0)} t`).join(' · ')}`, 'tk', 'start') + S.text(sx - 14, yB + 61, `M− entre columnas ${nf(c.Mneg, 1)} t·m · M+ en los volados ${nf(Math.max(c.M1, c.M2), 1)} t·m`, 'tk', 'start') + S.text(sx - 14, yB + 74, `Df = ${nf(su.df, 2)} m · recubrimiento 7.5 cm · presión última ${nf(f.su, 1)} t/m²`, 'tk', 'start');
   return S.svg(W, H, g, `Zapata combinada ${f.id}`, 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
+}
+/* ===== zapatas de lindero: excéntricas (no cruzan el límite de propiedad), con viga de conexión hacia la columna interior ===== */
+function edgeFootings(R, foots, ties) {
+  const P = R.P, su = P.suelo, ld = su.lind || {}, nd = R.nodes, fc = P.mat.fc, fy = P.mat.fy, sq = Math.sqrt(fc), out = { n: 0, extra: {}, sin: [] };
+  if (!(ld.izq || ld.der || ld.fre || ld.fon)) return out;
+  const xs = nd.map(p => p.x), ys = nd.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), up = v => Math.ceil(v * 20 - 1e-9) / 20;
+  const qn = su.qadm * 10 - su.gm * su.df - su.sc / 1000, qns = 1.3 * su.qadm * 10 - su.gm * su.df - su.sc / 1000;
+  for (let q = 0; q < foots.length; q++) { const f = foots[q], p = nd[f.a], v = f.v;
+    const side = ld.izq && Math.abs(p.x - x0) < 0.05 ? 'izq' : ld.der && Math.abs(p.x - x1) < 0.05 ? 'der' : ld.fre && Math.abs(p.y - y0) < 0.05 ? 'fre' : ld.fon && Math.abs(p.y - y1) < 0.05 ? 'fon' : ''; if (!side) continue;
+    const alX = side === 'izq' || side === 'der', sg = side === 'izq' || side === 'fre' ? 1 : -1, cp = alX ? v.bx : v.by, cs = alX ? v.by : v.bx, c = +ld.dist > 0 ? +ld.dist : cp / 2;
+    /* viga de conexión: la viga de cimentación que sale de la columna hacia adentro, perpendicular al lindero */
+    let tb = null; if (ties) for (const t of ties.list) { if (t.i !== f.a && t.j !== f.a) continue; const o = nd[t.i === f.a ? t.j : t.i], dx = o.x - p.x, dy = o.y - p.y, along = (alX ? dx : dy) * sg, perp = Math.abs(alX ? dy : dx); if (along > 0.5 && perp < 0.3 * along && (!tb || t.L < tb.L)) tb = t; }
+    if (!tb) { out.sin.push(f.id); continue; }
+    const A = colActions(R, f.a, 0), Sm = Math.max(Math.abs(A.SX.P), Math.abs(A.SY.P)), Ps = A.D.P + A.L.P, Pe = Ps + 0.8 * Sm, Pu = Math.max(1.4 * A.D.P + 1.7 * A.L.P, 1.25 * Ps + Sm), gov = 1.4 * A.D.P + 1.7 * A.L.P >= 1.25 * Ps + Sm ? '1.4CM + 1.7CV' : '1.25(CM+CV) + S', L = tb.L;
+    let T, S, e, okG = false; for (T = up(Math.max(0.8, c + cp / 2 + 0.25)); T <= 4; T = +(T + 0.05).toFixed(2)) { e = T / 2 - c; if (e <= 0.02 || e >= 0.4 * L) break; S = Math.max(up(Math.max(Ps * L / (L - e) / qn, Pe * L / (L - e) / qns) / T), up(cs + 0.4)); if (S <= 2 * T + 1e-9) { okG = true; break; } }
+    if (!okG) { out.sin.push(f.id); continue; }
+    const k = L / (L - e), qu = Pu * k / (T * S), lv = (S - cs) / 2, lt = T - (c + cp / 2); let hz = Math.max(f.hz, (su.hzmin || 60) / 100), d, pun, cS, cT;
+    for (; hz <= 2; hz = +(hz + 0.1).toFixed(2)) { d = hz - 0.1; const dc = d * 100, b1 = Math.min(T, c + cp / 2 + d / 2), b2 = Math.min(S, cs + d), bo = (2 * b1 + b2) * 100, bc = Math.max(cp, cs) / Math.min(cp, cs);
+      pun = { Vu: Math.max(0, Pu * k - qu * b1 * b2), phiVn: 0.85 * Math.min(0.53 * (1 + 2 / bc), 0.27 * (30 * dc / bo + 2), 1.06) * sq * bo * dc / 1000, bo };
+      cS = { Vu: qu * T * Math.max(0, lv - d), phiVn: 0.85 * 0.53 * sq * T * 100 * dc / 1000 }; cT = { Vu: qu * S * Math.max(0, lt - d), phiVn: 0.85 * 0.53 * sq * S * 100 * dc / 1000 };
+      if (pun.Vu <= pun.phiVn && cS.Vu <= cS.phiVn && cT.Vu <= cT.phiVn && dc >= f.ldc) break; }
+    const pk = (Mu, Bw) => { const r = E060.flexAs(Mu, Bw * 100, d * 100, fc, fy), req = Math.max(r.As, 0.0018 * Bw * 100 * hz * 100); let dia = '5/8"', sp = BAR[dia].a * Bw * 100 / req; if (sp > 25) { dia = '1/2"'; sp = BAR[dia].a * Bw * 100 / req; } else if (sp < 10) { dia = '3/4"'; sp = BAR[dia].a * Bw * 100 / req; if (sp < 10) { dia = '1"'; sp = BAR[dia].a * Bw * 100 / req; } }
+      sp = roundS(Math.min(sp, 30), [30, 25, 22.5, 20, 17.5, 15, 12.5, 10, 7.5]); return { Mu, req, dia, s: sp, As: BAR[dia].a * Bw * 100 / sp, n: Math.floor((Bw * 100 - 15) / sp) + 1, txt: `ø ${dia} @ ${fmtS(sp)} m` }; };
+    const aS = pk(qu * T * lv * lv / 2, T), aT = pk(qu * S * lt * lt / 2, S), cx = alX ? p.x - sg * c + sg * T / 2 : p.x, cy = alX ? p.y : p.y - sg * c + sg * T / 2, q1 = Ps * k / (T * S), q2 = Pe * k / (T * S);
+    const ok = q1 <= qn + 1e-9 && q2 <= qns + 1e-9 && pun.Vu <= pun.phiVn && cS.Vu <= cS.phiVn && cT.Vu <= cT.phiVn && hz <= 2, key = tb.i + '-' + tb.j, M = Pu * e, V = Pu * e / (L - e);
+    foots[q] = Object.assign({}, f, { v: Object.assign({}, v, { x: cx, y: cy }), id: f.id.replace(/^Z-/, 'ZL-'), Bx: alX ? T : S, By: alX ? S : T, hz, d, mx: alX ? lt : lv, my: alX ? lv : lt, q1, q2, qn, qns, su: qu, gov, pun, cx: alX ? cT : cS, cy: alX ? cS : cT, fxx: alX ? aT : aS, fyy: alX ? aS : aT, ok, exc: false,
+      edge: { side, alX, sg, c, e, T, S, L, k, Pu, Ps, M, V, tie: tb.id, col: { x: p.x, y: p.y, cp, cs } } });
+    const pv = out.extra[key]; out.extra[key] = { M: (pv ? pv.M : 0) + M, V: (pv ? pv.V : 0) + V }; out.n++; }
+  return out;
+}
+/* dibujo: planta con el lindero y la viga de conexión, y corte perpendicular al lindero */
+function drawEdgeFooting(fd, R) {
+  const E = fd.edge, W = 780, H = 372, sp = Math.min(230 / fd.Bx, 230 / fd.By), bw = fd.Bx * sp, bh = fd.By * sp, px = 84 + (250 - bw) / 2, py = 50 + (250 - bh) / 2, v = fd.v, X = x => px + (x - (v.x - fd.Bx / 2)) * sp, Y = y => py + ((v.y + fd.By / 2) - y) * sp, su = R.P.suelo; let g = '';
+  g += S.text(px, 18, 'PLANTA', 'lblb', 'start') + S.rect(px, py, bw, bh, 'foot'); let m = ''; const nx = Math.min(fd.fyy.n, 14), ny = Math.min(fd.fxx.n, 14);
+  for (let i = 0; i < ny; i++) { const y = py + 7 + i * (bh - 14) / Math.max(1, ny - 1); m += `M${r1(px + 6)} ${r1(y)}H${r1(px + bw - 6)}`; } for (let i = 0; i < nx; i++) { const x = px + 7 + i * (bw - 14) / Math.max(1, nx - 1); m += `M${r1(x)} ${py + 6}V${r1(py + bh - 6)}`; }
+  g += S.path(m, 'stirl'); const cw = (E.alX ? E.col.cp : E.col.cs) * sp, ch = (E.alX ? E.col.cs : E.col.cp) * sp, ccx = X(E.col.x), ccy = Y(E.col.y), vb = 0.25 * sp, ext = 34;
+  /* viga de conexión hacia el interior y línea del lindero */
+  if (E.alX) { const xa = E.sg > 0 ? ccx : px - ext, xb = E.sg > 0 ? px + bw + ext : ccx; g += S.rect(xa, ccy - vb / 2, xb - xa, vb, 'beam') + S.text(E.sg > 0 ? px + bw + ext + 4 : px - ext - 4, ccy + 3, 'VC', 'tk', E.sg > 0 ? 'start' : 'end'); const xl = E.sg > 0 ? px : px + bw; g += S.line(xl, py - 16, xl, py + bh + 16, 'ret') + S.text(xl, py - 20, 'lindero', 'tk'); }
+  else { const ya = E.sg > 0 ? py - ext : ccy, yb = E.sg > 0 ? ccy : py + bh + ext; g += S.rect(ccx - vb / 2, ya, vb, yb - ya, 'beam') + S.text(ccx + vb / 2 + 4, E.sg > 0 ? py - ext + 8 : py + bh + ext, 'VC', 'tk', 'start'); const yl = E.sg > 0 ? py + bh : py; g += S.line(px - 16, yl, px + bw + 16, yl, 'ret') + S.text(px + bw + 20, yl + 3, 'lindero', 'tk', 'start'); }
+  g += S.rect(ccx - cw / 2, ccy - ch / 2, cw, ch, 'col') + S.dimH(px, px + bw, py + bh + 22, `Bx = ${nf(fd.Bx, 2)}`, true) + S.dimV(py, py + bh, px - 22, `By = ${nf(fd.By, 2)}`);
+  g += S.text(px - 30, py + bh + 56, `∥ X: ${fd.fxx.txt} · ∥ Y: ${fd.fyy.txt}`, 'tk', 'start');
+  /* corte perpendicular al lindero: el lindero siempre a la izquierda */
+  const s2 = Math.min(250 / (E.T + 0.9), 110), sx = 470, yT = 150, hp = Math.max(34, fd.hz * s2), Tp = E.T * s2, cpx = E.col.cp * s2, xc = sx + (E.c - E.col.cp / 2) * s2, hv = Math.max(26, Math.min(hp + 14, 0.5 * s2));
+  g += S.text(sx - 16, 18, 'CORTE PERPENDICULAR AL LINDERO', 'lblb', 'start') + S.rect(sx - 16, yT, Tp + 110, hp + 24, 'soil') + S.rect(sx, yT, Tp, hp, 'conc') + S.rect(xc + cpx, yT - hv, Tp - (xc - sx) - cpx + 96, hv, 'conc') + S.rect(xc, yT - 84, cpx, 84, 'conc');
+  g += S.line(sx, yT - 96, sx, yT + hp + 30, 'ret') + S.text(sx - 5, yT - 88, 'lindero', 'tk', 'end') + S.path(`M${r1(sx + 6)} ${yT + hp - 7 - 12}Q${r1(sx + 6)} ${yT + hp - 7} ${r1(sx + 11)} ${yT + hp - 7}H${r1(sx + Tp - 11)}Q${r1(sx + Tp - 6)} ${yT + hp - 7} ${r1(sx + Tp - 6)} ${yT + hp - 19}`, 'rebar') + S.path(`M${r1(xc + 6)} ${yT - hv + 7}H${r1(sx + Tp + 90)}`, 'rebar');
+  for (let i = 0; i < 9; i++) g += S.circle(sx + 12 + i * (Tp - 24) / 8, yT + hp - 11.5, 1.8, 'bar');
+  g += S.dimH(sx, sx + Tp, yT + hp + 40, `T = ${nf(E.T, 2)}`, true) + S.dimV(yT, yT + hp, sx + Tp + 104, nf(fd.hz, 2)) + S.text(sx + Tp + 48, yT - hv - 6, `viga de conexión ${E.tie}`, 'tk') + S.text(xc + cpx / 2, yT - 90, `Pu = ${nf(E.Pu, 0)} t`, 'tk', 'start');
+  g += S.text(sx - 16, yT + hp + 76, `e = ${nf(E.e, 2)} m · la viga toma M = Pu·e = ${nf(E.M, 1)} t·m`, 'tk', 'start') + S.text(sx - 16, yT + hp + 89, `Df = ${nf(su.df, 2)} m · rec. 7.5 cm · σu = ${nf(fd.su, 1)} t/m²`, 'tk', 'start');
+  return S.svg(W, H, g, `Zapata de lindero ${fd.id}`, 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
 }
 
 /* ===== escalera de dos tramos por piso con descanso intermedio: losa maciza armada a lo largo del tramo ===== */
@@ -2687,7 +2742,7 @@ function drawSlabSection(sl) {
   return S.svg(W, H, g, 'Sección transversal de la losa (cm)', 'detail');
 }
 function drawFooting(fd, R) {
-  if (fd.comb) return drawCombFooting(fd, R);
+  if (fd.comb) return drawCombFooting(fd, R); if (fd.edge) return drawEdgeFooting(fd, R);
   const W = 780, H = 372, sp = Math.min(240 / fd.Bx, 240 / fd.By), bw = fd.Bx * sp, bh = fd.By * sp, px = 76 + (250 - bw) / 2, py = 46 + (250 - bh) / 2, v = fd.v; let g = '';
   g += S.rect(px, py, bw, bh, 'ccl');
   const cv = 0.075 * sp, nx_ = Math.min(fd.fyy.n, 40), ny_ = Math.min(fd.fxx.n, 40); let d1 = '', d2 = '';
@@ -2846,6 +2901,7 @@ function checksCA(R, Dg) {
     }
     if (WF.length) { const wb = WF.filter(f => !f.ok), ns = WF.filter(f => f.noSol), big = WF.filter(f => !f.noSol).reduce((a, b) => (!a || b.vol > a.vol ? b : a), null); add('E.050 / E.060', 'Zapatas de placas', ns.length ? `${ns.length} placa(s) sin zapata rectangular viable (${ns.map(f => f.id).join(', ')}): el momento sísmico es muy grande para la carga axial` : wb.length ? `${wb.length} de ${WF.length} no cumplen (p. ej. ${wb[0].id})` : `${WF.length} zapatas de placa cumplen presiones, volteo, cortante y flexión · la mayor es ${big.id}, de ${nf(big.Lz, 2)} × ${nf(big.Bz, 2)} × ${nf(big.hz, 2)} m`, wb.length ? 'bad' : 'ok', 'Cap. 15'); }
     const ov = footOverlap(R, Dg); if (ov.length) add('E.050 / E.060', 'Zapatas: separación', `se traslapan ${ov.slice(0, 3).join(', ')}${ov.length > 3 ? '…' : ''}: use zapata combinada o losa`, 'warn', '');
+    if (Dg.edge && (Dg.edge.n || Dg.edge.sin.length)) { const zl = F.filter(f => f.edge), sin = Dg.edge.sin; add('E.050 / E.060', 'Zapatas de lindero', (zl.length ? `${zl.length} zapata(s) excéntrica(s) que no cruzan el lindero, cada una con su viga de conexión (excentricidad máx. ${nf(Math.max(...zl.map(f => f.edge.e)), 2)} m)` : 'ninguna resuelta') + (sin.length ? ` · sin resolver: ${sin.slice(0, 5).join(', ')}: falta una viga de cimentación perpendicular al lindero o la zapata resulta demasiado larga` : ''), sin.length ? 'warn' : zl.every(f => f.ok) ? 'ok' : 'bad', 'E.060 Cap. 15'); }
     { const zc = F.filter(f => f.comb); if (zc.length) add('E.050 / E.060', 'Zapatas combinadas', `${zc.length === 1 ? 'una zapata combinada' : zc.length + ' zapatas combinadas'} donde las aisladas se traslapaban: ${zc.slice(0, 4).map(f => f.id).join(', ')}${zc.length > 4 ? '…' : ''}`, zc.every(f => f.ok) ? 'ok' : 'bad', 'E.060 Cap. 15'); }
   }
   if (Dg.stair) { const E = Dg.stair, g = E.gov;
@@ -3277,7 +3333,7 @@ function alcBox(inForm) {
 }
 const formProyecto = () => grp('Datos del proyecto', fld('Nombre del proyecto', 'proy.nombre', { type: 'text', wide: true }) + fld('Ubicación', 'proy.ubic', { type: 'text', wide: true }) + fld('Propietario', 'proy.prop', { type: 'text' }) + fld('Fecha', 'proy.fecha', { type: 'date' }) + fld('Ingeniero responsable', 'proy.ing', { type: 'text' }) + fld('Registro CIP', 'proy.cip', { type: 'text' }))
   + grp('Materiales', (ST.P.sistema === 'CA' ? fld("Concreto f'c", 'mat.fc', { unit: 'kg/cm²', num: true, opts: [175, 210, 280, 350, 420].map(v => [v, v]) }) : fld("Concreto de confinamientos f'c", 'alb.fcConf', { unit: 'kg/cm²', num: true, opts: [175, 210, 280].map(v => [v, v]) })) + fld('Acero fy', 'mat.fy', { unit: 'kg/cm²' }))
-  + (ST.P.sistema === 'CA' ? grp('Suelo de cimentación', fld('Presión admisible', 'suelo.qadm', { unit: 'kg/cm²', step: 0.1 }) + fld('Profundidad Df', 'suelo.df', { unit: 'm', step: 0.1 }) + fld('Peso del relleno', 'suelo.gm', { unit: 't/m³', step: 0.1 }) + fld('Sobrecarga de piso', 'suelo.sc', { unit: 'kg/m²' }) + fld('Peralte mínimo de zapata', 'suelo.hzmin', { unit: 'cm', step: 10 }), 'Datos del estudio de mecánica de suelos (E.050).') : '')
+  + (ST.P.sistema === 'CA' ? grp('Suelo de cimentación', fld('Presión admisible', 'suelo.qadm', { unit: 'kg/cm²', step: 0.1 }) + fld('Profundidad Df', 'suelo.df', { unit: 'm', step: 0.1 }) + fld('Peso del relleno', 'suelo.gm', { unit: 't/m³', step: 0.1 }) + fld('Sobrecarga de piso', 'suelo.sc', { unit: 'kg/m²' }) + fld('Peralte mínimo de zapata', 'suelo.hzmin', { unit: 'cm', step: 10 }) + `<div class="fld wide"><label>Linderos: lados donde la zapata no puede salir del terreno</label><div class="lnd">${fld('Izquierdo (eje 1)', 'suelo.lind.izq', { type: 'chk' }) + fld('Derecho (último eje)', 'suelo.lind.der', { type: 'chk' }) + fld('Frente (eje A)', 'suelo.lind.fre', { type: 'chk' }) + fld('Fondo (último eje)', 'suelo.lind.fon', { type: 'chk' })}</div></div>` + fld('Del eje de la columna al lindero', 'suelo.lind.dist', { unit: 'm', step: 0.05, hint: '0 = media columna.' }), 'Datos del estudio de mecánica de suelos (E.050).') : '')
   + `<fieldset class="grp"><legend>Proyectos de ejemplo</legend><p class="hint">Cargue un caso completo. Su proyecto actual se conserva en «Mis proyectos».</p><div class="ejs">${typeof EJ_BTNS === 'string' ? EJ_BTNS : ''}</div></fieldset>`;
 const outNormas = () => card('Normas aplicadas', tbl(['Norma', 'Dispositivo vigente', 'Uso en el programa'], NORMAS.filter(n => ST.P.sistema === 'CA' ? n[0] !== 'E.070' : n[0] !== 'E.050').map(n => [`<b>${n[0]}</b> ${n[1]}`, n[2], n[3]])) + '<p class="hint">Fórmulas contrastadas el 24 de noviembre de 2026 con los textos que publica SENCICO. La E.030 es la versión 2026. Las propuestas de SENCICO para la E.060 (2019 y 2026) y la E.070 (2019 y 2022) no tienen resolución que las apruebe, por lo que no se aplican.</p>', { ref: 'RNE' });
 
@@ -3689,6 +3745,7 @@ const DSUB = {
     let h = card('Planta de cimentación', fig(drawPlan(R, { foots: F, wfoots: WF, ties: T, selW: wk, sel: fd ? { i: fd.i, j: fd.j } : null, label: 'Planta de cimentación' }), `Zapatas${T ? ' y vigas de cimentación' : ''} a escala. Toque una zapata para ver su diseño.`), { ref: 'E.050 · E.060 Cap. 15' });
     if (fd) h += card(`Zapata ${fd.id} · ${nf(fd.Bx, 2)} × ${nf(fd.By, 2)} × ${nf(fd.hz, 2)} m`, fig(drawFooting(fd, R), '') + kv([['Cargas de servicio CM · CV', `${nf(fd.PD, 1)} · ${nf(fd.PL, 1)} t`], ['Axial sísmico SX · SY', `±${nf(fd.PSx, 1)} · ±${nf(fd.PSy, 1)} t`, 'E.030 Art. 29: ×0.8'], ['Momentos de la base de la columna', fd.tie && fd.tie.d1 && fd.tie.d2 ? 'los toman las vigas de cimentación: la zapata trabaja con carga centrada' : fd.tie && (fd.tie.d1 || fd.tie.d2) ? 'en una dirección los toma la viga de cimentación; en la otra, la zapata' : 'los toma la zapata, con la presión de Meyerhof (B − 2e)'], fd.lastre ? ['Carga mínima CM − 0.8·S', `${nf(fd.Pmin, 1)} t de tracción: la zapata se amplió para equilibrarla con su peso y el del relleno`] : null, ['Presión por gravedad', `${nf(fd.q1, 1)} ≤ ${nf(fd.qn, 1)} t/m² (neta)`, 'E.050'], ['Presión con sismo', `${nf(fd.q2, 1)} ≤ ${nf(fd.qns, 1)} t/m² (1.3·qadm)`, 'E.060 15.2.4'], ['Presión última de diseño', `${nf(fd.su, 1)} t/m² · ${esc(fd.gov)}`], ['Punzonamiento', `Vu = ${nf(fd.pun.Vu, 1)} ≤ φVc = ${nf(fd.pun.phiVn, 1)} t`, '11.12.2.1'], ['Corte por flexión en X · Y', `${nf(fd.cx.Vu, 1)} ≤ ${nf(fd.cx.phiVn, 1)} · ${nf(fd.cy.Vu, 1)} ≤ ${nf(fd.cy.phiVn, 1)} t`, '11.3'], ['Acero paralelo a X', `${fd.fxx.txt} (Mu = ${nf(fd.fxx.Mu, 1)} t·m, As = ${nf(fd.fxx.req, 1)} cm²)`, '15.4'], ['Acero paralelo a Y', `${fd.fyy.txt} (Mu = ${nf(fd.fyy.Mu, 1)} t·m, As = ${nf(fd.fyy.req, 1)} cm²)`, '15.4'], ['Anclaje de las barras de la columna', `d = ${nf(fd.d * 100, 0)} cm ≥ ldc = ${nf(fd.ldc, 0)} cm`, '12.3']]))
       + card('Cuadro de zapatas', tbl(['Zapata', 'B × L × h (m)', 'P servicio (t)', 'q gravedad / q neta', 'q sismo / 1.3·q', 'Punzonamiento D/C', 'Acero ∥ X', 'Acero ∥ Y'].concat(F.some(f => f.comb) ? ['Acero superior'] : []), F.map(f => ({ c: [f.id, `${nf(f.Bx, 2)} × ${nf(f.By, 2)} × ${nf(f.hz, 2)}`, nf(f.Ps, 1), util(f.q1 / f.qn), util(f.q2 / f.qns), util(f.pun.Vu / f.pun.phiVn), f.fxx.txt, f.fyy.txt].concat(F.some(g => g.comb) ? [f.comb ? f.comb.top.txt : '—'] : []), cls: f === fd ? 'hl' : '', attr: ` data-act="selfoot" data-i="${f.i}" data-j="${f.j}"` })), 'num pickrows'));
+    if (fd && fd.edge) { const E = fd.edge, lado = { izq: 'izquierdo', der: 'derecho', fre: 'del frente', fon: 'del fondo' }[E.side]; h += card('Zapata de lindero: cómo se diseñó', kv([['Lindero', `${lado} · del eje de la columna al lindero: ${nf(E.c, 2)} m`], ['Medidas', `${nf(E.T, 2)} m hacia adentro × ${nf(E.S, 2)} m a lo largo del lindero`, 'largo ≤ 2 veces el ancho'], ['Excentricidad', `e = T/2 − ${nf(E.c, 2)} = ${nf(E.e, 2)} m`], ['Viga de conexión', `${E.tie} · ${nf(E.L, 2)} m entre columnas`], ['Reacción del terreno', `P·L/(L − e) = ${nf(E.Ps * E.k, 1)} t en servicio (${nf((E.k - 1) * 100, 0)} % más que la carga de la columna)`], ['Presión por gravedad · con sismo', `${nf(fd.q1, 1)} ≤ ${nf(fd.qn, 1)} · ${nf(fd.q2, 1)} ≤ ${nf(fd.qns, 1)} t/m²`, 'E.050'], ['Momento y cortante que toma la viga', `M = Pu·e = ${nf(E.M, 1)} t·m · V = ${nf(E.V, 1)} t`, 'se suman a su diseño'], ['Acero paralelo a X · a Y', `${fd.fxx.txt} · ${fd.fyy.txt}`], ['Punzonamiento (3 lados) · corte (D/C)', `${nf(fd.pun.Vu / fd.pun.phiVn, 2)} · ${nf(Math.max(fd.cx.Vu / fd.cx.phiVn, fd.cy.Vu / fd.cy.phiVn), 2)}`, 'E.060 11.12 y 11.3']]) + '<p class="hint">La zapata no cruza el lindero: queda excéntrica respecto a la columna y la viga de conexión equilibra ese momento apoyándose en la columna interior. No se descuenta el alivio de carga en la zapata interior (queda del lado seguro).</p>', { ref: 'E.060 Cap. 15' }); }
     if (fd && fd.comb) { const c = fd.comb; h += card('Zapata combinada: cómo se diseñó', kv([['Columnas que recibe', c.cols.map(q => `${q.name} (${nf(q.Ps, 1)} t en servicio)`).join(' y '), 'se traslapaban sus zapatas aisladas'], ['Largo, centrado en la resultante de las cargas', `${nf(c.L, 2)} m · volados de ${nf(c.a1, 2)} y ${nf(c.a2, 2)} m · ${nf(c.s, 2)} m entre columnas`], ['Ancho por presión admisible', `${nf(c.B, 2)} m · q gravedad ${nf(fd.q1, 1)} ≤ ${nf(fd.qn, 1)} t/m² · q sismo ${nf(fd.q2, 1)} ≤ ${nf(fd.qns, 1)} t/m²`, 'E.050'], ['Presión última de diseño', `${nf(fd.su, 1)} t/m² · ${fd.gov}`], ['Momento negativo entre columnas', `${nf(c.Mneg, 1)} t·m → acero superior ${c.top.txt}`, 'viga invertida'], ['Momento positivo en los volados', `${nf(Math.max(c.M1, c.M2), 1)} t·m → acero inferior a lo largo ${c.bot.txt}`], ['Acero inferior transversal', c.tra.txt], ['Corte a lo largo · transversal · punzonamiento (D/C)', `${nf((c.alX ? fd.cx : fd.cy).Vu / (c.alX ? fd.cx : fd.cy).phiVn, 2)} · ${nf((c.alX ? fd.cy : fd.cx).Vu / (c.alX ? fd.cy : fd.cx).phiVn, 2)} · ${nf(fd.pun.Vu / fd.pun.phiVn, 2)}`, 'E.060 Cap. 11 y 15']]) + '<p class="hint">Se diseña como viga invertida apoyada en las dos columnas, con la presión última uniforme. Los momentos de la base de las columnas y el par de los axiales sísmicos entran en la presión con el ancho efectivo de Meyerhof.</p>', { ref: 'E.060 Cap. 15' }); }
     if (T) { const q = T.gov; h += card(`Vigas de cimentación · ${T.bT} × ${T.hT} cm`, fig(drawTieBeam(q, T, R, Dg), 'Viga más exigida. Las barras continuas se anclan en las columnas; el mismo refuerzo arriba y abajo cubre la inversión del momento sísmico.')
       + kv([['Cantidad y longitud total', `${T.n} vigas · ${nf(T.Ltot, 1)} m`], ['Sección única para todas', `${T.bT} × ${T.hT} cm`, 'h ≥ L/10'], ['Momento de diseño', 'momento último en la base de cada columna, 1.25(CM + CV) + S, repartido entre las vigas alineadas que llegan al nudo'], ['Fuerza axial de amarre', '10 % de la mayor carga axial última de las dos columnas, en tracción o compresión', 'E.030 Art. 65'], ['Viga más exigida', `${q.id}: Mu = ${nf(q.Mu, 2)} t·m · As = ${nf(q.As, 2)} cm² → ${q.txt} arriba y abajo`], ['Estribos', esc(q.est)]])
@@ -4043,8 +4100,8 @@ function planosCA(R, Dg) {
 
   if (A.zap && Dg.foots.length + Dg.wfoots.length) {
     const F = Dg.foots, WF = Dg.wfoots.filter(w => !w.noSol), T = Dg.ties;
-    const Fi = F.filter(f => !f.comb), Fc = F.filter(f => f.comb), byA = (a, b) => a.Bx * a.By - b.Bx * b.By || a.hz - b.hz, zid = f => f.id.replace(/^ZC?-/, '');
-    const ft = plTypes(Fi.slice().sort(byA), f => [f.Bx, f.By, f.hz, f.fxx.txt, f.fyy.txt].join('|'), 'Z'), fct = plTypes(Fc.slice().sort(byA), f => [f.comb.L, f.comb.B, f.hz, Math.round(f.comb.a1 * 20), nf(f.comb.s, 2), f.comb.bot.txt, f.comb.tra.txt, f.comb.top.txt].join('|'), 'ZC'), tOf = {}; ft.concat(fct).forEach(t => t.items.forEach(f => { tOf[f.id] = t.tipo; }));
+    const Fi = F.filter(f => !f.comb), Fc = F.filter(f => f.comb), byA = (a, b) => a.Bx * a.By - b.Bx * b.By || a.hz - b.hz, zid = f => f.id.replace(/^Z[CL]?-/, '');
+    const ft = plTypes(Fi.slice().sort(byA), f => [f.Bx, f.By, f.hz, f.fxx.txt, f.fyy.txt, f.edge ? f.edge.side : ''].join('|'), 'Z'), fct = plTypes(Fc.slice().sort(byA), f => [f.comb.L, f.comb.B, f.hz, Math.round(f.comb.a1 * 20), nf(f.comb.s, 2), f.comb.bot.txt, f.comb.tra.txt, f.comb.top.txt].join('|'), 'ZC'), tOf = {}; ft.concat(fct).forEach(t => t.items.forEach(f => { tOf[f.id] = t.tipo; }));
     const plan = plFig(drawPlan(R, { foots: F.map(f => ({ ...f, id: tOf[f.id] })), wfoots: WF, ties: T, label: 'Planta de cimentación' }), 'PLANTA DE CIMENTACIÓN', n => plE(n, 'medidas entre ejes en metros'), 960);
     const sMin = T ? Math.min(...T.list.map(q => parseFloat(String(q.est).split('@')[1]) || 0.25)) : 0;
     const c1 = plCol(LX, 1000, [plan]);
@@ -4053,7 +4110,7 @@ function planosCA(R, Dg) {
       Fc.length ? plTab('ZAPATAS COMBINADAS', [['Tipo', 0.09], ['Cant.', 0.08, 'c'], ['L × B × h (m)', 0.25, 'c'], ['Inf. a lo largo', 0.2], ['Inf. transv.', 0.19], ['Superior', 0.19]], fct.map(t => [t.tipo, t.items.length, `${nf(t.ref.comb.L, 2)} × ${nf(t.ref.comb.B, 2)} × ${nf(t.ref.hz, 2)}`, t.ref.comb.bot.txt.replace(' m', ''), t.ref.comb.tra.txt.replace(' m', ''), t.ref.comb.top.txt.replace(' m', '')])) : null,
       WF.length ? plTab('ZAPATAS DE PLACAS', [['Zapata', 0.14], ['L × B × h (m)', 0.26, 'c'], ['Inf. a lo largo', 0.2], ['Inf. transv.', 0.2], ['Superior', 0.2]], WF.map(w => [w.id, `${nf(w.Lz, 2)} × ${nf(w.Bz, 2)} × ${nf(w.hz, 2)}`, w.lon.txt.replace(' m', ''), w.tra.txt.replace(' m', ''), w.sup.txt.replace(' m', '')])) : null,
       T ? plTab('VIGAS DE CIMENTACIÓN', [['Viga', 0.1], ['Sección (cm)', 0.2, 'c'], ['Sup. e inf.', 0.2], ['Estribos ø 3/8"', 0.36], ['Cant.', 0.14, 'c']], [['VC', `${T.bT} × ${T.hT}`, T.gov.txt, `1@0.05, rto.@${nf(sMin, sMin * 100 % 1 ? 3 : 2)} m`, T.n]]) : null,
-      plNote('NOTAS DE CIMENTACIÓN', [`Presión admisible considerada: ${nf(su.qadm, 2)} kg/cm² a Df = ${nf(su.df, 2)} m. Confirmar con el estudio de mecánica de suelos (E.050).`, `Concreto f′c = ${P.mat.fc} kg/cm² y acero fy = ${P.mat.fy} kg/cm². Recubrimiento libre de 7 cm.`, 'Cada zapata lleva en la planta su tipo (Z1, Z2…); el cuadro da sus medidas, su peralte y la parrilla inferior en cada dirección.', Fc.length ? 'Las zapatas combinadas (ZC) reciben dos columnas cuyas zapatas aisladas se traslapaban. L es el largo en la dirección de las dos columnas; llevan parrilla inferior y, entre las columnas, refuerzo superior a lo largo.' : '', T ? 'Las vigas de cimentación (VC) unen las zapatas, toman los momentos de la base de las columnas y llevan el mismo refuerzo arriba y abajo, anclado en las columnas.' : 'Zapatas aisladas: toman la carga axial y los momentos de la base de cada columna.', 'Las barras de columnas y placas arrancan desde la parrilla de la zapata con gancho estándar a 90°.', 'No cimentar sobre relleno, suelo orgánico ni desmonte.'].filter(Boolean))]);
+      plNote('NOTAS DE CIMENTACIÓN', [`Presión admisible considerada: ${nf(su.qadm, 2)} kg/cm² a Df = ${nf(su.df, 2)} m. Confirmar con el estudio de mecánica de suelos (E.050).`, `Concreto f′c = ${P.mat.fc} kg/cm² y acero fy = ${P.mat.fy} kg/cm². Recubrimiento libre de 7 cm.`, 'Cada zapata lleva en la planta su tipo (Z1, Z2…); el cuadro da sus medidas, su peralte y la parrilla inferior en cada dirección.', Fi.some(f => f.edge) ? 'Las zapatas de los ejes de lindero son excéntricas: no cruzan el límite de propiedad y trabajan con la viga de cimentación perpendicular al lindero como viga de conexión.' : '', Fc.length ? 'Las zapatas combinadas (ZC) reciben dos columnas cuyas zapatas aisladas se traslapaban. L es el largo en la dirección de las dos columnas; llevan parrilla inferior y, entre las columnas, refuerzo superior a lo largo.' : '', T ? 'Las vigas de cimentación (VC) unen las zapatas, toman los momentos de la base de las columnas y llevan el mismo refuerzo arriba y abajo, anclado en las columnas.' : 'Zapatas aisladas: toman la carga axial y los momentos de la base de cada columna.', 'Las barras de columnas y placas arrancan desde la parrilla de la zapata con gancho estándar a 90°.', 'No cimentar sobre relleno, suelo orgánico ni desmonte.'].filter(Boolean))]);
     add('E-01', 'Cimentación: planta y cuadros', c1.g + c2.g, 'Planta con todas las zapatas a escala, las vigas de cimentación y los cuadros con sus medidas y su refuerzo.', ['Busque en la planta el tipo de cada zapata (Z1, Z2…) y lea sus medidas y su acero en el cuadro de zapatas.', 'Las franjas moradas son las vigas de cimentación; todas llevan la sección y el refuerzo del cuadro.', 'Las zapatas alargadas (ZP) son las de las placas: su largo sigue la dirección de la placa.']);
     const big = l => l.reduce((a, b) => (b.Ps > a.Ps ? b : a)), fd = Fi.length ? big(Fi) : Fc.length ? big(Fc) : null, wf = WF.length ? WF.reduce((a, b) => (b.vol > a.vol ? b : a)) : null;
     const notes = plNote('NOTAS DE LOS DETALLES', [fd ? `Zapata ${tOf[fd.id]}: peralte efectivo d = ${nf(fd.d * 100, 0)} cm, suficiente para anclar las barras de la columna (ldc = ${nf(fd.ldc, 0)} cm).` : '', 'La parrilla inferior se apoya sobre dados de concreto que garanticen 7 cm de recubrimiento.', T ? `Vigas de cimentación de ${T.bT} × ${T.hT} cm: diseñadas para el momento de la base de la columna y una fuerza de amarre de 10 % de la carga axial (E.030).` : '', wf ? 'Zapatas de placas: el acero inferior a lo largo resiste el volado bajo la presión del terreno; el superior, el volado que se levanta con el sismo en sentido contrario.' : '', 'Las demás zapatas y vigas se arman igual, con las medidas y el acero de los cuadros de la planta de cimentación.'].filter(Boolean));
@@ -4568,7 +4625,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '3.9', dlg: null, del: null, dp: null, sw: false,
+  ver: '4.0', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
