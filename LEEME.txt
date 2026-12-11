@@ -1,0 +1,48 @@
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 3.9
+CORPORACIÓN ZUMA INGENIEROS S.A.C.
+
+QUÉ ES ESTA CARPETA
+Es la aplicación completa. Funciona en computadora, tablet y celular, y se instala desde el
+navegador con su propio ícono. Después de abrirla una vez con internet, trabaja sin conexión.
+
+CÓMO PUBLICARLA
+Los navegadores solo dejan instalar aplicaciones servidas por https. Suba TODO el contenido de
+esta carpeta (sin cambiar nombres ni estructura) a un alojamiento de páginas estáticas, por
+ejemplo un repositorio de GitHub con GitHub Pages activado, y abra la dirección que le den.
+
+CÓMO INSTALARLA
+- Computadora (Chrome o Edge): ícono de instalar en la barra de direcciones, o menú → Instalar.
+- Android (Chrome): menú ⋮ → Instalar aplicación.
+- iPhone y iPad (Safari): Compartir → Añadir a pantalla de inicio.
+Dentro de la aplicación: Menú → Instalar aplicación.
+
+ARCHIVOS
+index.html            la aplicación
+manifest.webmanifest  nombre, colores e íconos de instalación
+sw.js                 uso sin conexión y actualización de versiones
+icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 3.9
+- Nuevo proyecto de ejemplo: vivienda de 3 pisos entre medianeras (lote de 8 x 15 m), con retiro en el
+  tercer piso, en dos versiones: como está en el plano de arquitectura y con placas (cumple).
+  Están en la pestaña Proyecto > Proyectos de ejemplo.
+- Escalera: si el piso tiene un número impar de contrapasos, los reparte en dos tramos distintos.
+- Zapatas combinadas automáticas: cuando dos zapatas aisladas alineadas se traslapan, el programa
+  las reemplaza por una combinada, con su diseño, su detalle, y su lugar en la planta de
+  cimentación, los planos, el metrado y la planilla de acero.
+- Escalera: diseño de la escalera de dos tramos con descanso (cargas, momentos, acero, cortante y
+  espesor), con su corte de armado, su lámina de planos, su metrado y su planilla de acero.
+  Se activa en Estructura > Escalera.
+- Se mantiene todo lo de la versión 3.7: optimizador al menor costo e informe de revisión.
+
+DATOS
+Los proyectos se guardan en el dispositivo y navegador donde se usa. Para respaldarlos o
+pasarlos a otro equipo: Menú → Guardar en archivo / Abrir archivo.
+
+Tipografías Sora e IBM Plex, con licencia SIL Open Font License (ver la carpeta fonts).
+Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.
+
+LICENCIA
+Esta copia funciona como demostración hasta activar una clave: Menú > Licencia > Activar licencia.
+Sin clave se puede calcular y revisar todo en pantalla; los planos y la memoria en PDF salen con
+marca de agua y quedan reservadas las descargas de Word, Excel, DXF, planilla, metrado y ETABS.

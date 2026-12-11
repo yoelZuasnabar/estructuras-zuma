@@ -1,0 +1,99 @@
+{
+ "id": "./",
+ "name": "ZUMA Ingenieros · Estructuras",
+ "short_name": "Estructuras ZUMA",
+ "description": "Análisis y diseño estructural de edificios de concreto armado y albañilería confinada con las normas peruanas E.020, E.030, E.050, E.060 y E.070, con memoria de cálculo en PDF y Excel.",
+ "lang": "es-PE",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0d1f38",
+ "theme_color": "#0d1f38",
+ "categories": [
+  "productivity",
+  "utilities",
+  "business"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Estructura y modelo 3D",
+   "short_name": "Estructura",
+   "url": "./#estructura",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Diseño de elementos",
+   "short_name": "Diseño",
+   "url": "./#diseno",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Memoria de cálculo",
+   "short_name": "Memoria",
+   "url": "./#memoria",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "screenshots/celular.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Resumen del proyecto, verificaciones y modelo 3D en el celular"
+  },
+  {
+   "src": "screenshots/computadora.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Planos estructurales con cuadros y verificaciones"
+  }
+ ]
+}
