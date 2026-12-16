@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.2
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.3
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -22,7 +22,10 @@ manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
 
-NOVEDADES DE LA VERSIÓN 4.2
+NOVEDADES DE LA VERSIÓN 4.3
+- Arquitectura en 3D: en el modelo 3D elija «Arquitectura» para ver el edificio con losas, muros de
+  fachada, ventanas, puerta, parapetos y medianeras ciegas en los linderos.
+- Lámina A-01 de arquitectura: volumetría y elevaciones frontal y lateral con niveles.
 - Comparación con OpenSees: cinco edificios completos reconstruidos en ese programa de referencia
   dan los mismos periodos y desplazamientos (diferencia máxima 0.02 %). Está en Menú > Verificación.
 - Asistente: la lista de perfiles de suelo ahora coincide con la norma (S0 a S4).
