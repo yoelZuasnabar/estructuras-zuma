@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.7
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.8
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,15 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 4.8
+- Platea de cimentación: en Proyecto > Suelo de cimentación elija «Platea». El programa calcula
+  las presiones con el método rígido (gravedad y sismo, con volteo), el espesor, el
+  punzonamiento en cada columna, el corte y el acero de las dos mallas. Sale en la planta, el
+  modelo 3D, los planos, la memoria y el metrado.
+- Zapata de esquina con dos linderos: la columna de la esquina del lote lleva una zapata que no
+  sale por ninguno de los dos lados, equilibrada por dos vigas de cimentación.
+- La zapata corrida de un eje que termina en un lindero ya no lo sobrepasa.
 
 NOVEDADES DE LA VERSIÓN 4.7
 - Muros de albañilería entre ejes: en Estructura > Muros de albañilería entre ejes elija el tramo
