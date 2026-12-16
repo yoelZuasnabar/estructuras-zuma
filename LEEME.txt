@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.5
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.6
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,14 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 4.6
+- Zapatas de placas y de muros sobre un lindero: ya no pasan al lote vecino. Van con su borde en
+  el lindero (zapata excéntrica) y la viga de cimentación perpendicular equilibra el momento; el
+  programa suma ese momento a la viga, verifica la torsión de la zapata y coloca estribos
+  cerrados cuando hacen falta. Sale en la planta de cimentación, el detalle, los planos y el
+  metrado.
+- Si el muro está en un lindero y no hay vigas de cimentación, el programa lo avisa.
 
 NOVEDADES DE LA VERSIÓN 4.5
 - Sistema mixto: pórticos de concreto con muros de albañilería confinada. En Estructura > Placas y
