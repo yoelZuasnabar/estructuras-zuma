@@ -625,6 +625,9 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 /* v4.8: platea de cimentación */
 .dw .foot.mat{cursor:default;fill-opacity:.16;stroke-width:1.6}
 
+/* v4.9: paño de la escalera */
+.dw .stv{fill:var(--surface,#fff);fill-opacity:.92;stroke:var(--muted,#6b7785);stroke-width:.9;stroke-dasharray:5 3}.dw .stl{stroke:var(--ink-2,#3b4754);stroke-width:.7;fill:none}
+
 </style>
 </head>
 <body>
@@ -642,7 +645,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.8 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.9 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -776,7 +779,7 @@ function defaultProject() {
     sismo: { zona: 2, perfil: 'S2', vs30: 0, Sman: 1.2, Ts: 0, cat: 'C', sisX: 'dual', sisY: 'dual', ctX: 0, ctY: 0, metodo: 'modal', Tsel: 'ct', t085: false, auto: true, irrA: {}, irrP: {} },
     suelo: { qadm: 2.5, df: 1.5, gm: 1.8, sc: 200, hzmin: 60, lind: { izq: false, der: false, fre: false, fon: false, dist: 0 }, tipoCim: 'zap', platea: { h: 0, vol: 0.5 } },
     arq: { tabs: [] }, paneles: [],
-    esc: { on: true, ancho: 1.2, paso: 25, cp: 17.5, desc: 1.2, t: 17, cv: 0, acab: 100, apoyo: 'ss', pisos: 0 },
+    esc: { on: true, ancho: 1.2, paso: 25, cp: 17.5, desc: 1.2, t: 17, cv: 0, acab: 100, apoyo: 'ss', pisos: 0, pano: '', sent: '', lleg: 0 },
     etabs: { Tx: 0, Ty: 0, P: 0, Vx: 0, Vy: 0, Vdx: 0, Vdy: 0, drx: 0, dry: 0 },
     costo: { gg: 10, util: 10, igv: 18, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155 } },
     alb: defaultAlb()
@@ -1147,7 +1150,7 @@ const GEO = (() => {
     };
     const rings = trace(act), ringsUp = ret ? trace((i, j) => ctop(i, j) === n) : null;
     const cellAt = (x, y) => { let i = -1, j = -1; for (let a = 0; a < nx; a++) if (x >= xs[a] && x <= xs[a + 1]) { i = a; break; } for (let b = 0; b < ny; b++) if (y >= ys[b] && y <= ys[b + 1]) { j = b; break; } return [i, j]; };
-    return { nodes, beams, rings, grid: { xs, ys, nx, ny }, insideAt: (x, y, k) => { const c = cellAt(x, y); return ctop(c[0], c[1]) > k; }, ringsAt: k => ret && k >= ret.desde - 1 ? ringsUp : rings };
+    return { nodes, beams, rings, grid: { xs, ys, nx, ny, ctop, cellAt }, insideAt: (x, y, k) => { const c = cellAt(x, y); return ctop(c[0], c[1]) > k; }, ringsAt: k => ret && k >= ret.desde - 1 ? ringsUp : rings };
   }
 
   /* --- Malla ortogonal recortada por un polígono cualquiera --- */
@@ -1265,6 +1268,14 @@ const GEO = (() => {
     G.full = full;
     G.beams.forEach((b, q) => { const p = G.nodes[b.i], e = G.nodes[b.j]; b.q = q; b.L = Math.hypot(e.x - p.x, e.y - p.y); b.per = p.onB && e.onB && ringDist(rings, (p.x + e.x) / 2, (p.y + e.y) / 2) < 0.03; b.top = Math.min(p.top, e.top); });
     if (G.beams.some(b => b.L < 0.6)) throw new Error('Hay vigas de menos de 0.60 m: separe los nudos o aumente la separación de la malla');
+    /* paños rectangulares entre ejes ortogonales, para cualquier forma de planta: una celda vale si tiene sus cuatro nudos, sus cuatro vigas y losa */
+    if (!G.grid) { const uq = v => { const o = []; for (const x of v.slice().sort((a, b) => a - b)) if (!o.length || x - o[o.length - 1] > 1e-6) o.push(x); return o; }, xs = uq(G.nodes.map(q => q.x)), ys = uq(G.nodes.map(q => q.y)), nx = xs.length - 1, ny = ys.length - 1;
+      const at = (x, y) => G.nodes.find(q => Math.abs(q.x - x) < 1e-6 && Math.abs(q.y - y) < 1e-6), bm = (p, q) => G.beams.find(b => (b.i === p.a && b.j === q.a) || (b.i === q.a && b.j === p.a)), memo = {};
+      const ctop = (i, j) => { if (i < 0 || j < 0 || i >= nx || j >= ny) return 0; const key = i + ',' + j; if (memo[key] !== undefined) return memo[key]; const c = [at(xs[i], ys[j]), at(xs[i + 1], ys[j]), at(xs[i + 1], ys[j + 1]), at(xs[i], ys[j + 1])]; let t = 0;
+        if (c.every(Boolean)) { const bs = [bm(c[0], c[1]), bm(c[1], c[2]), bm(c[2], c[3]), bm(c[3], c[0])]; if (bs.every(Boolean)) for (let k = 0; k < n; k++) { if (c.every(q => q.top > k) && bs.every(b => b.top > k) && G.insideAt((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2, k)) t = k + 1; else break; } } return (memo[key] = t); };
+      const cellAt = (x, y) => { let i = -1, j = -1; for (let a = 0; a < nx; a++) if (x >= xs[a] && x <= xs[a + 1]) { i = a; break; } for (let b = 0; b < ny; b++) if (y >= ys[b] && y <= ys[b + 1]) { j = b; break; } return [i, j]; };
+      let any = false; for (let j = 0; j < ny && !any; j++) for (let i = 0; i < nx; i++) if (ctop(i, j) > 0) { any = true; break; } if (any) G.grid = { xs, ys, nx, ny, ctop, cellAt, virtual: true }; }
+
     /* pórticos y nombres de ejes */
     const al = aligns(G.nodes, G.beams), let_ = i => { let s = ''; i++; while (i > 0) { s = String.fromCharCode(65 + (i - 1) % 26) + s; i = ((i - 1) / 26) | 0; } return s; };
     const name = (list, fn) => { const ps = []; list.sort((a, b) => a.pos - b.pos || a.xs[0] - b.xs[0]); for (const a of list) { let i = ps.findIndex(v => Math.abs(v - a.pos) < 0.05); if (i < 0) { ps.push(a.pos); i = ps.length - 1; } a.ax = i; a.name = fn(i); } const cnt = {}; for (const a of list) { cnt[a.name] = (cnt[a.name] || 0) + 1; if (cnt[a.name] > 1) a.name += '′'.repeat(cnt[a.name] - 1); } };
@@ -1292,12 +1303,12 @@ const GEO = (() => {
     const seg = bm.map(b => { const p = nd[b.i], e = nd[b.j], dx = e.x - p.x, dy = e.y - p.y; return { q: b.q, x1: p.x, y1: p.y, x2: e.x, y2: e.y, dx, dy, L: b.L, par: Math.abs(isX ? dy : dx) < 0.26 * b.L }; });
     let A = 0, sx = 0, sy = 0, sxx = 0, syy = 0;
     for (let x = G.x0 + stx / 2; x < G.x1; x += stx) for (let y = G.y0 + sty / 2; y < G.y1; y += sty) {
-      if (!G.insideAt(x, y, k)) continue;
+      if (!G.insideAt(x, y, k) || (G.voidAt && G.voidAt(x, y, k))) continue;
       A += dA; sx += x * dA; sy += y * dA; sxx += x * x * dA; syy += y * y * dA;
-      let qp = -1, dp = Infinity, qm = -1, dm = Infinity, qn = -1, dn = Infinity, qs = -1, ds = strip;
+      let qp = -1, dp = Infinity, qm = -1, dm = Infinity, qn = -1, dn = Infinity, qs = -1, ds = strip, qt = -1;
       for (const s of seg) {
         const t = Math.max(0, Math.min(1, ((x - s.x1) * s.dx + (y - s.y1) * s.dy) / (s.L * s.L))), d = Math.hypot(x - s.x1 - t * s.dx, y - s.y1 - t * s.dy);
-        if (d < dn) { dn = d; qn = s.q; }
+        if (d < dn - 1e-9) { dn = d; qn = s.q; qt = -1; } else if (d < dn + 1e-9 && qt < 0) qt = s.q;      // empate (diagonal a 45°): se reparte entre las dos vigas
         if (s.par) { if (d < ds && t > 0 && t < 1) { ds = d; qs = s.q; } continue; }
         let h;
         if (isX) { if ((s.y1 - y) * (s.y2 - y) > 0) continue; h = s.x1 + (y - s.y1) * s.dx / s.dy - x; } else { if ((s.x1 - x) * (s.x2 - x) > 0) continue; h = s.y1 + (x - s.x1) * s.dy / s.dx - y; }
@@ -1305,7 +1316,8 @@ const GEO = (() => {
       }
       const okRay = (d, sg) => d < 12 && G.insideAt(isX ? x + sg * d / 2 : x, isX ? y : y + sg * d / 2, k);
       if (qp >= 0 && !okRay(dp, 1)) qp = -1; if (qm >= 0 && !okRay(dm, -1)) qm = -1;
-      if (qs >= 0) trib[qs] += dA;
+      if (dir === '2') { if (qn >= 0) { if (qt >= 0) { trib[qn] += dA / 2; trib[qt] += dA / 2; } else trib[qn] += dA; } }
+      else if (qs >= 0) trib[qs] += dA;
       else if (qp >= 0 && qm >= 0) { const t = dp + dm || 1; trib[qp] += dA * dm / t; trib[qm] += dA * dp / t; }
       else if (qp >= 0) trib[qp] += dA; else if (qm >= 0) trib[qm] += dA; else if (qn >= 0) trib[qn] += dA;
     }
@@ -1330,8 +1342,22 @@ function analyzeCA(P) {
   const geo = GEO.build(P), nodes = geo.nodes, nn = nodes.length, n = P.geo.np, Lx = geo.Lx, Ly = geo.Ly;
   const hs = Array.from({ length: n }, (_, k) => k === 0 ? P.geo.h1 : P.geo.ht), zs = cum(hs), hn = zs[n];
   const fc = P.mat.fc, E = 15000 * Math.sqrt(fc) * 10, G = E / 2.3, gc = 2.4, S = P.sec, fz = S.fz;
-  const tl = S.losa.h / 100, wl = S.losa.tipo === 'alig' ? (LOSA_W[S.losa.h] || gc * tl * 0.62) : gc * tl, dir = S.losa.dir === 'X' ? 'X' : 'Y';
+  const tl = S.losa.h / 100, wl = S.losa.tipo === 'alig' ? (LOSA_W[S.losa.h] || gc * tl * 0.62) : gc * tl, two = S.losa.tipo === 'mac2' && !!geo.grid, dir = two ? '2' : S.losa.dir === 'X' ? 'X' : 'Y';
+  if (S.losa.tipo === 'mac2' && !two) warn.push('La losa en dos direcciones necesita una planta en malla de ejes: se calculó como losa maciza armada en ' + dir);
   const Q = P.cargas, sm = P.sismo, N3 = 3 * n;
+  /* --- Paño de la escalera: sin losa; la escalera descarga en las vigas de llegada y en las columnas del descanso --- */
+  let stairC = null; { const e = P.esc || {}, g = geo.grid, pr = String(e.pano || '').split(',').map(Number);
+    if (e.on && e.pano && g && pr.length === 2 && pr[0] >= 0 && pr[1] >= 0 && pr[0] < g.nx && pr[1] < g.ny && g.ctop(pr[0], pr[1]) > 0) { const [ci, cj] = pr, xa = g.xs[ci], xb = g.xs[ci + 1], ya = g.ys[cj], yb = g.ys[cj + 1], sd = e.sent === 'X' ? 'X' : e.sent === 'Y' ? 'Y' : (xb - xa >= yb - ya ? 'X' : 'Y'), top = Math.min(g.ctop(ci, cj), n);
+      const at = (x, y) => nodes.find(q => Math.abs(q.x - x) < 1e-6 && Math.abs(q.y - y) < 1e-6), c = [at(xa, ya), at(xb, ya), at(xb, yb), at(xa, yb)], beamOf = (p, q) => p && q ? geo.beams.find(b => (b.i === p.a && b.j === q.a) || (b.i === q.a && b.j === p.a)) : null, far = e.lleg === 1;
+      /* llegada (A): la viga donde arrancan y llegan los tramos; descanso (B): el lado opuesto, a media altura */
+      const sideA = sd === 'Y' ? (far ? [c[3], c[2]] : [c[0], c[1]]) : (far ? [c[1], c[2]] : [c[0], c[3]]), sideB = sd === 'Y' ? (far ? [c[0], c[1]] : [c[3], c[2]]) : (far ? [c[0], c[3]] : [c[1], c[2]]);
+      const Ls = sd === 'Y' ? yb - ya : xb - xa, Ws = sd === 'Y' ? xb - xa : yb - ya, anc = Math.max(0.6, +e.ancho || 1.2), tg = (+e.t || 17) / 100, pasoM = (+e.paso || 25) / 100, cpM = (+e.cp || 17.5) / 100;
+      /* mismo criterio que el diseño de la escalera: dos tramos por entrepiso (el primero con un contrapaso más si el total es impar) y un descanso de todo el ancho */
+      const viv = /vivienda/i.test(Q.uso || ''), cvE = (+e.cv > 0 ? +e.cv : (viv ? 200 : Math.max(400, +Q.cv || 0))) / 1000, acabE = Math.max(0, +e.acab || 0) / 1000, des = Math.max(0, +e.desc || 0);
+      const st = hs.map(h => { const nT = Math.max(4, Math.round(h / cpM)), cp = h / nT, nA = Math.ceil(nT / 2), nB = nT - nA, cosA = pasoM / Math.hypot(pasoM, cp), run = (nA - 1 + nB - 1) * pasoM, wFl = 2.4 * (tg / cosA + cp / 2) + acabE, wDs_ = 2.4 * tg + acabE; return { D: anc * run * wFl + 2 * anc * des * wDs_, L: (anc * run + 2 * anc * des) * cvE, need: (nA - 1) * pasoM + des }; });
+      const topE = Math.min(top, +e.pisos > 0 ? Math.round(+e.pisos) : n), need = Math.max(...st.slice(0, topE).map(q => q.need));
+      stairC = { ci, cj, xa, xb, ya, yb, sd, top: topE, sideA, sideB, bA: beamOf(sideA[0], sideA[1]), Ls, Ws, anc, des, st, need, cx: (xa + xb) / 2, cy: (ya + yb) / 2, fitsW: 2 * anc <= Ws + 0.05, fitsL: need <= Ls + 0.05, okA: !!(sideA[0] && sideA[1] && sideB[0] && sideB[1]) };
+      if (!stairC.okA || !stairC.bA) { warn.push('Paño de la escalera: faltan columnas o la viga de llegada en ese paño; no se aplicó'); stairC = null; } else geo.voidAt = (x, y, k) => k < stairC.top && x > xa && x < xb && y > ya && y < yb; } }
 
   /* --- Elementos verticales por nudo y por entrepiso --- */
   const byName = {}; nodes.forEach(p => { byName[p.name] = p.a; });
@@ -1374,7 +1400,9 @@ function analyzeCA(P) {
   const perAt = (b, k) => { if (geo.full) return b.per; const p = nodes[b.i], e = nodes[b.j]; return GEO.ringDist(geo.ringsAt(k), (p.x + e.x) / 2, (p.y + e.y) / 2) < 0.03; };
   const bsec = (b, k) => {
     const p = nodes[b.i], e = nodes[b.j], isX = Math.abs(e.x - p.x) >= Math.abs(e.y - p.y), s = isX ? S.vx : S.vy, roof = k === n - 1, bb = s.b / 100, h = s.h / 100, A = bb * h, trib = slabOf(k).trib[b.q] / b.L, per = perAt(b, k), wper = per && !(k + 1 < n && panOn(b, k + 1)) ? (roof ? Q.parapeto : Q.perim) / 1000 : 0;
-    return { b: bb, h, A, I: bb * h ** 3 / 12, As: A * 5 / 6, trib, per, wpp: A * gc, wper, wD: trib * wDs(roof) + A * gc + wper, wL: trib * wLs(roof) };
+    /* escalera: la viga de llegada del nivel k+1 recibe la mitad del tramo que sube a ese nivel y, si la escalera sigue, la mitad del tramo que arranca */
+    let eD = 0, eL = 0; if (stairC && stairC.bA === b && k < stairC.top) { const up = k + 1 < stairC.top ? stairC.st[k + 1] : null; eD = (stairC.st[k].D + (up ? up.D : 0)) / 4 / b.L; eL = (stairC.st[k].L + (up ? up.L : 0)) / 4 / b.L; }
+    return { b: bb, h, A, I: bb * h ** 3 / 12, As: A * 5 / 6, trib, per, wpp: A * gc, wper, wEsc: eD, wD: trib * wDs(roof) + A * gc + wper + eD, wL: trib * wLs(roof) + eL };
   };
 
   /* --- Peso sísmico, centro de masas e inercia rotacional por nivel (Art. 31) --- */
@@ -1385,6 +1413,7 @@ function analyzeCA(P) {
     it.push([wDs(roof) * sl.A + pct * wLs(roof) * sl.A, sl.cx, sl.cy, sl.Jp]);
     for (const b of geo.beams) if (b.top > k) { const sc = bsec(b, k), p = nodes[b.i], e = nodes[b.j], w = (sc.wpp + sc.wper) * b.L; PD += w; it.push([w, (p.x + e.x) / 2, (p.y + e.y) / 2, b.L ** 2 / 12]); bdef.push({ b, k, sc }); }
     for (const p of nodes) if (p.top > k) { const v = vk[p.a][k], ht = hs[k] / 2 + (k + 1 < p.top ? hs[k + 1] / 2 : 0), w = v.wt * ht; PD += w; it.push([w, p.x, p.y, (v.bx ** 2 + v.by ** 2) / 12]); }
+    if (stairC && k < stairC.top) { const up = k + 1 < stairC.top ? stairC.st[k + 1] : null, wd = 0.75 * stairC.st[k].D + (up ? up.D / 4 : 0), wl_ = 0.75 * stairC.st[k].L + (up ? up.L / 4 : 0); PD += wd; PL += wl_; it.push([wd + pct * wl_, stairC.cx, stairC.cy, (stairC.Ls ** 2 + stairC.Ws ** 2) / 12]); }
     for (const w of pans) if (w.k === k || w.k === k + 1) { const p = nodes[w.i], e = nodes[w.j]; PD += w.W / 2; it.push([w.W / 2, (p.x + e.x) / 2, (p.y + e.y) / 2, w.Lm ** 2 / 12]); }
     let W = 0, sx = 0, sy = 0; for (const t of it) { W += t[0]; sx += t[0] * t[1]; sy += t[0] * t[2]; }
     const xcm = sx / W, ycm = sy / W; let J = 0; for (const t of it) J += t[0] * (t[3] + (t[1] - xcm) ** 2 + (t[2] - ycm) ** 2);
@@ -1408,7 +1437,8 @@ function analyzeCA(P) {
   });
   const f3 = new Frame3D({ n, zs, E, G, ref: levels.map(l => [l.xcm, l.ycm]), nodes, cols, beams, panels: pans });
   const nodal = nodes.map(p => hs.map((h, k) => k < p.top ? vk[p.a][k].wt * h : 0)); for (const w of pans) { nodal[w.i][w.k] += w.W / 2; nodal[w.j][w.k] += w.W / 2; }
-  const uD = f3.solve(f3.gravityVec('wD', nodal)), uL = f3.solve(f3.gravityVec('wL'));
+  const nodalL = stairC ? nodes.map(() => hs.map(() => 0)) : null; if (stairC) for (let k = 0; k < stairC.top; k++) for (const q of stairC.sideB) { nodal[q.a][k] += stairC.st[k].D / 4; nodalL[q.a][k] += stairC.st[k].L / 4; }      // descanso a media altura: la mitad del entrepiso baja por sus dos columnas
+  const uD = f3.solve(f3.gravityVec('wD', nodal)), uL = f3.solve(f3.gravityVec('wL', nodalL));
   for (const pe of f3.pes) { pe.fD = f3.endForces(pe, uD, pe.type === 'B' ? pe.wD : 0); pe.fL = f3.endForces(pe, uL, pe.type === 'B' ? pe.wL : 0); }
   const K = f3.KL, KLU = LA.lu(K);
   const massMat = (ex, ey) => { const M = LA.zeros(N3, N3); levels.forEach((l, k) => { M[k][k] = l.m; M[n + k][n + k] = l.m; M[2 * n + k][2 * n + k] = l.J + l.m * (ex * ex + ey * ey); M[k][2 * n + k] = M[2 * n + k][k] = -l.m * ey; M[n + k][2 * n + k] = M[2 * n + k][n + k] = l.m * ex; }); return M; };
@@ -1621,7 +1651,7 @@ function analyzeCA(P) {
   const Jt = levels.reduce((s, l) => s + l.J, 0), Mt = Ptot / GRAV; let cx = 0, cy = 0, cz = 0;
   const modes = nominal.phi.map((ph, m) => { let gx = 0, gy = 0, gz = 0; for (let k = 0; k < n; k++) { gx += levels[k].m * ph[k]; gy += levels[k].m * ph[n + k]; gz += levels[k].J * ph[2 * n + k]; } const mx = gx * gx / Mt, my = gy * gy / Mt, mz = gz * gz / Jt; cx += mx; cy += my; cz += mz; return { m, T: 2 * Math.PI / nominal.w[m], w: nominal.w[m], mx, my, mz, cx, cy, cz, ph, dom: mx >= my && mx >= mz ? 'X' : my >= mz ? 'Y' : 'θ' }; });
   const junta = Math.max(0.02 * Z * Ss * hn, 0.03);
-  return { ok: true, warn, pans, panOn, P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
+  return { ok: true, warn, pans, panOn, two, stairC, P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
 }
 
 /* ===== NTE E.060 Concreto Armado (D.S. N.° 010-2009-VIVIENDA) — diseño por resistencia =====
@@ -1915,6 +1945,7 @@ function slabStrip(R, dir) {
   return best;
 }
 function designSlab(R) {
+  if (R.two) { const s2 = designSlab2(R); if (s2) return s2; }
   const P = R.P, fc = P.mat.fc, fy = P.mat.fy, lo = P.sec.losa, alig = lo.tipo === 'alig', h = lo.h, d = h - 3, dir = lo.dir === 'X' ? 'X' : 'Y', strip = slabStrip(R, dir), spans = strip.spans, bs = (dir === 'X' ? P.sec.vy.b : P.sec.vx.b) / 100;
   const wD = R.wDs(false), wL = R.wLs(false), wu = 1.4 * wD + 1.7 * wL, anc = alig ? 0.4 : 1, w = wu * anc, cb = contEnvelope(spans, 1.4 * wD * anc, 1.7 * wL * anc), m = spans.length;
   const bw = alig ? 10 : 100, bf = alig ? 40 : 100, Amin = alig ? E060.AsMin(bw, d, fc, fy) : 0.0018 * 100 * h, AmaxN = 0.75 * E060.rhoB(fc, fy) * bw * d;
@@ -2049,6 +2080,7 @@ function deflex(L, sec, As, cont, M, fc, opt = {}) {
 
 /* Losa: deflexiones de cada tramo de la franja crítica, con la carga viva en tramos alternados */
 function slabDeflection(R, sl) {
+  if (sl.two) return sl.def2;
   const P = R.P, fc = P.mat.fc, sp = sl.spans, m = sp.length, anc = sl.anc, sec = sl.alig ? { bf: 40, hf: 5, bw: 10, h: sl.h, d: sl.d } : { bf: 100, hf: sl.h, bw: 100, h: sl.h, d: sl.d };
   const sD = contBeam(sp, sl.wD * anc), pat = [0, 1].map(q => contBeam(sp, sp.map((_, i) => i % 2 === q ? sl.wL * anc : 0))), frag = (P.cargas.tab || 0) > 0;
   const ap = sl.secs.filter(s => s.tipo === 'apoyo'), tr = sl.secs.filter(s => s.tipo === 'tramo'), mom = (s, i) => ({ m: s.Mx(i, sp[i] / 2), a: Math.min(0, s.M[i]), b: Math.min(0, s.M[i + 1]) });
@@ -2389,6 +2421,64 @@ function designMat(R, colsDes) {
   return res;
 }
 
+/* ===== Losa maciza en dos direcciones =====
+   Cada paño rectangular se analiza como una placa elástica apoyada en vigas rígidas, por diferencias finitas:
+   borde continuo (hay losa al otro lado de la viga) = empotrado; borde discontinuo = simplemente apoyado.
+   Momentos por metro: Mx = −D(w,xx + ν·w,yy), My = −D(w,yy + ν·w,xx), con ν = 0.2. Dos mallas (10 y 20 divisiones) y
+   extrapolación de Richardson. Unidades: t, m. */
+const PLATE = {
+  cache: {},
+  raw(a, b, bc, n, nu) {
+    const hx = a / n, hy = b / n, m = n - 1, N = m * m, K = LA.zeros(N, N), f = new Float64Array(N).fill(1), cx = 1 / hx ** 4, cy = 1 / hy ** 4, cxy = 2 / (hx * hx * hy * hy), sg = bc.map(q => (q ? 1 : -1));
+    const put = (r, i, j, c) => { let s = 1; if (i === -1) { i = 1; s *= sg[0]; } else if (i === n + 1) { i = n - 1; s *= sg[1]; } if (j === -1) { j = 1; s *= sg[2]; } else if (j === n + 1) { j = n - 1; s *= sg[3]; } if (i <= 0 || i >= n || j <= 0 || j >= n) return; K[r][(i - 1) + (j - 1) * m] += s * c; };
+    for (let j = 1; j < n; j++) for (let i = 1; i < n; i++) { const r = (i - 1) + (j - 1) * m;
+      [[-2, 1], [-1, -4], [0, 6], [1, -4], [2, 1]].forEach(([o, c]) => { put(r, i + o, j, c * cx); put(r, i, j + o, c * cy); });
+      [[-1, -1, 1], [0, -1, -2], [1, -1, 1], [-1, 0, -2], [0, 0, 4], [1, 0, -2], [-1, 1, 1], [0, 1, -2], [1, 1, 1]].forEach(([oi, oj, c]) => put(r, i + oi, j + oj, c * cxy)); }
+    const w = LA.solve(K, f), W = (i, j) => (i <= 0 || i >= n || j <= 0 || j >= n ? 0 : w[(i - 1) + (j - 1) * m]);
+    let wmax = 0, mx = 0, my = 0; for (let j = 1; j < n; j++) for (let i = 1; i < n; i++) { const wxx = (W(i - 1, j) - 2 * W(i, j) + W(i + 1, j)) / (hx * hx), wyy = (W(i, j - 1) - 2 * W(i, j) + W(i, j + 1)) / (hy * hy); wmax = Math.max(wmax, W(i, j)); mx = Math.max(mx, -(wxx + nu * wyy)); my = Math.max(my, -(wyy + nu * wxx)); }
+    const e = [0, 0, 0, 0]; for (let q = 1; q < n; q++) { if (bc[0]) e[0] = Math.max(e[0], 2 * W(1, q) / (hx * hx)); if (bc[1]) e[1] = Math.max(e[1], 2 * W(n - 1, q) / (hx * hx)); if (bc[2]) e[2] = Math.max(e[2], 2 * W(q, 1) / (hy * hy)); if (bc[3]) e[3] = Math.max(e[3], 2 * W(q, n - 1) / (hy * hy)); }
+    return { w: wmax, mx, my, e };
+  },
+  /* coeficientes para q = 1 y D = 1: w (flecha máxima), mx, my (positivos máximos por metro) y e[4] (negativos en los bordes x0, x1, y0, y1) */
+  solve(a, b, bc, nu = 0.2) {
+    const key = [a.toFixed(3), b.toFixed(3), bc.map(q => (q ? 1 : 0)).join(''), nu].join('|'); if (this.cache[key]) return this.cache[key];
+    const c = this.raw(a, b, bc, 10, nu), f = this.raw(a, b, bc, 20, nu), rx = (p, q) => (4 * q - p) / 3;
+    return (this.cache[key] = { w: rx(c.w, f.w), mx: rx(c.mx, f.mx), my: rx(c.my, f.my), e: f.e.map((v, i) => rx(c.e[i], v)) });
+  }
+};
+function designSlab2(R) {
+  const P = R.P, fc = P.mat.fc, fy = P.mat.fy, lo = P.sec.losa, h = lo.h, g = R.geo.grid, sq = Math.sqrt(fc), wD = R.wDs(false), wL = R.wLs(false), wu = 1.4 * wD + 1.7 * wL, bX = P.sec.vy.b / 100, bY = P.sec.vx.b / 100;       // vigas ∥ Y limitan la luz en X
+  const dOut = h - 2.5, dIn = h - 3.5, Amin = 0.0018 * 100 * h, AmaxN = 0.75 * E060.rhoB(fc, fy) * 100 * dIn, sc = R.stairC, has = (i, j) => g.ctop(i, j) > 0 && !(sc && sc.ci === i && sc.cj === j);
+  const pick = (As) => { for (const dia of ['3/8"', '1/2"', '5/8"']) { const s = roundS(Math.min(BAR[dia].a * 100 / As, 2 * h, 40), [40, 35, 30, 25, 20, 17.5, 15, 12.5, 10]); if (BAR[dia].a * 100 / s >= As - 1e-9) return { txt: `ø ${dia} @ ${fmtS(s)} m`, As: BAR[dia].a * 100 / s, dia, s }; } return { txt: 'ø 5/8" @ 0.10 m', As: 19.9, dia: '5/8"', s: 10, short: As > 19.9 }; };
+  const st = (Mu, d) => { const r = E060.flexAs(Mu, 100, d, fc, fy), req = Math.max(r.As, Amin), p = pick(req); return Object.assign({ Mu, req, d, phiMn: 0.9 * E060.Mn(p.As, 100, d, fc, fy), ok: r.ok && !p.short && p.As <= AmaxN + 1e-6 }, p); };
+  const axn = (arr, q) => (arr === g.xs ? String(q + 1) : String.fromCharCode(65 + q)), pans = [];
+  for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) { if (!has(i, j)) continue;
+    const a = Math.max(0.5, g.xs[i + 1] - g.xs[i] - bX), b = Math.max(0.5, g.ys[j + 1] - g.ys[j] - bY), bc = [has(i - 1, j), has(i + 1, j), has(i, j - 1), has(i, j + 1)], F = PLATE.solve(a, b, bc), S = PLATE.solve(a, b, [false, false, false, false]), shortX = a <= b;
+    /* positivos: carga muerta con la continuidad real; carga viva con el promedio entre la continuidad real y los bordes articulados (alternancia) */
+    const dX = shortX ? dOut : dIn, dY = shortX ? dIn : dOut, MxP = 1.4 * wD * F.mx + 1.7 * wL * (F.mx + S.mx) / 2, MyP = 1.4 * wD * F.my + 1.7 * wL * (F.my + S.my) / 2;
+    pans.push({ i, j, a, b, bc, F, S, shortX, name: `${axn(g.xs, i)}–${axn(g.xs, i + 1)} / ${axn(g.ys, j)}–${axn(g.ys, j + 1)}`, MxP, MyP, neg: F.e.map((c, q) => (bc[q] ? wu * c : (q < 2 ? MxP : MyP) / 3)), dX, dY }); }
+  if (!pans.length) return null;
+  /* en un borde compartido manda el mayor de los dos momentos negativos */
+  const at = (i, j) => pans.find(p => p.i === i && p.j === j); for (const p of pans) { const nb = [[p.i - 1, p.j, 1], [p.i + 1, p.j, 0], [p.i, p.j - 1, 3], [p.i, p.j + 1, 2]]; p.negD = p.neg.map((m, q) => { const o = at(nb[q][0], nb[q][1]); return o && p.bc[q] ? Math.max(m, o.neg[nb[q][2]]) : m; }); }
+  let Vu = 0; const frag = (P.cargas.tab || 0) > 0, mes = mesTab(P), sec = { bf: 100, hf: h, bw: 100, h, d: dOut };
+  for (const p of pans) { p.botX = st(p.MxP, p.dX); p.botY = st(p.MyP, p.dY); p.top = p.negD.map(m => st(m, dOut)); p.ln = Math.min(p.a, p.b); p.per = 2 * (p.a + p.b); p.hmin = p.per * 100 / 180; p.okH = h >= p.hmin - 1e-6; p.Vu = wu * Math.max(0, p.ln / 2 - dOut / 100); Vu = Math.max(Vu, p.Vu);
+    /* deflexión: franja en la dirección corta con los momentos de la placa (9.6.2) */
+    const q0 = p.shortX ? 0 : 2, mP = p.shortX ? ['mx'] : ['my'], pos = c => c[mP[0]], M = { D: { m: wD * pos(p.F), a: p.bc[q0] ? -wD * p.F.e[q0] : 0, b: p.bc[q0 + 1] ? -wD * p.F.e[q0 + 1] : 0 }, L: { m: wL * (pos(p.F) + pos(p.S)) / 2, a: p.bc[q0] ? -wL * p.F.e[q0] : 0, b: p.bc[q0 + 1] ? -wL * p.F.e[q0 + 1] : 0 } };
+    p.def = Object.assign({ name: 'Tramo ' + p.name, L: p.ln }, deflex(p.ln, sec, { m: (p.shortX ? p.botX : p.botY).As, a: p.top[q0].As, b: p.top[q0 + 1].As }, [p.bc[q0], p.bc[q0 + 1]], M, fc, { frag, mes }));
+    p.ok = p.botX.ok && p.botY.ok && p.top.every(t => t.ok); }
+  /* tipos: paños con las mismas medidas, continuidad y acero */
+  const types = []; for (const p of pans) { const key = [p.a.toFixed(2), p.b.toFixed(2), p.bc.map(q => +q).join(''), p.botX.txt, p.botY.txt, p.top.map(t => t.txt).join()].join('|'); let t = types.find(q => q.key === key); if (!t) { t = { key, id: 'L' + (types.length + 1), ref: p, items: [] }; types.push(t); } t.items.push(p); p.tipo = t.id; }
+  const phiVc = 0.85 * 0.53 * sq * 100 * dOut / 1000, secs = [], bord = ['izquierdo', 'derecho', 'inferior', 'superior'];
+  for (const t of types) { const p = t.ref; secs.push(Object.assign({ tipo: 'tramo', name: `Paño ${t.id} · inferior ∥ X`, ln: p.a, hmin: p.hmin, okH: p.okH }, p.botX), Object.assign({ tipo: 'tramo', name: `Paño ${t.id} · inferior ∥ Y`, ln: p.b, hmin: p.hmin, okH: p.okH }, p.botY));
+    p.top.forEach((s, q) => secs.push(Object.assign({ tipo: 'apoyo', name: `Paño ${t.id} · superior, borde ${bord[q]}${p.bc[q] ? '' : ' (discontinuo)'}`, Mu: -s.Mu }, s, { Mu: -s.Mu }))); }
+  const rows = pans.map(p => p.def), def = { rows, frag, mes, ok: rows.every(r => r.ok), worst: rows.reduce((a, b) => (b.dT / b.limT > a.dT / a.limT ? b : a)) };
+  /* acero por m² de losa: dos mallas inferiores en todo el paño y bastones superiores en un cuarto de la luz a cada lado */
+  const At = pans.reduce((s, p) => s + p.a * p.b, 0), kgm2 = pans.reduce((s, p) => s + p.a * p.b * 0.785 * (p.botX.As + p.botY.As) + 0.785 * 0.30 * (p.b * (p.top[0].As + p.top[1].As) * p.a + p.a * (p.top[2].As + p.top[3].As) * p.b) / 1, 0) / At * 1.08;
+  return { two: true, alig: false, h, d: dOut, dir: '2', spans: pans.map(p => p.ln), wD, wL, wu, w: wu, anc: 1, secs, pans, types, Vu, phiVc, okV: Vu <= phiVc, Amin, kgm2, temp: 'no hace falta acero adicional: las dos mallas cubren retracción y temperatura', def2: def,
+    partial: pans.reduce((s, p) => s + (g.xs[p.i + 1] - g.xs[p.i]) * (g.ys[p.j + 1] - g.ys[p.j]), 0) < 0.97 * R.slabOf(0).A,
+    ok: pans.every(p => p.ok) && Vu <= phiVc, okH: pans.every(p => p.okH), okH25: pans.every(p => p.okH), h25: Math.max(...pans.map(p => p.hmin)), nu: 0.2 };
+}
+
 /* ===== NTE E.070 Albañilería (R.M. N.° 011-2006-VIVIENDA) — muros confinados =====
    Análisis estático (E.030 Art. 33.2: permitido hasta 15 m) con diafragma rígido y torsión. Unidades: t, m; esfuerzos en kg/cm². */
 const E070 = {
@@ -2592,7 +2682,12 @@ function drawPlan(R, o = {}) {
   const rtext = (x, y, t, deg, cls = 'bt') => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="middle" class="${cls}"${deg ? ` transform="rotate(${r1(deg)} ${r1(x)} ${r1(y)})"` : ''}>${esc(t)}</text>`;
   if (!o.foots) {
     g += S.path(ringD(g0.rings), 'slab eo');
-    if (!o.noSlabDir) {
+    if (!o.noSlabDir && R.two) { const gr = g0.grid, sc_ = R.stairC; let first = true;
+      for (let j = 0; j < gr.ny; j++) for (let i = 0; i < gr.nx; i++) { if (!(gr.ctop(i, j) > 0) || (sc_ && sc_.ci === i && sc_.cj === j)) continue; const cx = (gr.xs[i] + gr.xs[i + 1]) / 2, cy = (gr.ys[j] + gr.ys[j + 1]) / 2, L = Math.min(gr.xs[i + 1] - gr.xs[i], gr.ys[j + 1] - gr.ys[j]) * 0.24 * s, px_ = X(cx), py = Y(cy);
+        g += S.arrow(px_, py, px_ + L, py, 'sdir') + S.arrow(px_, py, px_ - L, py, 'sdir') + S.arrow(px_, py, px_, py + L, 'sdir') + S.arrow(px_, py, px_, py - L, 'sdir');
+        if (o.slab2) { const pn = o.slab2.pans.find(q => q.i === i && q.j === j); if (pn) g += S.text(px_ + 7, py - 7, pn.tipo, 'lblb', 'start'); }
+        else if (first) { first = false; g += S.text(px_, py + L + 13, `Losa maciza h = ${nf(P.sec.losa.h / 100, 2)}`, 'bt', 'middle'); } } }
+    else if (!o.noSlabDir) {
       const bm = g0.beams.filter(b => !(Math.abs(isX ? nd[b.j].y - nd[b.i].y : nd[b.j].x - nd[b.i].x) < 0.26 * b.L)), nxs = Math.max(1, Math.round(g0.Lx / 5)), nys = Math.max(1, Math.round(g0.Ly / 5)), done = new Set(); let first = true;
       for (let i = 0; i < nxs; i++) for (let j = 0; j < nys; j++) {
         const x = g0.x0 + g0.Lx * (i + 0.5) / nxs, y = g0.y0 + g0.Ly * (j + 0.5) / nys; if (!g0.insideAt(x, y, 0)) continue;
@@ -2629,6 +2724,7 @@ function drawPlan(R, o = {}) {
     if (o.beamText) { const t = o.beamText(R.frames[b.al], b.bay); if (t) { const mxp = X((p.x + e.x) / 2), myp = Y((p.y + e.y) / 2), off = w * s / 2 + 4, deg = -Math.atan2(sn, cs) * 180 / Math.PI; g += rtext(mxp - sn * off * (hor ? 1 : 1), myp - cs * off, t, Math.abs(deg) > 90 ? deg + 180 : deg); } }
   }
   if (!o.foots && !g0.full) { const rs = g0.ringsAt(R.n - 1), kr = Math.min(...nd.filter(p => p.top < R.n).map(p => p.top)); g += S.path(ringD(rs), 'ret'); const r0 = rs.find(r => !r.hole); if (r0) { const cx = r0.pts.reduce((a, p) => a + p[0], 0) / r0.pts.length, cy = Math.max(...r0.pts.map(p => p[1])); g += S.text(X(cx), Y(cy) + 13, `${kr + 1 >= R.n ? `planta del piso ${R.n}` : `planta de los pisos ${kr + 1} a ${R.n}`}`, 'rett'); } }
+  if (!o.foots) g += stairSymbol(R, X, Y);
   for (const w of R.pans || []) if (w.k === 0) { const p = nd[w.i], mx = p.x + w.cs * (w.ei + w.Lm / 2), my = p.y + w.sn * (w.ei + w.Lm / 2); g += S.poly(quad(mx, my, w.Lm / 2, w.t / 2, w.cs, w.sn), 'wallp wallm', S.tip(`${w.name}: muro de albañilería de ${nf(w.t * 100, 0)} cm entre ejes, L = ${nf(w.Lp, 2)} m`), true); }
   for (const v of R.vert) {
     const sel = o.sel && o.sel.i === v.a, extra = o.colClass ? o.colClass(v) : '', act = o.pick && (!o.pickKind || o.pickKind === v.kind) ? ` data-act="${o.pick}" data-i="${v.a}" data-j="0"` : '';
@@ -2693,6 +2789,16 @@ function drawElev(R, side) {
   return S.svg(W, Hh, g, Fr ? 'Elevación frontal' : 'Elevación lateral', 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
 }
 /* tabiques interiores que coloca el usuario: { dir: 'X'|'Y', pos, a, b, t, desde, hasta, puerta } */
+/* escalera en planta: paño sin losa, dos tramos con sus pasos, descanso y flecha de subida */
+function stairSymbol(R, X, Y) {
+  const c = R.stairC; if (!c) return ''; const e = R.P.esc, isY = c.sd === 'Y', far = !!+e.lleg, p = (+e.paso || 25) / 100, u0 = isY ? c.ya : c.xa, u1 = isY ? c.yb : c.xb, v0 = isY ? c.xa : c.ya, vm = (isY ? c.xa + c.xb : c.ya + c.yb) / 2, run = Math.max(0.5, c.need - c.des), sg = far ? -1 : 1, uA = far ? u1 : u0;
+  const pt = (u, v) => (isY ? [X(v), Y(u)] : [X(u), Y(v)]), ln = (ua, va, ub, vb, cls) => { const a = pt(ua, va), b = pt(ub, vb); return S.line(a[0], a[1], b[0], b[1], cls); }, wA = vm - c.anc, wB = vm + c.anc;
+  let g = S.poly([pt(u0, v0), pt(u1, v0), pt(u1, v0 + c.Ws), pt(u0, v0 + c.Ws)], 'stv', S.tip(`Paño de la escalera: sin losa. Dos tramos de ${nf(c.anc, 2)} m y descanso de ${nf(c.des, 2)} m`), true);
+  const n = Math.max(2, Math.round(run / p)); for (let q = 0; q <= n; q++) g += ln(uA + sg * q * run / n, wA, uA + sg * q * run / n, wB, 'stl');
+  g += ln(uA, wA, uA + sg * (run + c.des), wA, 'stl') + ln(uA, wB, uA + sg * (run + c.des), wB, 'stl') + ln(uA, vm, uA + sg * run, vm, 'stl') + ln(uA + sg * (run + c.des), wA, uA + sg * (run + c.des), wB, 'stl');
+  const a = pt(uA + sg * 0.15, vm - c.anc / 2), b = pt(uA + sg * (run - 0.1), vm - c.anc / 2), m = pt(uA + sg * (run + c.des / 2), vm); g += S.arrow(a[0], a[1], b[0], b[1], 'sdir') + S.text(m[0], m[1] + 3, 'Escalera', 'tk', 'middle');
+  return g;
+}
 function arqTabs(R, k) { const A = R.P.arq || {}, out = []; for (const t of A.tabs || []) { if (k + 1 < (+t.desde || 1) || k + 1 > (+t.hasta || 99)) continue; const a = Math.min(+t.a, +t.b), b = Math.max(+t.a, +t.b), L = b - a; if (!(L > 0.2) || !isFinite(+t.pos)) continue; const inX = t.dir !== 'Y'; out.push({ cs: inX ? 1 : 0, sn: inX ? 0 : 1, x0: inX ? a : +t.pos, y0: inX ? +t.pos : a, L, t: Math.max(8, +t.t || 15) / 100, door: +t.puerta > 0 && +t.puerta + 0.9 <= L - 0.05 ? +t.puerta : 0 }); } return out; }
 /* planta de arquitectura de un piso: muros de fachada cortados, ventanas, puertas, tabiques, columnas, ejes y cotas */
 function drawArqPlan(R, k) {
@@ -2709,6 +2815,7 @@ function drawArqPlan(R, k) {
     if (w.blind) { g += quad(w.mx, w.my, w.L / 2, 0.075, e.cs, e.sn, 'awcut'); continue; }
     const s2 = (w.L - w.ww) / 2, pA = at(-(w.ww / 2 + s2 / 2)), pB = at(w.ww / 2 + s2 / 2); g += quad(pA[0], pA[1], s2 / 2, 0.075, e.cs, e.sn, 'awcut') + quad(pB[0], pB[1], s2 / 2, 0.075, e.cs, e.sn, 'awcut');
     g += w.door ? door(w.mx, w.my, e.cs, e.sn, w.ww) : quad(w.mx, w.my, w.ww / 2, 0.075, e.cs, e.sn, 'awin') + S.line(X(w.mx - e.cs * w.ww / 2), Y(w.my - e.sn * w.ww / 2), X(w.mx + e.cs * w.ww / 2), Y(w.my + e.sn * w.ww / 2), 'aline'); }
+  if (R.stairC && k <= R.stairC.top) g += stairSymbol(R, X, Y);
   for (const t of arqTabs(R, k)) { const seg = (a, b) => (b - a > 0.02 ? quad(t.x0 + t.cs * (a + b) / 2, t.y0 + t.sn * (a + b) / 2, (b - a) / 2, t.t / 2, t.cs, t.sn, 'atab') : '');
     g += t.door ? seg(0, t.door) + seg(t.door + 0.9, t.L) + door(t.x0 + t.cs * (t.door + 0.45), t.y0 + t.sn * (t.door + 0.45), t.cs, t.sn, 0.9) : seg(0, t.L); }
   for (const p of nd) if (p.top > k) { const v = R.vk[p.a][k]; g += quad(v.x, v.y, v.bx / 2, v.by / 2, v.s1[0], v.s1[1], 'col'); }
@@ -2780,7 +2887,8 @@ function drawIso(R, view) {
       pc(-(w.ww / 2 + sp / 2), sp / 2, z0, w.zt, CA.wall); pc(w.ww / 2 + sp / 2, sp / 2, z0, w.zt, CA.wall); if (w.sill > 0) pc(0, w.ww / 2, z0, z0 + w.sill, CA.wall); pc(0, w.ww / 2, z0 + w.head, w.zt, CA.wall); pc(0, w.ww / 2, z0 + w.sill, z0 + w.head, w.door ? CA.door : CA.glass, w.door ? '' : ' fill-opacity=".55"', 0.04); }
     items.sort((a, b) => b[0] - a[0]); for (const it of items) g += prism(it[1], it[2], it[3], it[4], it[5]);
     const rs = g0.ringsAt(k); if (!show('losa')) continue; if (se < 0.999) for (const r of rs) g += sides(r.pts, z1 - R.tl, z1, C.slab);
-    g += `<path d="${rs.map(r => 'M' + r.pts.map(p => { const w = px(p[0], p[1], z1); return r1(w[0]) + ' ' + r1(w[1]); }).join('L') + 'Z').join('')}" fill="${arq ? CA.slab : C.slab}" fill-opacity="${arq ? '1' : res === 'dc' ? '.22' : '.5'}" fill-rule="evenodd" stroke="${C.ink}" stroke-width=".55"/>`;
+    const scv = R.stairC && k < R.stairC.top ? [{ pts: [[R.stairC.xa, R.stairC.ya], [R.stairC.xb, R.stairC.ya], [R.stairC.xb, R.stairC.yb], [R.stairC.xa, R.stairC.yb]] }] : [];      // vacío de la escalera
+    g += `<path d="${rs.concat(scv).map(r => 'M' + r.pts.map(p => { const w = px(p[0], p[1], z1); return r1(w[0]) + ' ' + r1(w[1]); }).join('L') + 'Z').join('')}" fill="${arq ? CA.slab : C.slab}" fill-opacity="${arq ? '1' : res === 'dc' ? '.22' : '.5'}" fill-rule="evenodd" stroke="${C.ink}" stroke-width=".55"/>`;
     if (arq) { const its = arqBays(R, k, true).map(w => [dep(w.xm, w.ym), rectF(w.xm, w.ym, w.e.L / 2, 0.075, w.e.cs, w.e.sn), z1, z1 + 1.0, CA.wall, '']); its.sort((a, b) => b[0] - a[0]); for (const it of its) g += prism(it[1], it[2], it[3], it[4], it[5]); }   // parapeto en los bordes de azotea y terraza
   }
   if (bub.length <= 26) for (const [p, t] of bub) g += S.bubble(p[0], p[1], t, 8);
@@ -3232,6 +3340,8 @@ function checksCA(R, Dg) {
     if (E2.length) { const bad = E2.filter(f => !f.ok || !f.edge.tor.ok || !f.edge.upOK), m = E2.reduce((a, f) => (f.edge.e > a.edge.e ? f : a)), nt = E2.filter(f => f.edge.tor.need).length;
       add('E.050 / E.060', 'Zapatas de muro en lindero', bad.length ? `${bad.map(f => f.id).join(', ')}: ${!bad[0].edge.upOK ? 'la viga de conexión levanta a la columna interior' : !bad[0].edge.tor.ok ? 'la torsión de la zapata no se resuelve con estribos: aumente el peralte' : 'no cumple'}` : `${E2.length} zapata(s) excéntrica(s) con su borde en el lindero y viga de conexión; la mayor excentricidad es ${nf(m.edge.e, 2)} m en ${m.id} (reacción × ${nf(m.edge.k, 2)})` + (nt ? `; ${nt} llevan estribos cerrados por torsión` : ''), bad.length ? 'bad' : 'ok', 'E.060 Cap. 15 y 11.6'); }
     if (S2.length) add('E.050', 'Zapatas de muro en lindero: sin viga de conexión', `${S2.map(f => f.id).join(', ')}: el muro está sobre un lindero y no tiene viga de cimentación perpendicular; la zapata centrada invade el lote vecino. Active las vigas de cimentación`, 'bad', 'criterio de diseño'); }
+  if (Dg.slab && Dg.slab.two && Dg.slab.partial) add('E.060', 'Losa: paños no rectangulares', 'hay paños que no son rectángulos entre cuatro vigas (bordes inclinados o voladizos): el diseño en dos direcciones cubre solo los rectangulares; arme los demás como el paño vecino más exigido o revíselos aparte', 'warn', 'alcance del programa');
+  if (R.stairC) { const c = R.stairC, okF = c.fitsW && c.fitsL; add('E.020', 'Escalera: ubicación en la planta', okF ? `paño de ${nf(c.Ws, 2)} × ${nf(c.Ls, 2)} m sin losa en ${c.top} piso(s); la escalera descarga ${nf(c.st[0].D + c.st[0].L, 1)} t por entrepiso en la viga de llegada y en las dos columnas del descanso` : !c.fitsW ? `los dos tramos (${nf(2 * c.anc, 2)} m) no caben en el ancho del paño (${nf(c.Ws, 2)} m)` : `el tramo más el descanso (${nf(c.need, 2)} m) no caben en el largo del paño (${nf(c.Ls, 2)} m)`, okF ? 'ok' : 'bad', 'criterio de modelado'); }
   if (Dg.mat) { const m = Dg.mat, w = m.worst, g0 = m.cases[0], pm = m.pun.reduce((a, b) => (b.dc > a.dc ? b : a)), nb = m.pun.filter(q => !q.ok);
     add('E.050', 'Platea: presión por gravedad', `q máx = ${nf(g0.max, 1)} ${g0.max <= g0.lim + 1e-9 ? '≤' : '>'} ${nf(g0.lim, 1)} t/m² (neta) · platea de ${nf(m.g.A, 0)} m² y ${nf(m.h * 100, 0)} cm`, g0.max <= g0.lim + 1e-9 ? 'ok' : 'bad', 'método rígido');
     add('E.050', 'Platea: presión con sismo', `${w.n}: q máx = ${nf(w.max, 1)} ${w.max <= w.lim + 1e-9 ? '≤' : '>'} ${nf(w.lim, 1)} t/m²` + (m.up.length ? `; una esquina se levanta en ${m.up.length} combinación(es): aumente el volado o el espesor` : '; sin levantamiento'), m.cases.every(c => c.ok) ? 'ok' : 'bad', 'E.050 · E.030 Art. 64');
@@ -3294,7 +3404,7 @@ function adviseCA(R, Dg, C) {
     if (!sl.ok) why.push(sl.okV ? 'el acero previsto no alcanza' : `cortante Vu = ${nf(sl.Vu, 2)} t > φVc = ${nf(sl.phiVc, 2)} t`);
     if (!df.ok) { const w = df.worst; why.push(w.dT > w.limT ? `deflexión diferida + viva = ${Ln(w.rT)} > L/${w.nT} en el ${w.name.toLowerCase()}` : `deflexión por carga viva = ${Ln(w.rL)} > L/360 en el ${w.name.toLowerCase()}`); }
     let hs = null; if (why.length) { const need = S.losa.h + 1; hs = alig ? [17, 20, 25, 30].find(o => o >= need - 1e-9) || null : Math.min(40, up5(need)); if (hs === S.losa.h) hs = null; }
-    row({ nom: `Losa ${alig ? 'aligerada' : 'maciza'} armada en ${S.losa.dir}`, act: `h = ${S.losa.h} cm`, pre: `L/25 = ${nf(hreq, 1)} cm (luz ${nf(Lm, 2)} m)`, st: why.length ? 'bad' : 'ok', why: why.join('; ') || (S.losa.h < hreq - 1e-9 ? 'menor que L/25, pero la resistencia y las deflexiones calculadas cumplen' : ''), dc: Math.max(df.worst.dT / df.worst.limT, df.worst.dL / df.worst.limL), sug: hs ? `h = ${hs} cm` : why.length ? 'reduzca la luz con una viga intermedia, use losa maciza o coloque la tabiquería más tarde' : null, patch: hs ? { 'sec.losa.h': hs } : null });
+    row({ nom: sl.two ? 'Losa maciza en dos direcciones' : `Losa ${alig ? 'aligerada' : 'maciza'} armada en ${S.losa.dir}`, act: `h = ${S.losa.h} cm`, pre: sl.two ? `perímetro/180 = ${nf(sl.h25, 1)} cm` : `L/25 = ${nf(hreq, 1)} cm (luz ${nf(Lm, 2)} m)`, st: why.length ? 'bad' : 'ok', why: why.join('; ') || (S.losa.h < hreq - 1e-9 ? 'menor que L/25, pero la resistencia y las deflexiones calculadas cumplen' : ''), dc: Math.max(df.worst.dT / df.worst.limT, df.worst.dL / df.worst.limL), sug: hs ? `h = ${hs} cm` : why.length ? 'reduzca la luz con una viga intermedia, use losa maciza o coloque la tabiquería más tarde' : null, patch: hs ? { 'sec.losa.h': hs } : null });
   }
   /* --- vigas por dirección --- */
   if (on('vigas')) for (const [key, nom, isX] of [['vx', 'Vigas en X', true], ['vy', 'Vigas en Y', false]]) {
@@ -3861,6 +3971,7 @@ function metradoCA(R, Dg) {
   if (alc.losa !== false) {
     const secs = Dg.slab.secs || [], avg = t => { const q = secs.filter(s => s.tipo === t); return q.length ? q.reduce((s, x) => s + x.As, 0) / q.length : 0; }, aT = avg('tramo'), aA = avg('apoyo');
     kgm2 = alig ? 2.5 * 0.785 * (aT + 0.6 * aA) + 4 * kgm('6 mm') : 0.785 * (aT + 0.6 * aA) + 0.785 * 0.0018 * 100 * lo.h;
+    if (Dg.slab.two) kgm2 = Dg.slab.kgm2;
     const cpm2 = alig ? 0.05 + (lo.h - 5) / 100 * 0.25 : hl;
     for (let k = 0; k < R.n; k++) {
       let cols = 0; for (const p of R.nodes) if (p.top > k) { const v = R.vk[p.a][k]; cols += v.bx * v.by; }
@@ -3969,7 +4080,7 @@ const VIEWS_CA = {
     form() {
       const P = ST.P, g = P.geo, par = g.par, f = g.forma, sz = (lab, k) => `<div class="fld"><label>${lab}</label><div class="inp two">${cell(`sec.${k}.b`, { al: lab + ' ancho' })}<span class="x">×</span>${cell(`sec.${k}.h`, { al: lab + ' peralte' })}<span class="un">cm</span></div></div>`;
       let G = null; try { G = GEO.build(P); } catch (e) { }
-      const nodeO = G ? G.nodes.map(q => [q.name, q.name]) : P.placas.map(p => [p.nudo, p.nudo]), panO = G ? G.beams.map(b => [G.nodes[b.i].name + '-' + G.nodes[b.j].name, G.nodes[b.i].name + ' – ' + G.nodes[b.j].name]) : (P.paneles || []).map(q => [q.tramo, q.tramo]);
+      const nodeO = G ? G.nodes.map(q => [q.name, q.name]) : P.placas.map(p => [p.nudo, p.nudo]), escO = G && G.grid ? (() => { const o = [], g = G.grid; for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) if (g.ctop(i, j) > 0) o.push([i + ',' + j, `Ejes ${i + 1}–${i + 2} / ${String.fromCharCode(65 + j)}–${String.fromCharCode(66 + j)} · ${nf(g.xs[i + 1] - g.xs[i], 2)} × ${nf(g.ys[j + 1] - g.ys[j], 2)} m`]); return o; })() : [], panO = G ? G.beams.map(b => [G.nodes[b.i].name + '-' + G.nodes[b.j].name, G.nodes[b.i].name + ' – ' + G.nodes[b.j].name]) : (P.paneles || []).map(q => [q.tramo, q.tramo]);
       const del = (k, i, al) => `<td><button type="button" class="ic" data-act="delrow" data-k="${k}" data-idx="${i}" aria-label="${al}">✕</button></td>`;
       const etab = (heads, rows, k, add) => `<div class="scroll"><table class="t edit"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}<th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div><button type="button" class="btn sm" data-act="addrow" data-k="${k}">${add}</button>`;
       const grid = ret => { const nx = par.lx.length, ny = par.ly.length; let h = `<div class="cells wide" style="grid-template-columns:repeat(${nx},minmax(0,1fr))" role="group" aria-label="${ret ? 'Paños de los pisos superiores' : 'Paños de la planta'}">`; for (let j = ny - 1; j >= 0; j--) for (let i = 0; i < nx; i++) { const c = i + ',' + j, off = par.off.includes(c), ro = par.ret.off.includes(c), on = ret ? !off && !ro : !off; h += `<button type="button" class="cl ${on ? 'on' : ''}${ret && off ? ' na' : ''}" ${ret && off ? 'disabled' : `data-act="cell" data-c="${c}"${ret ? ' data-ret="1"' : ''}`} aria-pressed="${on}" aria-label="Paño ${ejeNum(i)}–${ejeNum(i + 1)} / ${ejeLet(j)}–${ejeLet(j + 1)}">${on ? '■' : '·'}</button>`; } return h + '</div>'; };
@@ -3990,8 +4101,8 @@ const VIEWS_CA = {
         + (f !== 'libre' ? `<div class="fld wide"><button type="button" class="btn sm" data-act="alibre">Convertir a planta libre para editar nudo por nudo</button></div>` : '');
       return alcBox(true) + grp('Planta y alturas', gf)
         + grp('Secciones', sz('Columnas de esquina', 'colE') + sz('Columnas de borde', 'colB') + sz('Columnas interiores', 'colI') + sz('Vigas en X', 'vx') + sz('Vigas en Y', 'vy') + fld('Brazo rígido en nudos', 'sec.fz', { num: true, opts: [[0, 'Sin brazo rígido'], [0.5, '50 % de la sección'], [1, '100 % de la sección']] }), 'Ancho en X × peralte en Y para columnas; ancho × peralte para vigas. Las vigas inclinadas usan la sección de la dirección más cercana.')
-        + grp('Losa', fld('Tipo', 'sec.losa.tipo', { re: true, opts: [['alig', 'Aligerada en una dirección'], ['mac', 'Maciza en una dirección']] }) + (P.sec.losa.tipo === 'alig' ? fld('Espesor', 'sec.losa.h', { num: true, unit: 'cm', opts: [17, 20, 25, 30].map(v => [v, v]) }) : fld('Espesor', 'sec.losa.h', { unit: 'cm', step: 1 })) + fld('Dirección de armado', 'sec.losa.dir', { opts: [['X', 'Paralela a X'], ['Y', 'Paralela a Y']] }) + fld('La tabiquería se coloca', 'sec.losa.mes', { num: true, opts: [[0, 'De inmediato, al desencofrar'], [1, 'Al mes'], [3, 'A los 3 meses'], [6, 'A los 6 meses'], [12, 'Al año']], hint: 'Para la deflexión diferida que puede dañar los tabiques (Tabla 9.2).' }))
-        + grp('Escalera', fld('Diseñar la escalera', 'esc.on', { type: 'chk', re: true }) + (P.esc.on ? fld('Ancho del tramo', 'esc.ancho', { unit: 'm', step: 0.05 }) + fld('Largo del descanso', 'esc.desc', { unit: 'm', step: 0.05 }) + fld('Paso', 'esc.paso', { unit: 'cm', step: 0.5 }) + fld('Contrapaso deseado', 'esc.cp', { unit: 'cm', step: 0.5, hint: 'Se ajusta para dividir exacto la altura.' }) + fld('Garganta (espesor)', 'esc.t', { unit: 'cm', step: 1 }) + fld('Apoyos', 'esc.apoyo', { opts: [['ss', 'Simplemente apoyada'], ['mono', 'Monolítica con vigas']] }) + fld('Carga viva', 'esc.cv', { unit: 'kg/m²', hint: '0 = según el uso (E.020).' }) + fld('Acabados', 'esc.acab', { unit: 'kg/m²' }) + fld('Pisos que sube', 'esc.pisos', { hint: '0 = todos.' }) : ''), 'Dos tramos por piso con descanso intermedio. El diseño está en Diseño › Escalera.')
+        + grp('Losa', fld('Tipo', 'sec.losa.tipo', { re: true, opts: [['alig', 'Aligerada en una dirección'], ['mac', 'Maciza en una dirección'], ['mac2', 'Maciza en dos direcciones']] }) + (P.sec.losa.tipo === 'alig' ? fld('Espesor', 'sec.losa.h', { num: true, unit: 'cm', opts: [17, 20, 25, 30].map(v => [v, v]) }) : fld('Espesor', 'sec.losa.h', { unit: 'cm', step: 1 })) + (P.sec.losa.tipo === 'mac2' ? '' : fld('Dirección de armado', 'sec.losa.dir', { opts: [['X', 'Paralela a X'], ['Y', 'Paralela a Y']] })) + fld('La tabiquería se coloca', 'sec.losa.mes', { num: true, opts: [[0, 'De inmediato, al desencofrar'], [1, 'Al mes'], [3, 'A los 3 meses'], [6, 'A los 6 meses'], [12, 'Al año']], hint: 'Para la deflexión diferida que puede dañar los tabiques (Tabla 9.2).' }))
+        + grp('Escalera', fld('Diseñar la escalera', 'esc.on', { type: 'chk', re: true }) + (P.esc.on ? fld('Ancho del tramo', 'esc.ancho', { unit: 'm', step: 0.05 }) + fld('Largo del descanso', 'esc.desc', { unit: 'm', step: 0.05 }) + fld('Paso', 'esc.paso', { unit: 'cm', step: 0.5 }) + fld('Contrapaso deseado', 'esc.cp', { unit: 'cm', step: 0.5, hint: 'Se ajusta para dividir exacto la altura.' }) + fld('Garganta (espesor)', 'esc.t', { unit: 'cm', step: 1 }) + fld('Apoyos', 'esc.apoyo', { opts: [['ss', 'Simplemente apoyada'], ['mono', 'Monolítica con vigas']] }) + fld('Carga viva', 'esc.cv', { unit: 'kg/m²', hint: '0 = según el uso (E.020).' }) + fld('Acabados', 'esc.acab', { unit: 'kg/m²' }) + fld('Pisos que sube', 'esc.pisos', { hint: '0 = todos.' }) + (escO.length ? fld('Paño de la escalera', 'esc.pano', { wide: true, re: true, opts: [['', 'Sin ubicar: no cambia el modelo']].concat(escO), hint: 'Ese paño queda sin losa y la escalera descarga en sus vigas y columnas.' }) + (P.esc.pano ? fld('Tramos paralelos a', 'esc.sent', { opts: [['', 'El lado largo del paño'], ['X', 'X'], ['Y', 'Y']] }) + fld('Llegada a cada piso en', 'esc.lleg', { num: true, opts: [[0, 'El eje de menor número o letra'], [1, 'El eje de mayor número o letra']] }) : '') : '') : ''), 'Dos tramos por piso con descanso intermedio. El diseño está en Diseño › Escalera.')
         + `<fieldset class="grp"><legend>Arquitectura: tabiques interiores</legend><p class="hint">Solo para los planos y la vista 3D de arquitectura; su peso ya está en la carga de tabiquería. Dirección X = paralelo al eje X. «Posición» es la coordenada del tabique (Y si va en X, X si va en Y); «De» y «A», dónde empieza y termina. «Puerta a» 0 = sin puerta.</p>${(P.arq.tabs || []).length ? `<div class="scroll"><table class="t edit"><thead><tr><th>Dir.</th><th>Posición (m)</th><th>De (m)</th><th>A (m)</th><th>t (cm)</th><th>Desde piso</th><th>Hasta piso</th><th>Puerta a (m)</th><th></th></tr></thead><tbody>${P.arq.tabs.map((t, k) => `<tr><td>${cell(`arq.tabs.${k}.dir`, { opts: [['X', 'X'], ['Y', 'Y']], al: 'Dirección' })}</td><td>${cell(`arq.tabs.${k}.pos`, { al: 'Posición' })}</td><td>${cell(`arq.tabs.${k}.a`, { al: 'Inicio' })}</td><td>${cell(`arq.tabs.${k}.b`, { al: 'Fin' })}</td><td>${cell(`arq.tabs.${k}.t`, { al: 'Espesor' })}</td><td>${cell(`arq.tabs.${k}.desde`, { al: 'Desde el piso' })}</td><td>${cell(`arq.tabs.${k}.hasta`, { al: 'Hasta el piso' })}</td><td>${cell(`arq.tabs.${k}.puerta`, { al: 'Distancia a la puerta' })}</td><td><button type="button" class="ic" data-act="deltab" data-idx="${k}" aria-label="Quitar tabique">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addtab">+ Agregar tabique</button></fieldset>`
         + `<fieldset class="grp"><legend>Placas y muros de albañilería</legend><p class="hint">Cada muro reemplaza a la columna de su nudo. Material «Albañilería» = muro de albañilería confinada (E.070): declare esa dirección como «Albañilería confinada» en Sismo. Ángulo: 0° = paralela a X, 90° = paralela a Y. «Desde» mayor que 1 modela una placa que nace sobre una columna; «Hasta» 99 significa hasta la azotea.</p>${P.placas.length ? `<div class="scroll"><table class="t edit"><thead><tr><th>Nudo</th><th>Material</th><th>Áng. (°)</th><th>L (m)</th><th>t (cm)</th><th>Desde</th><th>Hasta</th><th></th></tr></thead><tbody>${P.placas.map((p, k) => `<tr><td>${cell(`placas.${k}.nudo`, { opts: nodeO, al: 'Nudo' })}</td><td>${cell(`placas.${k}.mat`, { opts: [['ca', 'Concreto'], ['alb', 'Albañilería']], al: 'Material' })}</td><td>${cell(`placas.${k}.ang`, { al: 'Ángulo' })}</td><td>${cell(`placas.${k}.L`, { al: 'Longitud' })}</td><td>${cell(`placas.${k}.t`, { al: 'Espesor' })}</td><td>${cell(`placas.${k}.desde`, { al: 'Desde el piso' })}</td><td>${cell(`placas.${k}.hasta`, { al: 'Hasta el piso' })}</td><td><button type="button" class="ic" data-act="delplaca" data-idx="${k}" aria-label="Quitar placa">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addplaca">+ Agregar placa</button></fieldset>`
         + `<fieldset class="grp"><legend>Muros de albañilería entre ejes</legend><p class="hint">Muro portante de albañilería confinada que llena el tramo entre dos columnas vecinas. Las columnas se conservan y hacen de confinamiento. En Sismo, declare «Albañilería confinada» en la dirección de estos muros.</p>${(P.paneles || []).length ? `<div class="scroll"><table class="t ed"><thead><tr><th>Tramo</th><th>t (cm)</th><th>Desde</th><th>Hasta</th><th></th></tr></thead><tbody>${P.paneles.map((q, k) => `<tr><td>${cell(`paneles.${k}.tramo`, { opts: panO.some(o => o[0] === q.tramo) ? panO : panO.concat([[q.tramo, q.tramo + ' (no existe)']]), al: 'Tramo' })}</td><td>${cell(`paneles.${k}.t`, { al: 'Espesor' })}</td><td>${cell(`paneles.${k}.desde`, { al: 'Desde el piso' })}</td><td>${cell(`paneles.${k}.hasta`, { al: 'Hasta el piso' })}</td><td><button type="button" class="ic" data-act="delpan" data-idx="${k}" aria-label="Quitar muro">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addpan">+ Agregar muro entre ejes</button></fieldset>`;
@@ -4092,6 +4203,13 @@ const DSUB = {
   },
   losa(R, Dg) {
     const sl = Dg.slab, df = sl.def, w = df.worst, mt = df.mes === 0 ? 'tabiquería colocada de inmediato' : `tabiquería colocada ${df.mes === 1 ? 'al mes' : df.mes === 12 ? 'al año' : `a los ${df.mes} meses`}`;
+    if (sl.two) { const cc = t => t.replace(' m', ''), bn = p => p.bc.filter(Boolean).length;
+      return card(`Losa maciza de ${sl.h} cm en dos direcciones`, fig(drawPlan(R, { cm: true, slab2: sl }), 'Cada paño con su tipo. Las flechas indican que la losa se arma en las dos direcciones.')
+        + kv([['Carga muerta · viva', `${nf(sl.wD * 1000, 0)} · ${nf(sl.wL * 1000, 0)} kg/m²`], ['Carga última 1.4CM + 1.7CV', `${nf(sl.wu * 1000, 0)} kg/m²`, '9.2.1'], ['Cortante a d de la cara', `Vu = ${nf(sl.Vu, 2)} t ${sl.okV ? '≤' : '>'} φVc = ${nf(sl.phiVc, 2)} t por metro`, '11.3'], ['Espesor mínimo de referencia', `perímetro / 180 = ${nf(sl.h25, 1)} cm ${sl.okH ? '≤' : '>'} ${sl.h} cm`, 'predimensionamiento'], ['Acero mínimo', `${nf(sl.Amin, 2)} cm²/m en cada dirección`, '9.7']])
+        + tbl(['Paño', 'Ejes', 'Luces libres (m)', 'Bordes continuos', 'M+ ∥X · ∥Y (t·m/m)', 'Inferior ∥ X', 'Inferior ∥ Y', 'Deflexión / límite'], sl.pans.map(p => ({ c: [p.tipo, esc(p.name), `${nf(p.a, 2)} × ${nf(p.b, 2)}`, bn(p), `${nf(p.MxP, 2)} · ${nf(p.MyP, 2)}`, cc(p.botX.txt), cc(p.botY.txt), util(p.def.dT / p.def.limT)], cls: p.ok && p.def.ok ? '' : 'bad' })))
+        + tbl(['Paño', 'M− en los bordes: izq. · der. · inf. · sup. (t·m/m)', 'Superior izquierdo', 'Superior derecho', 'Superior inferior', 'Superior superior'], sl.types.map(t => { const p = t.ref; return [t.id, p.negD.map((m, q) => nf(m, 2) + (p.bc[q] ? '' : '*')).join(' · '), ...p.top.map(q => cc(q.txt))]; }))
+        + `<p class="hint">Cada paño se analiza como una placa elástica apoyada en sus vigas (diferencias finitas, ν = 0.2), empotrada en los bordes donde la losa continúa y simplemente apoyada en los demás. En los momentos positivos, la carga viva se toma con el promedio entre esa continuidad y los bordes articulados, para cubrir la alternancia de cargas. En un borde compartido manda el mayor momento negativo de los dos paños; en los bordes discontinuos (*) se coloca acero superior para un tercio del momento positivo. «Izquierdo» y «derecho» son los bordes hacia el eje menor y mayor en X; «inferior» y «superior», en Y. El acero inferior de la dirección corta va abajo. Las vigas reciben la losa con la regla de los 45°. Deflexiones calculadas con la sección fisurada en la franja corta, ${mt}.</p>`, { ref: 'E.060 Cap. 9, 11 y 13' });
+    }
     return card(`Losa ${sl.alig ? 'aligerada' : 'maciza'} de ${sl.h} cm, armada en ${sl.dir}`, fig(chartSlab(sl), '') + fig(drawSlabSection(sl), '') + `<div>${kv([['Carga muerta · viva', `${nf(sl.wD * 1000, 0)} · ${nf(sl.wL * 1000, 0)} kg/m²`], ['Carga última 1.4CM + 1.7CV', `${nf(sl.wu * 1000, 0)} kg/m² → ${nf(sl.w * 1000, 0)} kg/m por ${sl.alig ? 'vigueta' : 'metro'}`, '9.2.1'], ['Cortante a d de la cara', `Vu = ${nf(sl.Vu, 2)} t ${sl.okV ? '≤' : '>'} φVc = ${nf(sl.phiVc, 2)} t`, sl.alig ? '8.11.8' : '11.3'], ['Acero de temperatura', esc(sl.temp), '9.7']])}</div>`
       + tbl(['Sección', 'Mu (t·m)', 'As requerido (cm²)', 'Refuerzo', 'φMn (t·m)', 'Peralte de la Tabla 9.1 (cm)', 'Estado'], sl.secs.map(x => [esc(x.name), nf(x.Mu, 2), nf(x.req, 2), x.txt, nf(x.phiMn, 2), x.hmin ? nf(x.hmin, 1) : '—', pill(x.ok ? 'ok' : 'bad', x.ok ? 'Cumple' : 'No cumple')]), 'num'), { ref: 'E.060 Cap. 8 a 10' })
       + card('Deflexiones de la losa', tbl(['Tramo', 'Luz (m)', 'Ie / Ig', 'Δ carga muerta (cm)', 'Δ carga viva (cm)', 'Admisible L/360 (cm)', 'Δ diferida + viva (cm)', `Admisible L/${w.nT} (cm)`, 'Estado'], df.rows.map(r => [esc(r.name), nf(r.L, 2), nf(r.Ie / r.Ig, 2), nf(r.dD, 2), `${nf(r.dL, 2)} <span class="mut">${Lr(r.rL)}</span>`, nf(r.limL, 2), `${nf(r.dT, 2)} <span class="mut">${Lr(r.rT)}</span>`, nf(r.limT, 2), pill(r.ok ? 'ok' : 'bad', r.ok ? 'Cumple' : 'No cumple')]), 'num')
@@ -4546,13 +4664,14 @@ function planosCA(R, Dg) {
 
   {
     const sl = Dg.slab, bOf = fr => Dg.beams.find(b => b.fr === fr), lv = R.hs.map((h, k) => [`Techo del piso ${k + 1}`, '+' + nf(R.zs[k + 1], 2), nf(h, 2)]).reverse();
-    const plan = plFig(drawPlan(R, { label: 'Planta de encofrado', beamText: (fr, bay) => { if (bay !== 0) return ''; const b = bOf(fr); return b ? `V-${fr.name} (${nf(b.b, 0)}×${nf(b.h, 0)})` : ''; }, colText: v => v.kind === 'W' ? (v.mat === 'alb' ? 'M' : 'PL') : (cOf[v.a] || '') }), 'PLANTA DE ENCOFRADO · TECHO TÍPICO', n => plE(n) + ' · secciones de vigas en centímetros', 720);
-    const c1 = plCol(LX, 1000, [plan, A.losa ? plFig(drawSlabSection(sl), sl.alig ? 'DETALLE DE LA LOSA ALIGERADA' : 'DETALLE DE LA LOSA MACIZA', 'sección transversal · medidas en centímetros', 260) : null]);
+    const plan = plFig(drawPlan(R, { label: 'Planta de encofrado', slab2: Dg.slab && Dg.slab.two ? Dg.slab : null, beamText: (fr, bay) => { if (bay !== 0) return ''; const b = bOf(fr); return b ? `V-${fr.name} (${nf(b.b, 0)}×${nf(b.h, 0)})` : ''; }, colText: v => v.kind === 'W' ? (v.mat === 'alb' ? 'M' : 'PL') : (cOf[v.a] || '') }), 'PLANTA DE ENCOFRADO · TECHO TÍPICO', n => plE(n) + ' · secciones de vigas en centímetros', 720);
+    const c1 = plCol(LX, 1000, [plan, A.losa && !sl.two ? plFig(drawSlabSection(sl), sl.alig ? 'DETALLE DE LA LOSA ALIGERADA' : 'DETALLE DE LA LOSA MACIZA', 'sección transversal · medidas en centímetros', 260) : null]);
     const c2 = plCol(1088, 552, [
+      A.losa && sl.two ? plTab('LOSA MACIZA EN DOS DIRECCIONES', [['Paño', 0.1], ['Ejes', 0.2], ['Inf. ∥ X', 0.17], ['Inf. ∥ Y', 0.17], ['Sup. en X: izq. · der.', 0.18], ['Sup. en Y: inf. · sup.', 0.18]], sl.pans.map(p => { const c = t => t.replace(' m', '').replace('ø ', 'ø').replace(' @ ', '@'); return [p.tipo, p.name, c(p.botX.txt), c(p.botY.txt), c(p.top[0].txt) + ' · ' + c(p.top[1].txt), c(p.top[2].txt) + ' · ' + c(p.top[3].txt)]; })) :
       A.losa ? plTab(sl.alig ? 'REFUERZO DE LA LOSA, POR VIGUETA' : 'REFUERZO DE LA LOSA, POR METRO', [['Sección', 0.4], ['Mu (t·m)', 0.15, 'r'], ['As (cm²)', 0.15, 'r'], ['Refuerzo', 0.3]], sl.secs.map(s => [s.name, nf(s.Mu, 2), nf(s.req, 2), s.txt])) : null,
       plTab('NIVELES', [['Nivel', 0.46], ['Cota (m)', 0.27, 'r'], ['Altura del piso (m)', 0.27, 'r']], lv),
-      plTab('SECCIONES', [['Elemento', 0.6], ['Sección (cm)', 0.4, 'c']], [['Vigas en la dirección X', `${P.sec.vx.b} × ${P.sec.vx.h}`], ['Vigas en la dirección Y', `${P.sec.vy.b} × ${P.sec.vy.h}`], [`Losa ${sl.alig ? 'aligerada' : 'maciza'} armada en ${sl.dir}`, `h = ${sl.h}`]]),
-      plNote('NOTAS DE ENCOFRADO Y LOSA', [sl.alig ? `Losa aligerada de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta): viguetas de 10 cm cada 40 cm, losa superior de 5 cm y ladrillo hueco de 30 × 30 × ${sl.h - 5} cm.` : `Losa maciza de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta).`, `Acero de temperatura: ${sl.temp}.`, `Sobrecarga de diseño: ${P.cargas.cv} kg/m² en los pisos y ${P.cargas.cvt} kg/m² en la azotea.`, 'Recubrimiento libre: 2 cm en losas y viguetas, 4 cm al estribo en vigas.', A.losa ? `Deflexiones calculadas con la tabiquería colocada ${sl.def.mes === 0 ? 'de inmediato' : sl.def.mes === 1 ? 'al mes' : sl.def.mes === 12 ? 'al año' : 'a los ' + sl.def.mes + ' meses'} de desencofrar.` : '', 'El refuerzo de cada viga está en las láminas de vigas y de desarrollo de vigas; el de las columnas, en la lámina de columnas.'].filter(Boolean))]);
+      plTab('SECCIONES', [['Elemento', 0.6], ['Sección (cm)', 0.4, 'c']], [['Vigas en la dirección X', `${P.sec.vx.b} × ${P.sec.vx.h}`], ['Vigas en la dirección Y', `${P.sec.vy.b} × ${P.sec.vy.h}`], [sl.two ? 'Losa maciza en dos direcciones' : `Losa ${sl.alig ? 'aligerada' : 'maciza'} armada en ${sl.dir}`, `h = ${sl.h}`]]),
+      plNote('NOTAS DE ENCOFRADO Y LOSA', [sl.alig ? `Losa aligerada de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta): viguetas de 10 cm cada 40 cm, losa superior de 5 cm y ladrillo hueco de 30 × 30 × ${sl.h - 5} cm.` : sl.two ? `Losa maciza de ${sl.h} cm armada en las dos direcciones: malla inferior corrida y acero superior en los bordes, hasta un cuarto de la luz a cada lado de la viga. El acero inferior de la dirección corta va abajo.` : `Losa maciza de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta).`, `Acero de temperatura: ${sl.temp}.`, `Sobrecarga de diseño: ${P.cargas.cv} kg/m² en los pisos y ${P.cargas.cvt} kg/m² en la azotea.`, 'Recubrimiento libre: 2 cm en losas y viguetas, 4 cm al estribo en vigas.', A.losa ? `Deflexiones calculadas con la tabiquería colocada ${sl.def.mes === 0 ? 'de inmediato' : sl.def.mes === 1 ? 'al mes' : sl.def.mes === 12 ? 'al año' : 'a los ' + sl.def.mes + ' meses'} de desencofrar.` : '', 'El refuerzo de cada viga está en las láminas de vigas y de desarrollo de vigas; el de las columnas, en la lámina de columnas.'].filter(Boolean))]);
     add('E-04', 'Encofrado y losa', c1.g + c2.g, 'Planta de encofrado con ejes, vigas, columnas y placas, dirección de la losa y su detalle de armado.', ['Cada pórtico lleva el nombre de su viga y la sección en centímetros; las columnas, su tipo.', 'Las flechas indican la dirección en que se arma la losa; las viguetas corren en esa dirección.', 'El cuadro de la losa da el acero negativo en cada apoyo y el positivo en cada tramo.']);
   }
 
@@ -5041,7 +5160,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '4.8', dlg: null, del: null, dp: null, sw: false,
+  ver: '4.9', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),

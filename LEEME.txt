@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.8
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.9
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,15 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 4.9
+- Losa maciza en dos direcciones: en Estructura > Losa elija «Maciza en dos direcciones». Cada
+  paño se analiza como una placa apoyada en sus vigas (comprobada con las soluciones clásicas),
+  con continuidad en los bordes donde la losa sigue. Da el acero inferior en X y en Y, el
+  superior de cada borde, el corte y las deflexiones. Las vigas reciben la losa a 45 grados.
+- Paño de la escalera: en Estructura > Escalera elija el paño donde va. Ese paño queda sin losa
+  y la escalera descarga en la viga de llegada y en las columnas del descanso. La escalera se
+  dibuja en la planta estructural, en las plantas de arquitectura y como vacío en el modelo 3D.
 
 NOVEDADES DE LA VERSIÓN 4.8
 - Platea de cimentación: en Proyecto > Suelo de cimentación elija «Platea». El programa calcula
