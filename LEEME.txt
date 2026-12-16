@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.0
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.1
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,16 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.1
+- Sótanos: en Estructura > Planta y alturas elija de 1 a 3 sótanos, su altura, el espesor del
+  muro (0 = lo calcula el programa) y la sobrecarga junto al muro; en Proyecto > Suelo de
+  cimentación, el ángulo de fricción. El sótano se considera una caja rígida con muros en todo
+  el contorno: el análisis sísmico no cambia (base en ±0.00) y la cimentación baja al fondo del
+  sótano con la carga de sus techos y columnas.
+- Muro de sótano: empuje en reposo, sobrecarga e incremento sísmico; acero de las dos caras,
+  cortante y cimiento corrido. Las columnas se revisan con su carga mayor y las placas, por
+  carga axial. Nueva pestaña Diseño > Sótano, lámina de planos, metrado, corte y modelo 3D.
 
 NOVEDADES DE LA VERSIÓN 5.0
 - Secciones que cambian en altura: en Estructura > Secciones que cambian en altura indique desde
