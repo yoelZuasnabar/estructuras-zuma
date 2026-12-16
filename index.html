@@ -628,6 +628,13 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 /* v4.9: paño de la escalera */
 .dw .stv{fill:var(--surface,#fff);fill-opacity:.92;stroke:var(--muted,#6b7785);stroke-width:.9;stroke-dasharray:5 3}.dw .stl{stroke:var(--ink-2,#3b4754);stroke-width:.7;fill:none}
 
+/* v5.0: secciones que cambian en altura */
+.t.ed td.two{white-space:nowrap}.t.ed td.two input{width:3.4em;min-width:0;display:inline-block}.t.ed td.two .x{margin:0 3px;color:var(--muted)}
+
+/* v5.0: techo inclinado */
+.dw .aroof{fill:#b5653a;fill-opacity:.9;stroke:var(--ink,#17202a);stroke-width:.8;stroke-linejoin:round}
+.dw .aroofl{fill:none;stroke:#b5653a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+
 </style>
 </head>
 <body>
@@ -645,7 +652,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.9 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.0 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -768,7 +775,7 @@ function defaultProject() {
     pid: '',                                           // identificador en «Mis proyectos» de este dispositivo
     proy: { nombre: 'Edificio multifamiliar de 5 pisos', ubic: 'Wanchaq, Cusco', prop: '', ing: '', cip: '', fecha: new Date().toISOString().slice(0, 10) },
     mat: { fc: 210, fy: 4200 },
-    geo: { np: 5, h1: 3.2, ht: 2.8, forma: 'pol', par: { lx: [5, 5, 5, 5], ly: [5, 4, 5], off: [], ret: { desde: 0, off: [] }, B: 16, H: 12, xa: 0, sx: 4, sy: 3, pts: [[0, 0], [20, 0], [20, 14], [0, 14]], R: 8, m: 12, nr: 2, centro: true }, nodes: [], beams: [], outline: [], holes: [] },
+    geo: { np: 5, h1: 3.2, ht: 2.8, techo: { tipo: 'plano', pend: 30 }, forma: 'pol', par: { lx: [5, 5, 5, 5], ly: [5, 4, 5], off: [], ret: { desde: 0, off: [] }, B: 16, H: 12, xa: 0, sx: 4, sy: 3, pts: [[0, 0], [20, 0], [20, 14], [0, 14]], R: 8, m: 12, nr: 2, centro: true }, nodes: [], beams: [], outline: [], holes: [] },
     sec: { colE: { b: 40, h: 40 }, colB: { b: 40, h: 40 }, colI: { b: 45, h: 45 }, vx: { b: 30, h: 50 }, vy: { b: 30, h: 50 }, losa: { tipo: 'alig', h: 25, dir: 'Y', mes: 3 }, fz: 0.5 },
     placas: [
       { nudo: '1B', ang: 90, L: 2.0, t: 25, desde: 1, hasta: 99 }, { nudo: '5B', ang: 90, L: 2.0, t: 25, desde: 1, hasta: 99 },
@@ -804,6 +811,9 @@ function defaultAlb() {
 /* proyectos guardados con la versión 1 (malla rectangular y placas por cruce de ejes) */
 /* Segundo ejemplo: vivienda de 3 pisos entre medianeras (lote de 8 × 15 m). Columnas de 40 × 25 como en la arquitectura,
    retiro en el tercer piso y dos placas de 1.50 m sobre los linderos para la dirección Y. Zona, suelo y cargas son supuestos. */
+/* secciones por piso: P.sec.cambios[{ desde, colE, colB, colI, vx, vy }] — desde el piso «desde» rigen las secciones de ese cambio */
+function secAt(S, key, k) { let s = S[key]; for (const c of (S.cambios || []).slice().sort((a, b) => a.desde - b.desde)) if (k + 1 >= +c.desde && c[key]) s = c[key]; return s; }
+function secRanges(S, n) { const cs = (S.cambios || []).map((c, i) => ({ c, i })).filter(q => +q.c.desde > 1 && +q.c.desde <= n).sort((a, b) => a.c.desde - b.c.desde), out = [{ from: 0, path: 'sec', get: k => S[k] }]; for (const q of cs) { if (out[out.length - 1].from === q.c.desde - 1) out.pop(); out.push({ from: q.c.desde - 1, path: `sec.cambios.${q.i}`, get: k => q.c[k] || S[k] }); } out.forEach((r, j) => { r.to = j + 1 < out.length ? out[j + 1].from - 1 : n - 1; }); return out; }
 function exampleCasa(comoPlano) { const P = defaultProject(); P.sistema = 'CA';
   Object.assign(P.proy, { nombre: 'Vivienda de 3 pisos · lote 8 × 15 m', ubic: '', prop: '' });
   P.geo.np = 3; P.geo.h1 = 3.0; P.geo.ht = 2.8; P.geo.forma = 'rect'; Object.assign(P.geo.par, { lx: [2.6, 5.0], ly: [3.6, 3.6, 3.25], off: [], ret: { desde: 3, off: ['0,0', '1,0'] } });
@@ -1340,7 +1350,13 @@ const GRAV = 9.81;
 function analyzeCA(P) {
   const warn = [];
   const geo = GEO.build(P), nodes = geo.nodes, nn = nodes.length, n = P.geo.np, Lx = geo.Lx, Ly = geo.Ly;
-  const hs = Array.from({ length: n }, (_, k) => k === 0 ? P.geo.h1 : P.geo.ht), zs = cum(hs), hn = zs[n];
+  const hs = Array.from({ length: n }, (_, k) => k === 0 ? P.geo.h1 : P.geo.ht);
+  /* techo inclinado: a dos aguas (cumbrera ∥ X o ∥ Y) o a un agua. El último piso se modela con la altura media del techo;
+     la losa y los acabados del techo pesan 1/cos θ por m² de planta; no hay parapeto */
+  let RF = null; { const tq = P.geo.techo || {}, tp = ['a2x', 'a2y', 'a1x', 'a1y'].includes(tq.tipo) ? tq.tipo : null, pend = tp ? Math.max(0, Math.min(100, +tq.pend || 0)) / 100 : 0;
+    if (tp && pend >= 0.03) { const tn = nodes.filter(q => q.top === n), xr0 = Math.min(...tn.map(q => q.x)), xr1 = Math.max(...tn.map(q => q.x)), yr0 = Math.min(...tn.map(q => q.y)), yr1 = Math.max(...tn.map(q => q.y)), alongY = tp === 'a2x' || tp === 'a1y', gable = tp[1] === '2', span = alongY ? yr1 - yr0 : xr1 - xr0, rise = pend * (gable ? span / 2 : span);
+      if (span > 0.5) { RF = { tipo: tp, pend, th: Math.atan(pend), rise, gable, alongY, span, u0: alongY ? yr0 : xr0, f: Math.hypot(1, pend), zRel: (x, y) => { const u = Math.max(0, Math.min(span, (alongY ? y : x) - (alongY ? yr0 : xr0))); return gable ? pend * (span / 2 - Math.abs(u - span / 2)) : pend * u; } }; hs[n - 1] += rise / 2; } } }
+  const zs = cum(hs), hn = zs[n]; if (RF) { RF.zE = zs[n] - RF.rise / 2; RF.zAt = (x, y) => RF.zE + RF.zRel(x, y); }
   const fc = P.mat.fc, E = 15000 * Math.sqrt(fc) * 10, G = E / 2.3, gc = 2.4, S = P.sec, fz = S.fz;
   const tl = S.losa.h / 100, wl = S.losa.tipo === 'alig' ? (LOSA_W[S.losa.h] || gc * tl * 0.62) : gc * tl, two = S.losa.tipo === 'mac2' && !!geo.grid, dir = two ? '2' : S.losa.dir === 'X' ? 'X' : 'Y';
   if (S.losa.tipo === 'mac2' && !two) warn.push('La losa en dos direcciones necesita una planta en malla de ejes: se calculó como losa maciza armada en ' + dir);
@@ -1355,7 +1371,7 @@ function analyzeCA(P) {
       /* mismo criterio que el diseño de la escalera: dos tramos por entrepiso (el primero con un contrapaso más si el total es impar) y un descanso de todo el ancho */
       const viv = /vivienda/i.test(Q.uso || ''), cvE = (+e.cv > 0 ? +e.cv : (viv ? 200 : Math.max(400, +Q.cv || 0))) / 1000, acabE = Math.max(0, +e.acab || 0) / 1000, des = Math.max(0, +e.desc || 0);
       const st = hs.map(h => { const nT = Math.max(4, Math.round(h / cpM)), cp = h / nT, nA = Math.ceil(nT / 2), nB = nT - nA, cosA = pasoM / Math.hypot(pasoM, cp), run = (nA - 1 + nB - 1) * pasoM, wFl = 2.4 * (tg / cosA + cp / 2) + acabE, wDs_ = 2.4 * tg + acabE; return { D: anc * run * wFl + 2 * anc * des * wDs_, L: (anc * run + 2 * anc * des) * cvE, need: (nA - 1) * pasoM + des }; });
-      const topE = Math.min(top, +e.pisos > 0 ? Math.round(+e.pisos) : n), need = Math.max(...st.slice(0, topE).map(q => q.need));
+      const topE = Math.min(top, RF ? Math.max(1, n - 1) : n, +e.pisos > 0 ? Math.round(+e.pisos) : n), need = Math.max(...st.slice(0, topE).map(q => q.need));
       stairC = { ci, cj, xa, xb, ya, yb, sd, top: topE, sideA, sideB, bA: beamOf(sideA[0], sideA[1]), Ls, Ws, anc, des, st, need, cx: (xa + xb) / 2, cy: (ya + yb) / 2, fitsW: 2 * anc <= Ws + 0.05, fitsL: need <= Ls + 0.05, okA: !!(sideA[0] && sideA[1] && sideB[0] && sideB[1]) };
       if (!stairC.okA || !stairC.bA) { warn.push('Paño de la escalera: faltan columnas o la viga de llegada en ese paño; no se aplicó'); stairC = null; } else geo.voidAt = (x, y, k) => k < stairC.top && x > xa && x < xb && y > ya && y < yb; } }
 
@@ -1367,7 +1383,7 @@ function analyzeCA(P) {
     for (let k = 0; k < p.top; k++) {
       const pl = pls.find(q => q.a === p.a && k + 1 >= (+q.desde || 1) && k + 1 <= (+q.hasta || n)); let v;
       if (pl) { const an = (+pl.ang || 0) * Math.PI / 180; v = { kind: 'W', L: pl.L, t: pl.t / 100, bx: pl.L, by: pl.t / 100, ang: an, tipo: 'placa', pl, mat: pl.mat === 'alb' ? 'alb' : 'ca' }; }
-      else { const tipo = p.cls === 'E' ? 'colE' : p.cls === 'B' ? 'colB' : 'colI', s = S[tipo]; v = { kind: 'C', bx: s.b / 100, by: s.h / 100, ang: 0, tipo }; }
+      else { const tipo = p.cls === 'E' ? 'colE' : p.cls === 'B' ? 'colB' : 'colI', s = secAt(S, tipo, k); v = { kind: 'C', bx: s.b / 100, by: s.h / 100, ang: 0, tipo }; }
       const c = Math.cos(v.ang), s_ = Math.sin(v.ang);
       Object.assign(v, { a: p.a, i: p.a, j: 0, k, x: p.x, y: p.y, s1: [c, s_], s2: [-s_, c], A: v.bx * v.by, wt: v.bx * v.by * gc, dir: Math.abs(c) >= Math.abs(s_) ? 'X' : 'Y', name: (v.kind === 'W' ? 'PL-' : 'C-') + p.name });
       /* muro de albañilería confinada: sección transformada a concreto (Em/Ec) para la rigidez y peso propio de la albañilería */
@@ -1388,18 +1404,18 @@ function analyzeCA(P) {
     for (let k = 0; k < n; k++) { if (k + 1 < (+q.desde || 1) || k + 1 > (+q.hasta || n) || !(b.top > k) || !(p.top > k && e.top > k)) continue; const key = b.q + '|' + k; if (panAt[key]) continue;
       if (vk[b.i][k].kind !== 'C' || vk[b.j][k].kind !== 'C') { if (k === 0) warn.push(`Muro entre ejes «${q.tramo}»: uno de sus extremos ya es una placa o un muro; se omite`); continue; }
       const ei = ext(vk[b.i][k], cs, sn), ej = ext(vk[b.j][k], cs, sn), Lm = b.L - ei - ej; if (!(Lm > 0.5)) continue;
-      const hb = (Math.abs(e.x - p.x) >= Math.abs(e.y - p.y) ? S.vx.h : S.vy.h) / 100, hm = Math.max(0.5, hs[k] - hb);
+      const hb = secAt(S, Math.abs(e.x - p.x) >= Math.abs(e.y - p.y) ? 'vx' : 'vy', k).h / 100, hm = Math.max(0.5, hs[k] - hb);
       const w = { i: b.i, j: b.j, k, b, t, Lp: b.L, Lm, ei, ej, hm, nE: nEa, A: Lm * t * nEa, I: t * Lm ** 3 / 12 * nEa, As: Lm * t * 5 / 6 * nEa * 0.92, W: Lm * t * hm * gmA, dir: Math.abs(cs) >= Math.abs(sn) ? 'X' : 'Y', name: `M-${p.name}/${e.name}`, def: q };
       pans.push(w); panAt[key] = w; }
   }
   const panOn = (b, k) => panAt[b.q + '|' + k];
 
   /* --- Cargas de losa (E.020) y reparto a las vigas por nivel --- */
-  const wDs = roof => wl + (roof ? Q.acabT : Q.acab + Q.tab) / 1000, wLs = roof => (roof ? Q.cvt : Q.cv) / 1000;
+  const wDs = roof => (roof && RF ? RF.f : 1) * (wl + (roof ? Q.acabT : Q.acab + Q.tab) / 1000), wLs = roof => (roof ? Q.cvt : Q.cv) / 1000;
   const slabC = {}, slabOf = k => { const key = geo.full ? 'f' : nodes.map(p => p.top > k ? 1 : 0).join(''); return slabC[key] || (slabC[key] = GEO.slab(geo, k, dir, tl)); };
   const perAt = (b, k) => { if (geo.full) return b.per; const p = nodes[b.i], e = nodes[b.j]; return GEO.ringDist(geo.ringsAt(k), (p.x + e.x) / 2, (p.y + e.y) / 2) < 0.03; };
   const bsec = (b, k) => {
-    const p = nodes[b.i], e = nodes[b.j], isX = Math.abs(e.x - p.x) >= Math.abs(e.y - p.y), s = isX ? S.vx : S.vy, roof = k === n - 1, bb = s.b / 100, h = s.h / 100, A = bb * h, trib = slabOf(k).trib[b.q] / b.L, per = perAt(b, k), wper = per && !(k + 1 < n && panOn(b, k + 1)) ? (roof ? Q.parapeto : Q.perim) / 1000 : 0;
+    const p = nodes[b.i], e = nodes[b.j], isX = Math.abs(e.x - p.x) >= Math.abs(e.y - p.y), s = secAt(S, isX ? 'vx' : 'vy', k), roof = k === n - 1, bb = s.b / 100, h = s.h / 100, A = bb * h, trib = slabOf(k).trib[b.q] / b.L, per = perAt(b, k), wper = per && !(k + 1 < n && panOn(b, k + 1)) ? (roof ? (RF ? 0 : Q.parapeto) : Q.perim) / 1000 : 0;
     /* escalera: la viga de llegada del nivel k+1 recibe la mitad del tramo que sube a ese nivel y, si la escalera sigue, la mitad del tramo que arranca */
     let eD = 0, eL = 0; if (stairC && stairC.bA === b && k < stairC.top) { const up = k + 1 < stairC.top ? stairC.st[k + 1] : null; eD = (stairC.st[k].D + (up ? up.D : 0)) / 4 / b.L; eL = (stairC.st[k].L + (up ? up.L : 0)) / 4 / b.L; }
     return { b: bb, h, A, I: bb * h ** 3 / 12, As: A * 5 / 6, trib, per, wpp: A * gc, wper, wEsc: eD, wD: trib * wDs(roof) + A * gc + wper + eD, wL: trib * wLs(roof) + eL };
@@ -1423,7 +1439,7 @@ function analyzeCA(P) {
   const Ptot = levels.reduce((s, l) => s + l.P, 0);
 
   /* --- Modelo espacial --- */
-  const hBeam = (a, k) => { let h = 0; for (const b of geo.beams) if ((b.i === a || b.j === a) && b.top > k) { const p = nodes[b.i], e = nodes[b.j]; h = Math.max(h, (Math.abs(e.x - p.x) >= Math.abs(e.y - p.y) ? S.vx.h : S.vy.h) / 100); } return h; };
+  const hBeam = (a, k) => { let h = 0; for (const b of geo.beams) if ((b.i === a || b.j === a) && b.top > k) { const p = nodes[b.i], e = nodes[b.j]; h = Math.max(h, secAt(S, Math.abs(e.x - p.x) >= Math.abs(e.y - p.y) ? 'vx' : 'vy', k).h / 100); } return h; };
   const cols = [], colEl = nodes.map(() => []);
   for (const p of nodes) for (let k = 0; k < p.top; k++) {
     const v = vk[p.a][k], nE = v.nE || 1, nG = nE * (v.mat === 'alb' ? 0.92 : 1), c = { a: p.a, k, v, A: v.A * nE, aArm: k === 0 ? 0 : fz * hBeam(p.a, k - 1) / 2, bArm: fz * hBeam(p.a, k) / 2, x0: p.x, z0: zs[k],
@@ -1651,7 +1667,7 @@ function analyzeCA(P) {
   const Jt = levels.reduce((s, l) => s + l.J, 0), Mt = Ptot / GRAV; let cx = 0, cy = 0, cz = 0;
   const modes = nominal.phi.map((ph, m) => { let gx = 0, gy = 0, gz = 0; for (let k = 0; k < n; k++) { gx += levels[k].m * ph[k]; gy += levels[k].m * ph[n + k]; gz += levels[k].J * ph[2 * n + k]; } const mx = gx * gx / Mt, my = gy * gy / Mt, mz = gz * gz / Jt; cx += mx; cy += my; cz += mz; return { m, T: 2 * Math.PI / nominal.w[m], w: nominal.w[m], mx, my, mz, cx, cy, cz, ph, dom: mx >= my && mx >= mz ? 'X' : my >= mz ? 'Y' : 'θ' }; });
   const junta = Math.max(0.02 * Z * Ss * hn, 0.03);
-  return { ok: true, warn, pans, panOn, two, stairC, P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
+  return { ok: true, warn, pans, panOn, two, stairC, roof: RF, secAt: (key, k) => secAt(S, key, k), secR: secRanges(S, n), P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
 }
 
 /* ===== NTE E.060 Concreto Armado (D.S. N.° 010-2009-VIVIENDA) — diseño por resistencia =====
@@ -2309,7 +2325,7 @@ function drawEdgeFooting(fd, R) {
 function designStair(R) {
   const P = R.P, e = P.esc; if (!e || !e.on) return null;
   const fc = P.mat.fc, fy = P.mat.fy, t = e.t / 100, p = e.paso / 100, b = +e.ancho, Ld = Math.max(0, +e.desc || 0), viv = /vivienda/i.test(P.cargas.uso || ''), cv = +e.cv > 0 ? +e.cv : (viv ? 200 : Math.max(400, +P.cargas.cv || 0)), acab = Math.max(0, +e.acab || 0), mono = e.apoyo === 'mono', dcm = e.t - 3;
-  const hs = R.hs.slice(0, Math.max(1, Math.min(R.hs.length, +e.pisos > 0 ? Math.round(+e.pisos) : R.hs.length))), map = new Map();
+  const nMax = R.roof ? Math.max(1, R.hs.length - 1) : R.hs.length, hs = R.hs.slice(0, Math.max(1, Math.min(nMax, +e.pisos > 0 ? Math.round(+e.pisos) : nMax))), map = new Map();      // con techo inclinado la escalera no sube al techo
   hs.forEach((h, k) => { const key = h.toFixed(3); if (!map.has(key)) map.set(key, { h, ks: [] }); map.get(key).ks.push(k + 1); });
   /* los contrapasos de cada piso se reparten en dos tramos; si el total es impar, el primer tramo lleva uno más y es el que se diseña */
   const tipos = [...map.values()].map((q, i) => {
@@ -2776,14 +2792,17 @@ function arqBays(R, k, roof) {
 }
 /* elevación de una fachada: 'F' = frente (se mira desde −Y), 'L' = lateral derecha (se mira desde +X) */
 function drawElev(R, side) {
-  const nd = R.nodes, Fr = side === 'F', hx = o => (Fr ? o.x : o.y), dz = o => (Fr ? o.y : o.x), all = nd.map(hx), a0 = Math.min(...all), a1 = Math.max(...all), Hn = R.hn, sp = Math.min(590 / (a1 - a0 + 1), 300 / (Hn + 1.6)), W = Math.max(380, 172 + (a1 - a0 + 1) * sp), X = v => 100 + (v - a0 + 0.5) * sp, Y = z => 36 + (Hn + 1.15 - z) * sp, Hh = Y(0) + 48; let g = '';
+  const nd = R.nodes, Fr = side === 'F', hx = o => (Fr ? o.x : o.y), dz = o => (Fr ? o.y : o.x), all = nd.map(hx), a0 = Math.min(...all), a1 = Math.max(...all), RFe = R.roof, Hn = RFe ? RFe.zE + RFe.rise : R.hn, sp = Math.min(590 / (a1 - a0 + 1), 300 / (Hn + 1.6)), W = Math.max(380, 172 + (a1 - a0 + 1) * sp), X = v => 100 + (v - a0 + 0.5) * sp, Y = z => 36 + (Hn + 1.15 - z) * sp, Hh = Y(0) + 48; let g = '';
   g += S.text(100, 18, Fr ? 'ELEVACIÓN FRONTAL' : 'ELEVACIÓN LATERAL', 'lblb', 'start');
-  for (let k = 0; k < R.n; k++) { const z0 = R.zs[k], z1 = R.zs[k + 1], up = nd.filter(p => p.top > k), ext = Fr ? Math.min(...up.map(dz)) : Math.max(...up.map(dz)), bays = arqBays(R, k).filter(w => Math.abs(Fr ? w.e.sn : w.e.cs) < 0.3 && Math.abs(dz(w.p) - ext) < 0.05 && Math.abs(dz(w.q) - ext) < 0.05), hs = up.map(hx), h0 = Math.min(...hs), h1 = Math.max(...hs);
+  for (let k = 0; k < R.n; k++) { const top = RFe && k === R.n - 1, z0 = R.zs[k], z1 = top ? RFe.zE : R.zs[k + 1], up = nd.filter(p => p.top > k), ext = Fr ? Math.min(...up.map(dz)) : Math.max(...up.map(dz)), bays = arqBays(R, k).filter(w => Math.abs(Fr ? w.e.sn : w.e.cs) < 0.3 && Math.abs(dz(w.p) - ext) < 0.05 && Math.abs(dz(w.q) - ext) < 0.05), hs = up.map(hx), h0 = Math.min(...hs), h1 = Math.max(...hs);
     for (const w of bays) { const xa = Math.min(hx(w.p), hx(w.q)), xb = Math.max(hx(w.p), hx(w.q)), xc = (xa + xb) / 2; g += S.rect(X(xa), Y(z1), (xb - xa) * sp, (z1 - z0) * sp, 'awall');
       if (!w.blind) g += S.rect(X(xc - w.ww / 2), Y(z0 + w.head), w.ww * sp, (w.head - w.sill) * sp, w.door ? 'adoor' : 'aglass') + (w.door ? '' : S.line(X(xc), Y(z0 + w.head), X(xc), Y(z0 + w.sill), 'aline')); }
     for (const p of up) if (Math.abs(dz(p) - ext) < 0.05) { const v = R.vk[p.a][k], bw = Fr ? Math.abs(v.s1[0]) * v.bx + Math.abs(v.s2[0]) * v.by : Math.abs(v.s1[1]) * v.bx + Math.abs(v.s2[1]) * v.by; g += S.rect(X(hx(p) - bw / 2), Y(z1), bw * sp, (z1 - z0) * sp, 'aconc'); }
     g += S.rect(X(h0 - 0.2), Y(z1), (h1 - h0 + 0.4) * sp, Math.max(3, R.tl * sp), 'aslab');
-    for (const w of arqBays(R, k, true)) if (Math.abs(Fr ? w.e.sn : w.e.cs) < 0.3) { const pa = nd[w.e.i], pb = nd[w.e.j], xa = Math.min(hx(pa), hx(pb)), xb = Math.max(hx(pa), hx(pb)); g += S.rect(X(xa - 0.1), Y(z1 + 1.0), (xb - xa + 0.2) * sp, 1.0 * sp, 'awall'); }
+    if (top) { /* techo inclinado: de perfil (triángulo o rampa) o de frente (faldón) según la dirección de la pendiente */
+      const prof = RFe.alongY !== Fr, zr = z1 + RFe.rise, ov = 0.3; g += prof ? S.poly(RFe.gable ? [[X(h0 - ov), Y(z1)], [X((h0 + h1) / 2), Y(zr)], [X(h1 + ov), Y(z1)]] : [[X(h0 - ov), Y(z1)], [X(h1 + ov), Y(zr)], [X(h1 + ov), Y(z1)]], 'aroof', '', true) : S.rect(X(h0 - ov), Y(zr), (h1 - h0 + 2 * ov) * sp, RFe.rise * sp, 'aroof');
+      g += S.text(X(a1 + 0.5) + 14, Y(zr) + 3, `+${nf(zr, 2)}`, 'tk', 'start') + S.line(X(a1 + 0.3), Y(zr), X(a1 + 0.5) + 10, Y(zr), 'aline'); }
+    else for (const w of arqBays(R, k, true)) if (Math.abs(Fr ? w.e.sn : w.e.cs) < 0.3) { const pa = nd[w.e.i], pb = nd[w.e.j], xa = Math.min(hx(pa), hx(pb)), xb = Math.max(hx(pa), hx(pb)); g += S.rect(X(xa - 0.1), Y(z1 + 1.0), (xb - xa + 0.2) * sp, 1.0 * sp, 'awall'); }
     g += S.dimV(Y(z1), Y(z0), 62, nf(z1 - z0, 2)) + S.text(X(a1 + 0.5) + 14, Y(z1) + 3, `+${nf(z1, 2)}`, 'tk', 'start') + S.line(X(a1 + 0.3), Y(z1), X(a1 + 0.5) + 10, Y(z1), 'aline'); }
   g += S.line(X(a0 - 0.5) - 20, Y(0), X(a1 + 0.5) + 44, Y(0), 'agnd') + S.text(X(a1 + 0.5) + 14, Y(0) - 4, '±0.00', 'tk', 'start') + S.dimH(X(a0), X(a1), Y(0) + 26, nf(a1 - a0, 2), true);
   return S.svg(W, Hh, g, Fr ? 'Elevación frontal' : 'Elevación lateral', 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
@@ -2827,9 +2846,14 @@ function drawArqPlan(R, k) {
 /* corte longitudinal por el pórtico central paralelo a X: losas, vigas, columnas, alturas y, si está diseñada, la cimentación */
 function drawCorte(R) {
   const nd = R.nodes, Dg = typeof ST !== 'undefined' && ST.Dg && ST.R === R ? ST.Dg : null, frs = R.frames.filter(f => !f.diag && Math.abs(f.cs) > 0.99); if (!frs.length) return '';
-  const fr = frs.slice().sort((a, b) => nd[a.ns[0]].y - nd[b.ns[0]].y)[Math.floor(frs.length / 2)], ids = new Set(fr.ns), ns = fr.ns.map(a => nd[a]).sort((a, b) => a.x - b.x), xa = ns[0].x, xb = ns[ns.length - 1].x, F = Dg && Dg.alc.zap !== false ? Dg.foots : [], df = F.length ? R.P.suelo.df : 0, Hn = R.hn;
+  const fr = frs.slice().sort((a, b) => nd[a.ns[0]].y - nd[b.ns[0]].y)[Math.floor(frs.length / 2)], ids = new Set(fr.ns), ns = fr.ns.map(a => nd[a]).sort((a, b) => a.x - b.x), xa = ns[0].x, xb = ns[ns.length - 1].x, F = Dg && Dg.alc.zap !== false ? Dg.foots : [], df = F.length ? R.P.suelo.df : 0, RFe = R.roof, Hn = RFe ? RFe.zE + RFe.rise : R.hn;
   const sp = Math.min(580 / (xb - xa + 1.8), 340 / (Hn + df + 1.6)), W = Math.max(380, 176 + (xb - xa + 1.8) * sp), X = x => 104 + (x - xa + 0.9) * sp, Y = z => 36 + (Hn + 1.15 - z) * sp, H = Y(-df) + 54, pw = v => Math.abs(v.s1[0]) * v.bx + Math.abs(v.s2[0]) * v.by; let g = S.text(104, 18, `CORTE POR EL EJE ${fr.name.replace(/′/g, '')}`, 'lblb', 'start');
   for (let k = 0; k < R.n; k++) { const z0 = R.zs[k], z1 = R.zs[k + 1], up = ns.filter(p => p.top > k); if (!up.length) continue; let lab = false;
+    if (RFe && k === R.n - 1) { /* último piso bajo el techo inclinado: columnas hasta el techo y vigas con su pendiente */
+      const zt = p => RFe.zAt(p.x, p.y); for (const e of R.beams) if (e.k === k && ids.has(e.i) && ids.has(e.j)) { const p = nd[e.i], q = nd[e.j], a = p.x <= q.x ? p : q, b = p.x <= q.x ? q : p; g += S.poly([[X(a.x), Y(zt(a))], [X(b.x), Y(zt(b))], [X(b.x), Y(zt(b) - e.sec.h)], [X(a.x), Y(zt(a) - e.sec.h)]], 'aconc', '', true); }
+      for (const p of up) { const v = R.vk[p.a][k], bw = pw(v); g += S.rect(X(p.x - bw / 2), Y(zt(p)), bw * sp, (zt(p) - z0) * sp, 'aconc'); }
+      const pts = up.map(p => [X(p.x), Y(zt(p) + 0.12)]); g += S.path('M' + pts.map(q => r1(q[0]) + ' ' + r1(q[1])).join('L'), 'aroofl'); const zr = Math.max(...up.map(zt)), ze = Math.min(...up.map(zt));
+      g += S.dimV(Y(ze), Y(z0), 62, nf(ze - z0, 2)) + S.text(X(xb + 0.9) + 14, Y(zr) + 3, `+${nf(zr, 2)}`, 'tk', 'start') + S.line(X(xb + 0.5), Y(zr), X(xb + 0.9) + 10, Y(zr), 'aline') + (zr - ze > 0.2 ? S.text(X(xb + 0.9) + 14, Y(ze) + 3, `+${nf(ze, 2)}`, 'tk', 'start') : ''); continue; }
     for (const e of R.beams) if (e.k === k && ids.has(e.i) && ids.has(e.j)) { const p = nd[e.i], q = nd[e.j], a = Math.min(p.x, q.x), b = Math.max(p.x, q.x); g += S.rect(X(a), Y(z1), (b - a) * sp, e.sec.h * sp, 'aconc'); if (!lab || b - a > lab[1] - lab[0]) lab = [a, b, e.sec.h]; }
     if (lab) g += S.text(X((lab[0] + lab[1]) / 2), Y((z0 + z1 - lab[2]) / 2) + 3, (lab[1] - lab[0]) * sp > 110 ? `altura libre ${nf(z1 - z0 - lab[2], 2)}` : nf(z1 - z0 - lab[2], 2), 'tk');
     for (const p of up) { const v = R.vk[p.a][k], bw = pw(v); g += S.rect(X(p.x - bw / 2), Y(z1), bw * sp, (z1 - z0) * sp, 'aconc'); }
@@ -2862,6 +2886,9 @@ function drawIso(R, view) {
   const face = (pts, fill, op, ex) => `<polygon points="${pts.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ')}" fill="${fill}"${op ? ` fill-opacity="${op}"` : ''}${ex || ''} stroke="${C.ink}" stroke-width=".5" stroke-linejoin="round"/>`;
   const sides = (pts, z0, z1, col, ex) => { let o = ''; for (let i = 0, n = pts.length; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n], nx = b[1] - a[1], ny = a[0] - b[0], nl = Math.hypot(nx, ny) || 1; if ((nx * ca + ny * sa) / nl < -1e-6) o += face([px(a[0], a[1], z0), px(b[0], b[1], z0), px(b[0], b[1], z1), px(a[0], a[1], z1)], shade(col, 0.74 + 0.16 * (nx * sa - ny * ca) / nl), 0, ex); } return o; };
   const prism = (pts, z0, z1, col, ex) => (se < 0.999 ? sides(pts, z0, z1, col, ex) : '') + face(pts.map(p => px(p[0], p[1], z1)), shade(col, 1.08), 0, ex);
+  /* prisma con caras inferior y superior inclinadas (zb y zt son funciones de x, y): vigas y columnas bajo un techo inclinado */
+  const prismZ = (pts, zb, zt, col, ex) => { let o = ''; for (let i = 0, n = pts.length; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n], nx = b[1] - a[1], ny = a[0] - b[0], nl = Math.hypot(nx, ny) || 1; if ((nx * ca + ny * sa) / nl < -1e-6) o += face([px(a[0], a[1], zb(a[0], a[1])), px(b[0], b[1], zb(b[0], b[1])), px(b[0], b[1], zt(b[0], b[1])), px(a[0], a[1], zt(a[0], a[1]))], shade(col, 0.86), 0, ex); } return o + face(pts.map(p => px(p[0], p[1], zt(p[0], p[1]))), shade(col, 1.08), 0, ex); };
+  const clipH = (pts, alongY, u, less) => { const out = [], val = p => (alongY ? p[1] : p[0]) - u, inn = p => (less ? val(p) <= 1e-9 : val(p) >= -1e-9); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], ia = inn(a), ib = inn(b); if (ia) out.push(a); if (ia !== ib) { const t = val(a) / (val(a) - val(b)); out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); } } return out; };
   const rectF = (cx, cy, hx, hy, c_, s_) => [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(([u, w]) => [cx + u * c_ - w * s_, cy + u * s_ + w * c_]);
   let g = '';
   if (hasF) {                                        // cimentación: zapatas, pedestales y vigas de cimentación, vistas a través del terreno
@@ -2878,15 +2905,22 @@ function drawIso(R, view) {
   if (dfm) { let gh = ''; for (let k = 0; k < R.n; k++) { const z0 = R.zs[k], z1 = R.zs[k + 1]; for (const r of g0.ringsAt(k)) gh += 'M' + r.pts.map(p => { const w = px(p[0], p[1], z1, 1); return r1(w[0]) + ' ' + r1(w[1]); }).join('L') + 'Z'; for (const p of nd) if (p.top > k) { const a = px(p.x, p.y, z0, 1), b = px(p.x, p.y, z1, 1); gh += `M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}`; } } g += `<path d="${gh}" fill="none" stroke="${C.ink}" stroke-opacity=".3" stroke-width=".7" stroke-dasharray="3 3"/>`; }
   for (let k = 0; k < R.n; k++) {
     const z0 = R.zs[k], z1 = R.zs[k + 1], items = [];
-    for (const p of nd) if (p.top > k) { const w = R.vk[p.a][k]; if (!show(w.kind === 'W' ? 'placas' : 'cols')) continue; const cc = vcol(w, p, k); items.push([dep(p.x, p.y), rectF(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1]), z0, z1, cc[0], cc[1]]); }
+    const RFk = R.roof && k === R.n - 1 ? R.roof : null, zTop = RFk ? ((x, y) => RFk.zAt(x, y)) : null;
+    for (const p of nd) if (p.top > k) { const w = R.vk[p.a][k]; if (!show(w.kind === 'W' ? 'placas' : 'cols')) continue; const cc = vcol(w, p, k); items.push([dep(p.x, p.y), rectF(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1]), z0, RFk ? zTop : z1, cc[0], cc[1]]); }
     if (show('placas')) for (const w of R.pans || []) if (w.k === k) { const p = nd[w.i], mx = p.x + w.cs * (w.ei + w.Lm / 2), my = p.y + w.sn * (w.ei + w.Lm / 2), l = pdOf[w.b.q]; let cc = [arq ? CA.wall : C.walm, tipA(`${w.name} · albañilería ${nf(w.t * 100, 0)} cm`)]; if (res === 'dc') { if (l) { seen_(l.dc, l.id); cc = [dcCol(l.dc), tipA(`Muro de albañilería ${l.id} · esfuerzo axial y fisuración ${nf(l.dc, 2)}${l.dc > 1 ? ' · NO CUMPLE' : ''}`)]; } else cc = [GR, '']; } items.push([dep(mx, my), rectF(mx, my, w.Lm / 2, w.t / 2, w.cs, w.sn), z0, z0 + w.hm, cc[0], cc[1]]); }
-    if (show('vigas')) for (const e of R.beams) if (e.k === k) { const p = nd[e.i], L = e.L - e.halfL - e.halfR, mx = p.x + e.cs * (e.halfL + L / 2), my = p.y + e.sn * (e.halfL + L / 2); const cc = bcol(e); items.push([dep(mx, my), rectF(mx, my, L / 2, e.sec.b / 2, e.cs, e.sn), z1 - e.sec.h, z1, cc[0], cc[1]]); }
+    if (show('vigas')) for (const e of R.beams) if (e.k === k) { const p = nd[e.i], L = e.L - e.halfL - e.halfR, mx = p.x + e.cs * (e.halfL + L / 2), my = p.y + e.sn * (e.halfL + L / 2); const cc = bcol(e); items.push([dep(mx, my), rectF(mx, my, L / 2, e.sec.b / 2, e.cs, e.sn), RFk ? ((x, y) => RFk.zAt(x, y) - e.sec.h) : z1 - e.sec.h, RFk ? zTop : z1, cc[0], cc[1]]); }
     if (arq) for (const t of arqTabs(R, k)) { const pc = (a, b) => { if (b - a > 0.02) { const c = (a + b) / 2, cx = t.x0 + t.cs * c, cy = t.y0 + t.sn * c; items.push([dep(cx, cy), rectF(cx, cy, (b - a) / 2, t.t / 2, t.cs, t.sn), z0, z1 - R.tl, CA.wall, '']); } }; if (t.door) { pc(0, t.door); pc(t.door + 0.9, t.L); } else pc(0, t.L); }
     if (arq) for (const w of arqBays(R, k)) { const e = w.e, pc = (c0, half, za, zb, col, ex, th) => items.push([dep(w.mx + e.cs * c0, w.my + e.sn * c0), rectF(w.mx + e.cs * c0, w.my + e.sn * c0, half, (th || 0.15) / 2, e.cs, e.sn), za, zb, col, ex || '']);
       if (w.blind) { pc(0, w.L / 2, z0, w.zt, CA.wall); continue; } const sp = (w.L - w.ww) / 2;
       pc(-(w.ww / 2 + sp / 2), sp / 2, z0, w.zt, CA.wall); pc(w.ww / 2 + sp / 2, sp / 2, z0, w.zt, CA.wall); if (w.sill > 0) pc(0, w.ww / 2, z0, z0 + w.sill, CA.wall); pc(0, w.ww / 2, z0 + w.head, w.zt, CA.wall); pc(0, w.ww / 2, z0 + w.sill, z0 + w.head, w.door ? CA.door : CA.glass, w.door ? '' : ' fill-opacity=".55"', 0.04); }
-    items.sort((a, b) => b[0] - a[0]); for (const it of items) g += prism(it[1], it[2], it[3], it[4], it[5]);
-    const rs = g0.ringsAt(k); if (!show('losa')) continue; if (se < 0.999) for (const r of rs) g += sides(r.pts, z1 - R.tl, z1, C.slab);
+    items.sort((a, b) => b[0] - a[0]); for (const it of items) { if (RFk && arq && typeof it[3] === 'number' && it[3] > RFk.zE - 0.25) it[3] = Math.max(it[2] + 0.05, RFk.zE - 0.25); g += typeof it[3] === 'function' || typeof it[2] === 'function' ? prismZ(it[1], typeof it[2] === 'function' ? it[2] : (() => it[2]), typeof it[3] === 'function' ? it[3] : (() => it[3]), it[4], it[5]) : prism(it[1], it[2], it[3], it[4], it[5]); }
+    const rs = g0.ringsAt(k); if (!show('losa')) continue;
+    if (RFk) {                                         // techo inclinado: uno o dos faldones, con un alero de 30 cm
+      const parts = []; for (const r of rs) { if (r.hole) continue; if (RFk.gable) { const um = RFk.u0 + RFk.span / 2; parts.push(clipH(r.pts, RFk.alongY, um, true), clipH(r.pts, RFk.alongY, um, false)); } else parts.push(r.pts); }
+      const cen = q => { const c = q.reduce((a, p) => [a[0] + p[0] / q.length, a[1] + p[1] / q.length], [0, 0]); return dep(c[0], c[1]); }; parts.sort((a, b) => cen(b) - cen(a));
+      for (const q of parts) if (q.length >= 3) g += `<path d="M${q.map(p => { const w = px(p[0], p[1], RFk.zAt(p[0], p[1]) + 0.02); return r1(w[0]) + ' ' + r1(w[1]); }).join('L')}Z" fill="${arq ? '#b5653a' : C.slab}" fill-opacity="${arq ? '.96' : res === 'dc' ? '.22' : '.55'}" stroke="${C.ink}" stroke-width=".55" stroke-linejoin="round"/>`;
+      continue; }
+    if (se < 0.999) for (const r of rs) g += sides(r.pts, z1 - R.tl, z1, C.slab);
     const scv = R.stairC && k < R.stairC.top ? [{ pts: [[R.stairC.xa, R.stairC.ya], [R.stairC.xb, R.stairC.ya], [R.stairC.xb, R.stairC.yb], [R.stairC.xa, R.stairC.yb]] }] : [];      // vacío de la escalera
     g += `<path d="${rs.concat(scv).map(r => 'M' + r.pts.map(p => { const w = px(p[0], p[1], z1); return r1(w[0]) + ' ' + r1(w[1]); }).join('L') + 'Z').join('')}" fill="${arq ? CA.slab : C.slab}" fill-opacity="${arq ? '1' : res === 'dc' ? '.22' : '.5'}" fill-rule="evenodd" stroke="${C.ink}" stroke-width=".55"/>`;
     if (arq) { const its = arqBays(R, k, true).map(w => [dep(w.xm, w.ym), rectF(w.xm, w.ym, w.e.L / 2, 0.075, w.e.cs, w.e.sn), z1, z1 + 1.0, CA.wall, '']); its.sort((a, b) => b[0] - a[0]); for (const it of its) g += prism(it[1], it[2], it[3], it[4], it[5]); }   // parapeto en los bordes de azotea y terraza
@@ -3341,6 +3375,8 @@ function checksCA(R, Dg) {
       add('E.050 / E.060', 'Zapatas de muro en lindero', bad.length ? `${bad.map(f => f.id).join(', ')}: ${!bad[0].edge.upOK ? 'la viga de conexión levanta a la columna interior' : !bad[0].edge.tor.ok ? 'la torsión de la zapata no se resuelve con estribos: aumente el peralte' : 'no cumple'}` : `${E2.length} zapata(s) excéntrica(s) con su borde en el lindero y viga de conexión; la mayor excentricidad es ${nf(m.edge.e, 2)} m en ${m.id} (reacción × ${nf(m.edge.k, 2)})` + (nt ? `; ${nt} llevan estribos cerrados por torsión` : ''), bad.length ? 'bad' : 'ok', 'E.060 Cap. 15 y 11.6'); }
     if (S2.length) add('E.050', 'Zapatas de muro en lindero: sin viga de conexión', `${S2.map(f => f.id).join(', ')}: el muro está sobre un lindero y no tiene viga de cimentación perpendicular; la zapata centrada invade el lote vecino. Active las vigas de cimentación`, 'bad', 'criterio de diseño'); }
   if (Dg.slab && Dg.slab.two && Dg.slab.partial) add('E.060', 'Losa: paños no rectangulares', 'hay paños que no son rectángulos entre cuatro vigas (bordes inclinados o voladizos): el diseño en dos direcciones cubre solo los rectangulares; arme los demás como el paño vecino más exigido o revíselos aparte', 'warn', 'alcance del programa');
+  if (R.roof) { const f = R.roof; add('E.020', 'Techo inclinado', `${f.gable ? 'a dos aguas' : 'a un agua'}, pendiente ${nf(f.pend * 100, 0)} % (${nf(f.th * 180 / Math.PI, 1)}°): alero a +${nf(f.zE, 2)} m y cumbrera a +${nf(f.zE + f.rise, 2)} m. El modelo usa la altura media (+${nf(R.zs[R.n], 2)} m) y el peso del techo × ${nf(f.f, 3)}; sin parapeto. La carga viva del techo es la que usted indica en Cargas`, f.pend > 1.0001 ? 'warn' : 'info', 'criterio de modelado'); }
+  { const rg = R.secR; for (let q = 1; q < rg.length; q++) { const up = ['colE', 'colB', 'colI'].filter(k => { const a = rg[q - 1].get(k), b = rg[q].get(k); return b.b > a.b + 1e-9 || b.h > a.h + 1e-9; }); if (up.length) add('Modelo', 'Secciones que cambian en altura', `desde el piso ${rg[q].from + 1} hay columnas más grandes que en los pisos de abajo: revise el cambio de sección`, 'warn', 'criterio de modelado'); } }
   if (R.stairC) { const c = R.stairC, okF = c.fitsW && c.fitsL; add('E.020', 'Escalera: ubicación en la planta', okF ? `paño de ${nf(c.Ws, 2)} × ${nf(c.Ls, 2)} m sin losa en ${c.top} piso(s); la escalera descarga ${nf(c.st[0].D + c.st[0].L, 1)} t por entrepiso en la viga de llegada y en las dos columnas del descanso` : !c.fitsW ? `los dos tramos (${nf(2 * c.anc, 2)} m) no caben en el ancho del paño (${nf(c.Ws, 2)} m)` : `el tramo más el descanso (${nf(c.need, 2)} m) no caben en el largo del paño (${nf(c.Ls, 2)} m)`, okF ? 'ok' : 'bad', 'criterio de modelado'); }
   if (Dg.mat) { const m = Dg.mat, w = m.worst, g0 = m.cases[0], pm = m.pun.reduce((a, b) => (b.dc > a.dc ? b : a)), nb = m.pun.filter(q => !q.ok);
     add('E.050', 'Platea: presión por gravedad', `q máx = ${nf(g0.max, 1)} ${g0.max <= g0.lim + 1e-9 ? '≤' : '>'} ${nf(g0.lim, 1)} t/m² (neta) · platea de ${nf(m.g.A, 0)} m² y ${nf(m.h * 100, 0)} cm`, g0.max <= g0.lim + 1e-9 ? 'ok' : 'bad', 'método rígido');
@@ -3407,9 +3443,10 @@ function adviseCA(R, Dg, C) {
     row({ nom: sl.two ? 'Losa maciza en dos direcciones' : `Losa ${alig ? 'aligerada' : 'maciza'} armada en ${S.losa.dir}`, act: `h = ${S.losa.h} cm`, pre: sl.two ? `perímetro/180 = ${nf(sl.h25, 1)} cm` : `L/25 = ${nf(hreq, 1)} cm (luz ${nf(Lm, 2)} m)`, st: why.length ? 'bad' : 'ok', why: why.join('; ') || (S.losa.h < hreq - 1e-9 ? 'menor que L/25, pero la resistencia y las deflexiones calculadas cumplen' : ''), dc: Math.max(df.worst.dT / df.worst.limT, df.worst.dL / df.worst.limL), sug: hs ? `h = ${hs} cm` : why.length ? 'reduzca la luz con una viga intermedia, use losa maciza o coloque la tabiquería más tarde' : null, patch: hs ? { 'sec.losa.h': hs } : null });
   }
   /* --- vigas por dirección --- */
-  if (on('vigas')) for (const [key, nom, isX] of [['vx', 'Vigas en X', true], ['vy', 'Vigas en Y', false]]) {
-    const bs = Dg.beams.filter(b => (Math.abs(b.e.cs) >= Math.abs(b.e.sn)) === isX); if (!bs.length) continue;
-    const s = S[key], Lm = Math.max(...bs.map(b => b.e.L)), hpre = up5(Lm * 100 / 12), bad = bs.filter(b => !b.ok), dcM = Math.max(...bs.map(b => b.dc)), why = [];
+  const RG = R.secR, rgN = r => (RG.length > 1 ? ` · piso${r.to > r.from ? 's' : ''} ${r.from + 1}${r.to > r.from ? '–' + (r.to + 1) : ''}` : '');
+  if (on('vigas')) for (const [key, nom0, isX] of [['vx', 'Vigas en X', true], ['vy', 'Vigas en Y', false]]) for (const rg of RG) {
+    const bs = Dg.beams.filter(b => (Math.abs(b.e.cs) >= Math.abs(b.e.sn)) === isX && b.e.k >= rg.from && b.e.k <= rg.to), nom = nom0 + rgN(rg); if (!bs.length) continue;
+    const s = rg.get(key), Lm = Math.max(...bs.map(b => b.e.L)), hpre = up5(Lm * 100 / 12), bad = bs.filter(b => !b.ok), dcM = Math.max(...bs.map(b => b.dc)), why = [];
     let f = 1; for (const b of bad) { if (b.dc > 1) f = Math.max(f, Math.sqrt(b.dc)); if (b.VsReq > b.VsMax) f = Math.max(f, Math.sqrt(b.VsReq / b.VsMax)); f = Math.max(f, 1.06); }
     if (bad.length) why.push(`${bad.length} de ${bs.length} no cumplen por flexión o cortante (p. ej. ${bad[0].id})`);
     const bdf = bs.filter(b => !b.def.ok); for (const b of bdf) f = Math.max(f, Math.cbrt(Math.max(b.def.dT / b.def.limT, b.def.dL / b.def.limL)) * 1.02, 1.06);
@@ -3419,19 +3456,19 @@ function adviseCA(R, Dg, C) {
     if (hs > hmax) { hs = hmax; bsug = Math.min(60, Math.max(bsug, up5(s.b * f * f), s.b + 5)); if (bsug === s.b && hs === s.h) why.push('ya está en el peralte máximo ln/4 y el ancho máximo: acorte la luz o reubique las placas que cargan esas vigas'); }
     if (s.b < 25) why.push('ancho menor que 25 cm (21.5.1.3)');
     const ch = hs !== s.h || bsug !== s.b;
-    row({ nom, act: cm(s.b, s.h), pre: `h ≈ L/12 = ${hpre} cm (luz ${nf(Lm, 2)} m)`, st: why.length ? 'bad' : 'ok', why: why.join('; ') || (s.h < hpre ? 'menor que el predimensionado, pero el diseño cumple' : ''), dc: dcM, sug: why.length && ch ? cm(bsug, hs) : null, patch: why.length && ch ? { [`sec.${key}.b`]: bsug, [`sec.${key}.h`]: hs } : null });
+    row({ nom, act: cm(s.b, s.h), pre: `h ≈ L/12 = ${hpre} cm (luz ${nf(Lm, 2)} m)`, st: why.length ? 'bad' : 'ok', why: why.join('; ') || (s.h < hpre ? 'menor que el predimensionado, pero el diseño cumple' : ''), dc: dcM, sug: why.length && ch ? cm(bsug, hs) : null, patch: why.length && ch ? { [`${rg.path}.${key}.b`]: bsug, [`${rg.path}.${key}.h`]: hs } : null });
   }
   /* --- columnas por tipo --- */
-  if (on('cols')) for (const [key, nom, k] of [['colE', 'Columnas de esquina', 0.35], ['colB', 'Columnas de borde', 0.35], ['colI', 'Columnas interiores', 0.45]]) {
-    const cs = Dg.cols.filter(c => c.st[0].v.tipo === key); if (!cs.length) continue;
-    const s = S[key], Ps = Math.max(...cs.map(c => c.st[0].act.D.P + c.st[0].act.L.P)), Apre = Ps * 1000 / (k * fc), lpre = up5(Math.sqrt(Apre)), st = cs.flatMap(c => c.st), dcM = Math.max(...st.map(q => q.dc)), why = [];
-    let f = 1; const nb = cs.filter(c => c.st.some(q => !q.ok)).length, nv = cs.filter(c => c.st.some(q => !q.okV)).length, ne = cs.filter(c => c.st.some(q => !q.esbOK)).length;
+  if (on('cols')) for (const [key, nom0, k] of [['colE', 'Columnas de esquina', 0.35], ['colB', 'Columnas de borde', 0.35], ['colI', 'Columnas interiores', 0.45]]) for (const rg of RG) {
+    const inR = q => q.k >= rg.from && q.k <= rg.to, cs = Dg.cols.filter(c => c.st[0].v.tipo === key && c.st.some(inR)), nom = nom0 + rgN(rg); if (!cs.length) continue;
+    const s = rg.get(key), Ps = Math.max(...cs.map(c => { const q = c.st.filter(inR)[0]; return q.act.D.P + q.act.L.P; })), Apre = Ps * 1000 / (k * fc), lpre = up5(Math.sqrt(Apre)), st = cs.flatMap(c => c.st.filter(inR)), dcM = Math.max(...st.map(q => q.dc)), why = [];
+    let f = 1; const nb = cs.filter(c => c.st.some(q => inR(q) && !q.ok)).length, nv = cs.filter(c => c.st.some(q => inR(q) && !q.okV)).length, ne = cs.filter(c => c.st.some(q => inR(q) && !q.esbOK)).length;
     if (nb) { why.push(`${nb} no cumplen en flexocompresión con cuantía ≤ 6 % (D/C = ${nf(dcM, 2)})`); f = Math.max(f, Math.sqrt(Math.max(dcM, 1.1)) * 1.02); }
     if (nv) { why.push(`${nv} superan el cortante máximo`); f = Math.max(f, 1.12); }
     if (ne) { const r = Math.max(...st.map(q => q.esb / q.esbLim)); why.push(`${ne} superan la esbeltez límite (k·lu/r = ${nf(r, 2)} veces el límite)`); f = Math.max(f, r); }
     if (s.b * s.h < Apre * 0.85) { why.push(`área menor que la del predimensionado P/(${k}·f′c)`); f = Math.max(f, Math.sqrt(Apre / (s.b * s.h))); }
     const bs_ = Math.max(up5(s.b * f), why.length ? s.b + (f > 1 ? 5 : 0) : s.b), hs = Math.max(up5(s.h * f), why.length ? s.h + (f > 1 ? 5 : 0) : s.h), ch = bs_ !== s.b || hs !== s.h;
-    row({ nom, act: cm(s.b, s.h), pre: `A ≥ P/(${k}·f′c) = ${nf(Apre, 0)} cm² ≈ ${lpre} × ${lpre} (P = ${nf(Ps, 1)} t)`, st: why.length ? 'bad' : 'ok', why: why.join('; '), dc: dcM, sug: why.length && ch ? cm(bs_, hs) : null, patch: why.length && ch ? { [`sec.${key}.b`]: bs_, [`sec.${key}.h`]: hs } : null });
+    row({ nom, act: cm(s.b, s.h), pre: `A ≥ P/(${k}·f′c) = ${nf(Apre, 0)} cm² ≈ ${lpre} × ${lpre} (P = ${nf(Ps, 1)} t)`, st: why.length ? 'bad' : 'ok', why: why.join('; '), dc: dcM, sug: why.length && ch ? cm(bs_, hs) : null, patch: why.length && ch ? { [`${rg.path}.${key}.b`]: bs_, [`${rg.path}.${key}.h`]: hs } : null });
   }
   /* --- placas --- */
   if (on('placas')) for (const w of Dg.walls) {
@@ -3559,6 +3596,7 @@ function sanitize(P) {
     else if (g.forma === 'pol') { ejesOK(); par.pts = (par.pts || []).map(q => [+q[0] || 0, +q[1] || 0]); if (par.pts.length < 3) throw new Error('El contorno necesita al menos tres vértices'); }
     else { g.nodes = (g.nodes || []).map(q => ({ x: +q.x || 0, y: +q.y || 0, top: Math.round(+q.top) || 0 })); g.beams = (g.beams || []).map(q => [Math.round(+q[0]) || 1, Math.round(+q[1]) || 1]); g.outline = (g.outline || []).map(q => [+q[0] || 0, +q[1] || 0]); g.holes = g.holes || []; if (g.nodes.length < 2) throw new Error('Defina al menos dos nudos'); }
     for (const k of ['colE', 'colB', 'colI', 'vx', 'vy']) { rng(P.sec[k].b, 20, 200, 'Ancho de sección (cm)'); rng(P.sec[k].h, 20, 250, 'Peralte de sección (cm)'); }
+    if (!Array.isArray(P.sec.cambios)) P.sec.cambios = []; for (const c of P.sec.cambios) { c.desde = Math.max(2, Math.round(+c.desde) || 2); for (const k of ['colE', 'colB', 'colI', 'vx', 'vy']) { if (!c[k]) c[k] = { b: P.sec[k].b, h: P.sec[k].h }; rng(c[k].b, 20, 200, 'Ancho de sección (cm)'); rng(c[k].h, 20, 250, 'Peralte de sección (cm)'); } }
     P.alc = P.alc || {}; for (const k of ['losa', 'vigas', 'cols', 'placas', 'zap', 'vcim']) P.alc[k] = P.alc[k] !== false; P.sec.losa.mes = XI_MES[+P.sec.losa.mes] !== undefined ? +P.sec.losa.mes : 3;
     rng(P.sec.losa.h, 10, 40, 'Espesor de losa (cm)'); if (P.sec.losa.tipo === 'alig' && !LOSA_W[P.sec.losa.h]) P.sec.losa.h = 20;
     const names = new Set(GEO.build(P).nodes.map(q => q.name));
@@ -3665,6 +3703,8 @@ const ACT = {
   selwall: d => { const k = ST.Dg.walls.findIndex(w => w.i === +d.i && w.j === +d.j); if (k >= 0) { ST.sel.wall = k; renderOut(); } },
   selfoot: d => { ST.sel.fi = +d.i; ST.sel.fj = +d.j; renderOut(); },
   selmuro: d => { ST.sel.muro = d.id; renderOut(); },
+  addsec: () => { const P = ST.P, S = P.sec; if (!Array.isArray(S.cambios)) S.cambios = []; const last = S.cambios.reduce((m, c) => Math.max(m, +c.desde || 0), 1), d = Math.min(P.geo.np, Math.max(2, last + 1, Math.ceil(P.geo.np / 2) + 1)); if (P.geo.np < 2 || S.cambios.some(c => +c.desde === d)) return toast('No quedan pisos para otro cambio de sección'); const src = S.cambios.length ? S.cambios.slice().sort((a, b) => b.desde - a.desde)[0] : S, cp = k => ({ b: src[k].b, h: src[k].h }); S.cambios.push({ desde: d, colE: cp('colE'), colB: cp('colB'), colI: cp('colI'), vx: cp('vx'), vy: cp('vy') }); recalc(); renderAll(); },
+  delsec: d => { ST.P.sec.cambios.splice(+d.idx, 1); recalc(); renderAll(); },
   addpan: () => { const P = ST.P; if (!Array.isArray(P.paneles)) P.paneles = []; let G = null; try { G = GEO.build(P); } catch (e) { } if (!G) return toast('Revise primero la geometría'); const used = new Set(P.paneles.map(q => q.tramo)), pl = new Set((P.placas || []).map(q => q.nudo)), nm = b => G.nodes[b.i].name + '-' + G.nodes[b.j].name;
     const xs = G.nodes.map(q => q.x), ys = G.nodes.map(q => q.y), per = b => { const p = G.nodes[b.i], e = G.nodes[b.j]; return (Math.abs(p.x - e.x) < 1e-6 && (Math.abs(p.x - Math.min(...xs)) < 1e-6 || Math.abs(p.x - Math.max(...xs)) < 1e-6)) || (Math.abs(p.y - e.y) < 1e-6 && (Math.abs(p.y - Math.min(...ys)) < 1e-6 || Math.abs(p.y - Math.max(...ys)) < 1e-6)); };
     const free = G.beams.filter(b => !used.has(nm(b)) && !pl.has(G.nodes[b.i].name) && !pl.has(G.nodes[b.j].name)), b = free.find(per) || free[0]; if (!b) return toast('Todos los tramos ya tienen un muro'); P.paneles.push({ tramo: nm(b), t: 23, desde: 1, hasta: 99 }); recalc(); renderAll(); },
@@ -4097,10 +4137,11 @@ const VIEWS_CA = {
       else gf += `<div class="fld wide"><label>Nudos: una columna o placa en cada uno</label>${etab(['N.°', 'x (m)', 'y (m)', 'Hasta piso'], g.nodes.map((q, i) => `<tr><td>${i + 1}</td><td>${cell(`geo.nodes.${i}.x`, { al: 'x' })}</td><td>${cell(`geo.nodes.${i}.y`, { al: 'y' })}</td><td>${cell(`geo.nodes.${i}.top`, { al: 'Hasta piso', ph: 'todos' })}</td>${del('nodes', i, 'Quitar nudo')}</tr>`), 'nodes', '+ Agregar nudo')}<small>«Hasta piso» en 0: el nudo llega a la azotea.</small></div>`
         + `<div class="fld wide"><label>Vigas: entre dos nudos</label>${etab(['Nudo', 'Nudo'], g.beams.map((q, i) => `<tr><td>${cell(`geo.beams.${i}.0`, { al: 'Nudo inicial' })}</td><td>${cell(`geo.beams.${i}.1`, { al: 'Nudo final' })}</td>${del('beams', i, 'Quitar viga')}</tr>`), 'beams', '+ Agregar viga')}</div>`
         + `<div class="fld wide"><label>Contorno de la losa (m)</label>${etab(['N.°', 'x', 'y'], g.outline.map((q, i) => `<tr><td>${i + 1}</td><td>${cell(`geo.outline.${i}.0`, { al: 'x' })}</td><td>${cell(`geo.outline.${i}.1`, { al: 'y' })}</td>${del('outline', i, 'Quitar vértice')}</tr>`), 'outline', '+ Agregar vértice')}<small>Si se deja vacío se toma la envolvente de los nudos.</small></div>`;
-      gf += fld('Número de pisos', 'geo.np', { step: 1, min: 1, max: 20, re: true }) + fld('Altura del primer piso', 'geo.h1', { unit: 'm', step: 0.05 }) + fld('Altura típica', 'geo.ht', { unit: 'm', step: 0.05 })
+      gf += fld('Número de pisos', 'geo.np', { step: 1, min: 1, max: 20, re: true }) + fld('Altura del primer piso', 'geo.h1', { unit: 'm', step: 0.05 }) + fld('Altura típica', 'geo.ht', { unit: 'm', step: 0.05 }) + fld('Techo', 'geo.techo.tipo', { re: true, opts: [['plano', 'Plano (azotea)'], ['a2x', 'A dos aguas, cumbrera paralela a X'], ['a2y', 'A dos aguas, cumbrera paralela a Y'], ['a1x', 'A un agua, sube hacia X'], ['a1y', 'A un agua, sube hacia Y']] }) + (P.geo.techo && P.geo.techo.tipo && P.geo.techo.tipo !== 'plano' ? fld('Pendiente del techo', 'geo.techo.pend', { unit: '%', step: 5, hint: 'La altura del último piso es hasta el alero.' }) : '')
         + (f !== 'libre' ? `<div class="fld wide"><button type="button" class="btn sm" data-act="alibre">Convertir a planta libre para editar nudo por nudo</button></div>` : '');
       return alcBox(true) + grp('Planta y alturas', gf)
         + grp('Secciones', sz('Columnas de esquina', 'colE') + sz('Columnas de borde', 'colB') + sz('Columnas interiores', 'colI') + sz('Vigas en X', 'vx') + sz('Vigas en Y', 'vy') + fld('Brazo rígido en nudos', 'sec.fz', { num: true, opts: [[0, 'Sin brazo rígido'], [0.5, '50 % de la sección'], [1, '100 % de la sección']] }), 'Ancho en X × peralte en Y para columnas; ancho × peralte para vigas. Las vigas inclinadas usan la sección de la dirección más cercana.')
+        + `<fieldset class="grp"><legend>Secciones que cambian en altura</legend><p class="hint">Para reducir columnas o vigas en los pisos altos: desde el piso indicado rigen las secciones de esa fila; abajo siguen las del grupo «Secciones».</p>${(P.sec.cambios || []).length ? `<div class="scroll"><table class="t ed"><thead><tr><th>Desde el piso</th><th>Col. esquina</th><th>Col. borde</th><th>Col. interior</th><th>Vigas X</th><th>Vigas Y</th><th></th></tr></thead><tbody>${P.sec.cambios.map((c, q) => `<tr><td>${cell(`sec.cambios.${q}.desde`, { al: 'Desde el piso' })}</td>${['colE', 'colB', 'colI', 'vx', 'vy'].map(k => `<td class="two">${cell(`sec.cambios.${q}.${k}.b`, { al: 'Ancho' })}<span class="x">×</span>${cell(`sec.cambios.${q}.${k}.h`, { al: 'Peralte' })}</td>`).join('')}<td><button type="button" class="ic" data-act="delsec" data-idx="${q}" aria-label="Quitar cambio">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addsec">+ Agregar cambio de sección</button></fieldset>`
         + grp('Losa', fld('Tipo', 'sec.losa.tipo', { re: true, opts: [['alig', 'Aligerada en una dirección'], ['mac', 'Maciza en una dirección'], ['mac2', 'Maciza en dos direcciones']] }) + (P.sec.losa.tipo === 'alig' ? fld('Espesor', 'sec.losa.h', { num: true, unit: 'cm', opts: [17, 20, 25, 30].map(v => [v, v]) }) : fld('Espesor', 'sec.losa.h', { unit: 'cm', step: 1 })) + (P.sec.losa.tipo === 'mac2' ? '' : fld('Dirección de armado', 'sec.losa.dir', { opts: [['X', 'Paralela a X'], ['Y', 'Paralela a Y']] })) + fld('La tabiquería se coloca', 'sec.losa.mes', { num: true, opts: [[0, 'De inmediato, al desencofrar'], [1, 'Al mes'], [3, 'A los 3 meses'], [6, 'A los 6 meses'], [12, 'Al año']], hint: 'Para la deflexión diferida que puede dañar los tabiques (Tabla 9.2).' }))
         + grp('Escalera', fld('Diseñar la escalera', 'esc.on', { type: 'chk', re: true }) + (P.esc.on ? fld('Ancho del tramo', 'esc.ancho', { unit: 'm', step: 0.05 }) + fld('Largo del descanso', 'esc.desc', { unit: 'm', step: 0.05 }) + fld('Paso', 'esc.paso', { unit: 'cm', step: 0.5 }) + fld('Contrapaso deseado', 'esc.cp', { unit: 'cm', step: 0.5, hint: 'Se ajusta para dividir exacto la altura.' }) + fld('Garganta (espesor)', 'esc.t', { unit: 'cm', step: 1 }) + fld('Apoyos', 'esc.apoyo', { opts: [['ss', 'Simplemente apoyada'], ['mono', 'Monolítica con vigas']] }) + fld('Carga viva', 'esc.cv', { unit: 'kg/m²', hint: '0 = según el uso (E.020).' }) + fld('Acabados', 'esc.acab', { unit: 'kg/m²' }) + fld('Pisos que sube', 'esc.pisos', { hint: '0 = todos.' }) + (escO.length ? fld('Paño de la escalera', 'esc.pano', { wide: true, re: true, opts: [['', 'Sin ubicar: no cambia el modelo']].concat(escO), hint: 'Ese paño queda sin losa y la escalera descarga en sus vigas y columnas.' }) + (P.esc.pano ? fld('Tramos paralelos a', 'esc.sent', { opts: [['', 'El lado largo del paño'], ['X', 'X'], ['Y', 'Y']] }) + fld('Llegada a cada piso en', 'esc.lleg', { num: true, opts: [[0, 'El eje de menor número o letra'], [1, 'El eje de mayor número o letra']] }) : '') : '') : ''), 'Dos tramos por piso con descanso intermedio. El diseño está en Diseño › Escalera.')
         + `<fieldset class="grp"><legend>Arquitectura: tabiques interiores</legend><p class="hint">Solo para los planos y la vista 3D de arquitectura; su peso ya está en la carga de tabiquería. Dirección X = paralelo al eje X. «Posición» es la coordenada del tabique (Y si va en X, X si va en Y); «De» y «A», dónde empieza y termina. «Puerta a» 0 = sin puerta.</p>${(P.arq.tabs || []).length ? `<div class="scroll"><table class="t edit"><thead><tr><th>Dir.</th><th>Posición (m)</th><th>De (m)</th><th>A (m)</th><th>t (cm)</th><th>Desde piso</th><th>Hasta piso</th><th>Puerta a (m)</th><th></th></tr></thead><tbody>${P.arq.tabs.map((t, k) => `<tr><td>${cell(`arq.tabs.${k}.dir`, { opts: [['X', 'X'], ['Y', 'Y']], al: 'Dirección' })}</td><td>${cell(`arq.tabs.${k}.pos`, { al: 'Posición' })}</td><td>${cell(`arq.tabs.${k}.a`, { al: 'Inicio' })}</td><td>${cell(`arq.tabs.${k}.b`, { al: 'Fin' })}</td><td>${cell(`arq.tabs.${k}.t`, { al: 'Espesor' })}</td><td>${cell(`arq.tabs.${k}.desde`, { al: 'Desde el piso' })}</td><td>${cell(`arq.tabs.${k}.hasta`, { al: 'Hasta el piso' })}</td><td>${cell(`arq.tabs.${k}.puerta`, { al: 'Distancia a la puerta' })}</td><td><button type="button" class="ic" data-act="deltab" data-idx="${k}" aria-label="Quitar tabique">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addtab">+ Agregar tabique</button></fieldset>`
@@ -4108,9 +4149,9 @@ const VIEWS_CA = {
         + `<fieldset class="grp"><legend>Muros de albañilería entre ejes</legend><p class="hint">Muro portante de albañilería confinada que llena el tramo entre dos columnas vecinas. Las columnas se conservan y hacen de confinamiento. En Sismo, declare «Albañilería confinada» en la dirección de estos muros.</p>${(P.paneles || []).length ? `<div class="scroll"><table class="t ed"><thead><tr><th>Tramo</th><th>t (cm)</th><th>Desde</th><th>Hasta</th><th></th></tr></thead><tbody>${P.paneles.map((q, k) => `<tr><td>${cell(`paneles.${k}.tramo`, { opts: panO.some(o => o[0] === q.tramo) ? panO : panO.concat([[q.tramo, q.tramo + ' (no existe)']]), al: 'Tramo' })}</td><td>${cell(`paneles.${k}.t`, { al: 'Espesor' })}</td><td>${cell(`paneles.${k}.desde`, { al: 'Desde el piso' })}</td><td>${cell(`paneles.${k}.hasta`, { al: 'Hasta el piso' })}</td><td><button type="button" class="ic" data-act="delpan" data-idx="${k}" aria-label="Quitar muro">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addpan">+ Agregar muro entre ejes</button></fieldset>`;
     },
     out() {
-      const R = ST.R, P = ST.P, s = P.sec;
+      const R = ST.R, P = ST.P, s = P.sec, secTxt = k => R.secR.map(r => { const q = r.get(k); return `${q.b} × ${q.h}` + (R.secR.length > 1 ? ` (piso${r.to > r.from ? 's' : ''} ${r.from + 1}${r.to > r.from ? '–' + (r.to + 1) : ''})` : ''); }).filter((t, i, a) => i === 0 || t.split(' (')[0] !== a[i - 1].split(' (')[0]).join(' · ');
       return predimCard(R) + card('Planta estructural típica', fig(drawPlan(R, { cm: true, framePick: true, verts: ST.tab === 'estructura' && !ST.inMemo, colText: v => v.kind === 'W' ? v.name : '' }), 'Cotas en metros. La flecha indica la dirección de armado de la losa. Toque el círculo de un eje para ver su pórtico.'))
-        + `<div class="g2">${card('Modelo 3D', fig3d(R, '')) + card('Cuadro de secciones', tbl(['Elemento', 'Sección (cm)', 'Cantidad por piso'], [['Columnas de esquina', `${s.colE.b} × ${s.colE.h}`, R.vert.filter(v => v.tipo === 'colE').length], ['Columnas de borde', `${s.colB.b} × ${s.colB.h}`, R.vert.filter(v => v.tipo === 'colB').length], ['Columnas interiores', `${s.colI.b} × ${s.colI.h}`, R.vert.filter(v => v.tipo === 'colI').length], ...R.vert.filter(v => v.kind === 'W').map(v => [`${v.mat === 'alb' ? 'Muro de albañilería' : 'Placa'} ${v.name} (dir. ${v.dir})`, `${nf(v.L * 100, 0)} × ${nf(v.t * 100, 0)}`, 1]), ['Vigas en X', `${s.vx.b} × ${s.vx.h}`, R.beams.filter(e => e.k === 0 && Math.abs(e.cs) >= Math.abs(e.sn)).length], ['Vigas en Y', `${s.vy.b} × ${s.vy.h}`, R.beams.filter(e => e.k === 0 && Math.abs(e.cs) < Math.abs(e.sn)).length], [`Losa ${s.losa.tipo === 'alig' ? 'aligerada' : 'maciza'}, armada en ${s.losa.dir}`, `h = ${s.losa.h}`, `${nf(R.levels[0].A, 1)} m²`], ...(ST.Dg && ST.Dg.ties ? [['Vigas de cimentación', `${ST.Dg.ties.bT} × ${ST.Dg.ties.hT}`, `${ST.Dg.ties.n} en la base`]] : [])]) + kv([['Altura total', `${nf(R.hn, 2)} m`], ['Módulo de elasticidad Ec', `${nf(R.E / 10, 0)} kg/cm²`, '15 000 √f′c']]))}</div>`;
+        + `<div class="g2">${card('Modelo 3D', fig3d(R, '')) + card('Cuadro de secciones', tbl(['Elemento', 'Sección (cm)', 'Cantidad por piso'], [['Columnas de esquina', secTxt('colE'), R.vert.filter(v => v.tipo === 'colE').length], ['Columnas de borde', secTxt('colB'), R.vert.filter(v => v.tipo === 'colB').length], ['Columnas interiores', secTxt('colI'), R.vert.filter(v => v.tipo === 'colI').length], ...R.vert.filter(v => v.kind === 'W').map(v => [`${v.mat === 'alb' ? 'Muro de albañilería' : 'Placa'} ${v.name} (dir. ${v.dir})`, `${nf(v.L * 100, 0)} × ${nf(v.t * 100, 0)}`, 1]), ['Vigas en X', secTxt('vx'), R.beams.filter(e => e.k === 0 && Math.abs(e.cs) >= Math.abs(e.sn)).length], ['Vigas en Y', secTxt('vy'), R.beams.filter(e => e.k === 0 && Math.abs(e.cs) < Math.abs(e.sn)).length], [`Losa ${s.losa.tipo === 'alig' ? 'aligerada' : 'maciza'}, armada en ${s.losa.dir}`, `h = ${s.losa.h}`, `${nf(R.levels[0].A, 1)} m²`], ...(ST.Dg && ST.Dg.ties ? [['Vigas de cimentación', `${ST.Dg.ties.bT} × ${ST.Dg.ties.hT}`, `${ST.Dg.ties.n} en la base`]] : [])]) + kv([['Altura total', `${nf(R.hn, 2)} m`], ['Módulo de elasticidad Ec', `${nf(R.E / 10, 0)} kg/cm²`, '15 000 √f′c']]))}</div>`;
     }
   },
   cargas: {
@@ -4278,6 +4319,7 @@ function optMoves(P) {
   const m = [], S = P.sec, dirOf = p => Math.abs(((p.ang % 180) + 180) % 180 - 90) < 1 ? 90 : 0;
   for (const k of ['colE', 'colB', 'colI']) if (S[k].b > 30 && S[k].h > 30) m.push({ n: k, f: q => { q.sec[k].b -= 5; q.sec[k].h -= 5; } });
   for (const k of ['vx', 'vy']) { if (S[k].h > 40) m.push({ n: k + 'h', f: q => { q.sec[k].h -= 5; } }); if (S[k].b > 25) m.push({ n: k + 'b', f: q => { q.sec[k].b -= 5; } }); }
+  (S.cambios || []).forEach((c, i) => { for (const k of ['colE', 'colB', 'colI']) if (c[k] && c[k].b > 30 && c[k].h > 30) m.push({ n: k + '#' + i, f: q => { q.sec.cambios[i][k].b -= 5; q.sec.cambios[i][k].h -= 5; } }); for (const k of ['vx', 'vy']) if (c[k] && c[k].h > 40) m.push({ n: k + 'h#' + i, f: q => { q.sec.cambios[i][k].h -= 5; } }); });
   for (const a of [0, 90]) if (P.placas.some(p => dirOf(p) === a && p.L > 1.25)) m.push({ n: 'pl' + a, f: q => { for (const p of q.placas) if (dirOf(p) === a && p.L > 1.25) p.L = +(p.L - 0.25).toFixed(2); } });
   return m;
 }
@@ -4670,7 +4712,7 @@ function planosCA(R, Dg) {
       A.losa && sl.two ? plTab('LOSA MACIZA EN DOS DIRECCIONES', [['Paño', 0.1], ['Ejes', 0.2], ['Inf. ∥ X', 0.17], ['Inf. ∥ Y', 0.17], ['Sup. en X: izq. · der.', 0.18], ['Sup. en Y: inf. · sup.', 0.18]], sl.pans.map(p => { const c = t => t.replace(' m', '').replace('ø ', 'ø').replace(' @ ', '@'); return [p.tipo, p.name, c(p.botX.txt), c(p.botY.txt), c(p.top[0].txt) + ' · ' + c(p.top[1].txt), c(p.top[2].txt) + ' · ' + c(p.top[3].txt)]; })) :
       A.losa ? plTab(sl.alig ? 'REFUERZO DE LA LOSA, POR VIGUETA' : 'REFUERZO DE LA LOSA, POR METRO', [['Sección', 0.4], ['Mu (t·m)', 0.15, 'r'], ['As (cm²)', 0.15, 'r'], ['Refuerzo', 0.3]], sl.secs.map(s => [s.name, nf(s.Mu, 2), nf(s.req, 2), s.txt])) : null,
       plTab('NIVELES', [['Nivel', 0.46], ['Cota (m)', 0.27, 'r'], ['Altura del piso (m)', 0.27, 'r']], lv),
-      plTab('SECCIONES', [['Elemento', 0.6], ['Sección (cm)', 0.4, 'c']], [['Vigas en la dirección X', `${P.sec.vx.b} × ${P.sec.vx.h}`], ['Vigas en la dirección Y', `${P.sec.vy.b} × ${P.sec.vy.h}`], [sl.two ? 'Losa maciza en dos direcciones' : `Losa ${sl.alig ? 'aligerada' : 'maciza'} armada en ${sl.dir}`, `h = ${sl.h}`]]),
+      plTab('SECCIONES', [['Elemento', 0.6], ['Sección (cm)', 0.4, 'c']], [...R.secR.flatMap(r => { const t = R.secR.length > 1 ? ` · pisos ${r.from + 1} a ${r.to + 1}` : '', vx = r.get('vx'), vy = r.get('vy'); return [['Vigas en la dirección X' + t, `${vx.b} × ${vx.h}`], ['Vigas en la dirección Y' + t, `${vy.b} × ${vy.h}`]]; }), [sl.two ? 'Losa maciza en dos direcciones' : `Losa ${sl.alig ? 'aligerada' : 'maciza'} armada en ${sl.dir}`, `h = ${sl.h}`]]),
       plNote('NOTAS DE ENCOFRADO Y LOSA', [sl.alig ? `Losa aligerada de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta): viguetas de 10 cm cada 40 cm, losa superior de 5 cm y ladrillo hueco de 30 × 30 × ${sl.h - 5} cm.` : sl.two ? `Losa maciza de ${sl.h} cm armada en las dos direcciones: malla inferior corrida y acero superior en los bordes, hasta un cuarto de la luz a cada lado de la viga. El acero inferior de la dirección corta va abajo.` : `Losa maciza de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta).`, `Acero de temperatura: ${sl.temp}.`, `Sobrecarga de diseño: ${P.cargas.cv} kg/m² en los pisos y ${P.cargas.cvt} kg/m² en la azotea.`, 'Recubrimiento libre: 2 cm en losas y viguetas, 4 cm al estribo en vigas.', A.losa ? `Deflexiones calculadas con la tabiquería colocada ${sl.def.mes === 0 ? 'de inmediato' : sl.def.mes === 1 ? 'al mes' : sl.def.mes === 12 ? 'al año' : 'a los ' + sl.def.mes + ' meses'} de desencofrar.` : '', 'El refuerzo de cada viga está en las láminas de vigas y de desarrollo de vigas; el de las columnas, en la lámina de columnas.'].filter(Boolean))]);
     add('E-04', 'Encofrado y losa', c1.g + c2.g, 'Planta de encofrado con ejes, vigas, columnas y placas, dirección de la losa y su detalle de armado.', ['Cada pórtico lleva el nombre de su viga y la sección en centímetros; las columnas, su tipo.', 'Las flechas indican la dirección en que se arma la losa; las viguetas corren en esa dirección.', 'El cuadro de la losa da el acero negativo en cada apoyo y el positivo en cada tramo.']);
   }
@@ -4690,7 +4732,7 @@ function planosCA(R, Dg) {
 
   if (R.frames.length) {
     const pickF = A => { const l = R.frames.filter(f => f.own === A && !f.diag); return l.length ? l.reduce((a, b) => ((b.share || 0) > (a.share || 0) ? b : a)) : null; }, fx = pickF('X'), fy = pickF('Y'), fs = [fx, fy].filter(Boolean);
-    const lv = R.hs.map((h, k) => [`Piso ${k + 1}`, nf(h, 2), '+' + nf(R.zs[k + 1], 2), `${P.sec.vx.b} × ${P.sec.vx.h}`, `${P.sec.vy.b} × ${P.sec.vy.h}`]).reverse();
+    const lv = R.hs.map((h, k) => { const vx = R.secAt('vx', k), vy = R.secAt('vy', k); return [`Piso ${k + 1}`, nf(h, 2), '+' + nf(R.zs[k + 1], 2), `${vx.b} × ${vx.h}`, `${vy.b} × ${vy.h}`]; }).reverse();
     if (fs.length) { const crop = fr => { const span = fr.xs[fr.na - 1] - fr.xs[0], pw = span * Math.min(570 / span, 400 / R.hn), cw = Math.min(780, pw + 172), cx = Math.max(0, (780 - pw) / 2 - 70); return [cx, Math.min(cw, 780 - cx)]; }, cr = fs.map(crop), tot = cr.reduce((t, c) => t + c[1], 0), ws = cr.map(c => (1580 - 24 * (fs.length - 1)) * c[1] / tot), x2 = LX + ws[0] + 24;
       const el = (i) => plFig(drawFrame(fs[i], R, { mode: 'geom' }), `ELEVACIÓN DEL PÓRTICO DEL EJE ${fs[i].name}`, n => plE(n, `dirección ${fs[i].own} · el que más cortante sísmico toma`), 700, cr[i]);
       const c1 = plCol(LX, ws[0], [el(0), plTab('NIVELES Y SECCIONES DE VIGAS (cm)', [['Nivel', 0.2], ['Altura (m)', 0.2, 'r'], ['Cota de techo (m)', 0.2, 'r'], ['Vigas en X', 0.2, 'c'], ['Vigas en Y', 0.2, 'c']], lv)]);
@@ -5160,7 +5202,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '4.9', dlg: null, del: null, dp: null, sw: false,
+  ver: '5.0', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),

@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.9
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.0
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,14 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.0
+- Secciones que cambian en altura: en Estructura > Secciones que cambian en altura indique desde
+  qué piso se reducen las columnas y las vigas. El análisis, el diseño, el asesor de secciones,
+  el optimizador, los planos y el metrado trabajan por tramos de pisos.
+- Techo inclinado: en Estructura > Planta y alturas elija el techo a dos aguas o a un agua y su
+  pendiente. El último piso se modela con la altura media del techo, el peso del techo aumenta
+  con la pendiente y no hay parapeto. Se dibuja en el modelo 3D, las elevaciones y el corte.
 
 NOVEDADES DE LA VERSIÓN 4.9
 - Losa maciza en dos direcciones: en Estructura > Losa elija «Maciza en dos direcciones». Cada
