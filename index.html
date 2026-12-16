@@ -613,6 +613,9 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 /* v4.3 · arquitectura */
 .dw .awall{fill:#f1ece1;stroke:var(--ink-2);stroke-width:.8}.dw .aglass{fill:#8fbfe3;fill-opacity:.65;stroke:var(--ink-2);stroke-width:.6}.dw .adoor{fill:#7a5a3c;stroke:var(--ink-2);stroke-width:.6}.dw .aconc{fill:#c5c9cf;stroke:var(--ink-2);stroke-width:.7}.dw .aslab{fill:#9aa1ab;stroke:var(--ink-2);stroke-width:.5}.dw .aline{stroke:var(--ink-2);stroke-width:.6;fill:none}.dw .agnd{stroke:var(--ink);stroke-width:1.6;fill:none}
 
+/* v4.4 · plantas y corte de arquitectura */
+.dw .afloor{fill:#f7f5ef;stroke:none}.dw .ahole{fill:#fff;stroke:var(--ink-2);stroke-width:.6;stroke-dasharray:4 3}.dw .awcut{fill:#3b4654;stroke:#1d2530;stroke-width:.6}.dw .awin{fill:#fff;stroke:var(--ink-2);stroke-width:.6}.dw .atab{fill:#8b95a3;stroke:#1d2530;stroke-width:.5}.dw .aaxis{stroke:#8a94a3;stroke-width:.5;stroke-dasharray:8 3 2 3;fill:none}
+
 </style>
 </head>
 <body>
@@ -630,7 +633,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.3 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.4 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -763,6 +766,7 @@ function defaultProject() {
     cargas: { uso: 'Viviendas', acab: 100, tab: 150, acabT: 100, cv: 200, cvt: 100, perim: 0, parapeto: 0 },
     sismo: { zona: 2, perfil: 'S2', vs30: 0, Sman: 1.2, Ts: 0, cat: 'C', sisX: 'dual', sisY: 'dual', ctX: 0, ctY: 0, metodo: 'modal', Tsel: 'ct', t085: false, auto: true, irrA: {}, irrP: {} },
     suelo: { qadm: 2.5, df: 1.5, gm: 1.8, sc: 200, hzmin: 60, lind: { izq: false, der: false, fre: false, fon: false, dist: 0 } },
+    arq: { tabs: [] },
     esc: { on: true, ancho: 1.2, paso: 25, cp: 17.5, desc: 1.2, t: 17, cv: 0, acab: 100, apoyo: 'ss', pisos: 0 },
     etabs: { Tx: 0, Ty: 0, P: 0, Vx: 0, Vy: 0, Vdx: 0, Vdy: 0, drx: 0, dry: 0 },
     costo: { gg: 10, util: 10, igv: 18, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46 } },
@@ -2456,7 +2460,7 @@ function arqBays(R, k, roof) {
 }
 /* elevación de una fachada: 'F' = frente (se mira desde −Y), 'L' = lateral derecha (se mira desde +X) */
 function drawElev(R, side) {
-  const nd = R.nodes, Fr = side === 'F', hx = o => (Fr ? o.x : o.y), dz = o => (Fr ? o.y : o.x), all = nd.map(hx), a0 = Math.min(...all), a1 = Math.max(...all), Hn = R.hn, W = 780, sp = Math.min((W - 190) / (a1 - a0 + 1), 300 / (Hn + 1.6)), X = v => 100 + (v - a0 + 0.5) * sp, Y = z => 36 + (Hn + 1.15 - z) * sp, Hh = Y(0) + 48; let g = '';
+  const nd = R.nodes, Fr = side === 'F', hx = o => (Fr ? o.x : o.y), dz = o => (Fr ? o.y : o.x), all = nd.map(hx), a0 = Math.min(...all), a1 = Math.max(...all), Hn = R.hn, sp = Math.min(590 / (a1 - a0 + 1), 300 / (Hn + 1.6)), W = Math.max(380, 172 + (a1 - a0 + 1) * sp), X = v => 100 + (v - a0 + 0.5) * sp, Y = z => 36 + (Hn + 1.15 - z) * sp, Hh = Y(0) + 48; let g = '';
   g += S.text(100, 18, Fr ? 'ELEVACIÓN FRONTAL' : 'ELEVACIÓN LATERAL', 'lblb', 'start');
   for (let k = 0; k < R.n; k++) { const z0 = R.zs[k], z1 = R.zs[k + 1], up = nd.filter(p => p.top > k), ext = Fr ? Math.min(...up.map(dz)) : Math.max(...up.map(dz)), bays = arqBays(R, k).filter(w => Math.abs(Fr ? w.e.sn : w.e.cs) < 0.3 && Math.abs(dz(w.p) - ext) < 0.05 && Math.abs(dz(w.q) - ext) < 0.05), hs = up.map(hx), h0 = Math.min(...hs), h1 = Math.max(...hs);
     for (const w of bays) { const xa = Math.min(hx(w.p), hx(w.q)), xb = Math.max(hx(w.p), hx(w.q)), xc = (xa + xb) / 2; g += S.rect(X(xa), Y(z1), (xb - xa) * sp, (z1 - z0) * sp, 'awall');
@@ -2467,6 +2471,47 @@ function drawElev(R, side) {
     g += S.dimV(Y(z1), Y(z0), 62, nf(z1 - z0, 2)) + S.text(X(a1 + 0.5) + 14, Y(z1) + 3, `+${nf(z1, 2)}`, 'tk', 'start') + S.line(X(a1 + 0.3), Y(z1), X(a1 + 0.5) + 10, Y(z1), 'aline'); }
   g += S.line(X(a0 - 0.5) - 20, Y(0), X(a1 + 0.5) + 44, Y(0), 'agnd') + S.text(X(a1 + 0.5) + 14, Y(0) - 4, '±0.00', 'tk', 'start') + S.dimH(X(a0), X(a1), Y(0) + 26, nf(a1 - a0, 2), true);
   return S.svg(W, Hh, g, Fr ? 'Elevación frontal' : 'Elevación lateral', 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
+}
+/* tabiques interiores que coloca el usuario: { dir: 'X'|'Y', pos, a, b, t, desde, hasta, puerta } */
+function arqTabs(R, k) { const A = R.P.arq || {}, out = []; for (const t of A.tabs || []) { if (k + 1 < (+t.desde || 1) || k + 1 > (+t.hasta || 99)) continue; const a = Math.min(+t.a, +t.b), b = Math.max(+t.a, +t.b), L = b - a; if (!(L > 0.2) || !isFinite(+t.pos)) continue; const inX = t.dir !== 'Y'; out.push({ cs: inX ? 1 : 0, sn: inX ? 0 : 1, x0: inX ? a : +t.pos, y0: inX ? +t.pos : a, L, t: Math.max(8, +t.t || 15) / 100, door: +t.puerta > 0 && +t.puerta + 0.9 <= L - 0.05 ? +t.puerta : 0 }); } return out; }
+/* planta de arquitectura de un piso: muros de fachada cortados, ventanas, puertas, tabiques, columnas, ejes y cotas */
+function drawArqPlan(R, k) {
+  const nd = R.nodes, g0 = R.geo, xs = nd.map(p => p.x), ys = nd.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sp = Math.min(570 / (x1 - x0 + 1), 440 / (y1 - y0 + 1)), W = Math.max(380, 150 + (x1 - x0 + 1) * sp), X = x => 120 + (x - x0 + 0.5) * sp, Y = y => 46 + (y1 - y + 0.5) * sp, H = Y(y0) + 0.5 * sp + 78; let g = '';
+  const quad = (cx, cy, hl, ht, cs, sn, cls) => S.poly([[-hl, -ht], [hl, -ht], [hl, ht], [-hl, ht]].map(([u, w]) => [X(cx + u * cs - w * sn), Y(cy + u * sn + w * cs)]), cls, '', true);
+  const door = (cx, cy, cs, sn, wd) => { const h = [cx - cs * wd / 2, cy - sn * wd / 2], j = [cx + cs * wd / 2, cy + sn * wd / 2], l = [h[0] - sn * wd, h[1] + cs * wd], A = [X(h[0]), Y(h[1])], Bp = [X(l[0]), Y(l[1])], Cp = [X(j[0]), Y(j[1])], cr = (Bp[0] - A[0]) * (Cp[1] - A[1]) - (Bp[1] - A[1]) * (Cp[0] - A[0]); return S.path(`M${r1(A[0])} ${r1(A[1])}L${r1(Bp[0])} ${r1(Bp[1])}A${r1(wd * sp)} ${r1(wd * sp)} 0 0 ${cr > 0 ? 1 : 0} ${r1(Cp[0])} ${r1(Cp[1])}`, 'aline'); };
+  for (const r of g0.ringsAt(k)) g += S.poly(r.pts.map(p => [X(p[0]), Y(p[1])]), r.hole ? 'ahole' : 'afloor', '', true);
+  const axX = [], axY = [], seen = new Set();
+  for (const fr of R.frames) { if (fr.diag) continue; const a = nd[fr.ns[0]], nm = fr.name.replace(/′/g, ''); if (seen.has(fr.own + nm)) continue; seen.add(fr.own + nm); if (Math.abs(fr.sn) > 0.99) axX.push([a.x, nm]); else if (Math.abs(fr.cs) > 0.99) axY.push([a.y, nm]); }
+  axX.sort((a, b) => a[0] - b[0]); axY.sort((a, b) => a[0] - b[0]);
+  for (const [x, t] of axX) g += S.line(X(x), Y(y1) - 0.5 * sp - 4, X(x), Y(y0) + 0.5 * sp + 16, 'aaxis') + S.bubble(X(x), Y(y0) + 0.5 * sp + 26, t, 8);
+  for (const [y, t] of axY) g += S.line(X(x0) - 0.5 * sp - 16, Y(y), X(x1) + 0.5 * sp + 4, Y(y), 'aaxis') + S.bubble(X(x0) - 0.5 * sp - 26, Y(y), t, 8);
+  for (const w of arqBays(R, k)) { const e = w.e, at = c0 => [w.mx + e.cs * c0, w.my + e.sn * c0];
+    if (w.blind) { g += quad(w.mx, w.my, w.L / 2, 0.075, e.cs, e.sn, 'awcut'); continue; }
+    const s2 = (w.L - w.ww) / 2, pA = at(-(w.ww / 2 + s2 / 2)), pB = at(w.ww / 2 + s2 / 2); g += quad(pA[0], pA[1], s2 / 2, 0.075, e.cs, e.sn, 'awcut') + quad(pB[0], pB[1], s2 / 2, 0.075, e.cs, e.sn, 'awcut');
+    g += w.door ? door(w.mx, w.my, e.cs, e.sn, w.ww) : quad(w.mx, w.my, w.ww / 2, 0.075, e.cs, e.sn, 'awin') + S.line(X(w.mx - e.cs * w.ww / 2), Y(w.my - e.sn * w.ww / 2), X(w.mx + e.cs * w.ww / 2), Y(w.my + e.sn * w.ww / 2), 'aline'); }
+  for (const t of arqTabs(R, k)) { const seg = (a, b) => (b - a > 0.02 ? quad(t.x0 + t.cs * (a + b) / 2, t.y0 + t.sn * (a + b) / 2, (b - a) / 2, t.t / 2, t.cs, t.sn, 'atab') : '');
+    g += t.door ? seg(0, t.door) + seg(t.door + 0.9, t.L) + door(t.x0 + t.cs * (t.door + 0.45), t.y0 + t.sn * (t.door + 0.45), t.cs, t.sn, 0.9) : seg(0, t.L); }
+  for (const p of nd) if (p.top > k) { const v = R.vk[p.a][k]; g += quad(v.x, v.y, v.bx / 2, v.by / 2, v.s1[0], v.s1[1], 'col'); }
+  for (let i = 1; i < axX.length; i++) g += S.dimH(X(axX[i - 1][0]), X(axX[i][0]), Y(y0) + 0.5 * sp + 52, nf(axX[i][0] - axX[i - 1][0], 2), true);
+  for (let i = 1; i < axY.length; i++) g += S.dimV(Y(axY[i][0]), Y(axY[i - 1][0]), X(x0) - 0.5 * sp - 52, nf(axY[i][0] - axY[i - 1][0], 2));
+  g += S.text(120, 18, `PISO ${k + 1} · NPT +${nf(R.zs[k], 2)}`, 'lblb', 'start');
+  return S.svg(W, H, g, `Planta de arquitectura del piso ${k + 1}`, 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
+}
+/* corte longitudinal por el pórtico central paralelo a X: losas, vigas, columnas, alturas y, si está diseñada, la cimentación */
+function drawCorte(R) {
+  const nd = R.nodes, Dg = typeof ST !== 'undefined' && ST.Dg && ST.R === R ? ST.Dg : null, frs = R.frames.filter(f => !f.diag && Math.abs(f.cs) > 0.99); if (!frs.length) return '';
+  const fr = frs.slice().sort((a, b) => nd[a.ns[0]].y - nd[b.ns[0]].y)[Math.floor(frs.length / 2)], ids = new Set(fr.ns), ns = fr.ns.map(a => nd[a]).sort((a, b) => a.x - b.x), xa = ns[0].x, xb = ns[ns.length - 1].x, F = Dg && Dg.alc.zap !== false ? Dg.foots : [], df = F.length ? R.P.suelo.df : 0, Hn = R.hn;
+  const sp = Math.min(580 / (xb - xa + 1.8), 340 / (Hn + df + 1.6)), W = Math.max(380, 176 + (xb - xa + 1.8) * sp), X = x => 104 + (x - xa + 0.9) * sp, Y = z => 36 + (Hn + 1.15 - z) * sp, H = Y(-df) + 54, pw = v => Math.abs(v.s1[0]) * v.bx + Math.abs(v.s2[0]) * v.by; let g = S.text(104, 18, `CORTE POR EL EJE ${fr.name.replace(/′/g, '')}`, 'lblb', 'start');
+  for (let k = 0; k < R.n; k++) { const z0 = R.zs[k], z1 = R.zs[k + 1], up = ns.filter(p => p.top > k); if (!up.length) continue; let lab = false;
+    for (const e of R.beams) if (e.k === k && ids.has(e.i) && ids.has(e.j)) { const p = nd[e.i], q = nd[e.j], a = Math.min(p.x, q.x), b = Math.max(p.x, q.x); g += S.rect(X(a), Y(z1), (b - a) * sp, e.sec.h * sp, 'aconc'); if (!lab || b - a > lab[1] - lab[0]) lab = [a, b, e.sec.h]; }
+    if (lab) g += S.text(X((lab[0] + lab[1]) / 2), Y((z0 + z1 - lab[2]) / 2) + 3, (lab[1] - lab[0]) * sp > 110 ? `altura libre ${nf(z1 - z0 - lab[2], 2)}` : nf(z1 - z0 - lab[2], 2), 'tk');
+    for (const p of up) { const v = R.vk[p.a][k], bw = pw(v); g += S.rect(X(p.x - bw / 2), Y(z1), bw * sp, (z1 - z0) * sp, 'aconc'); }
+    const h0 = up[0].x, h1 = up[up.length - 1].x; g += S.rect(X(h0 - 0.2), Y(z1), (h1 - h0 + 0.4) * sp, Math.max(3, R.tl * sp), 'aslab');
+    for (const p of [up[0], up[up.length - 1]]) if (p.top === k + 1) g += S.rect(X(p.x + (p === up[0] ? -0.2 : 0.05)), Y(z1 + 1.0), 0.15 * sp, 1.0 * sp, 'awall');
+    g += S.dimV(Y(z1), Y(z0), 62, nf(z1 - z0, 2)) + S.text(X(xb + 0.9) + 14, Y(z1) + 3, `+${nf(z1, 2)}`, 'tk', 'start') + S.line(X(xb + 0.5), Y(z1), X(xb + 0.9) + 10, Y(z1), 'aline'); }
+  if (df) for (const p of ns) { const f = F.find(q => q.a === p.a || (q.comb && q.comb.cols.some(c => c.a === p.a))); if (!f) continue; const v = R.vk[p.a][0], bw = pw(v); g += S.rect(X(f.v.x - f.Bx / 2), Y(-df + f.hz), f.Bx * sp, f.hz * sp, 'aconc') + S.rect(X(p.x - bw / 2), Y(0), bw * sp, (df - f.hz) * sp, 'aconc'); }
+  g += S.line(X(xa - 0.9) - 16, Y(0), X(xb + 0.9) + 44, Y(0), 'agnd') + S.text(X(xb + 0.9) + 14, Y(0) - 4, '±0.00', 'tk', 'start') + (df ? S.dimV(Y(0), Y(-df), 62, nf(df, 2)) : '') + S.dimH(X(xa), X(xb), Y(-df) + 28, nf(xb - xa, 2), true);
+  return S.svg(W, H, g, 'Corte longitudinal', 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
 }
 function drawIso(R, view) {
   const v = view || (typeof ST !== 'undefined' && ST.v3) || { az: 45, el: 30 }, g0 = R.geo, nd = R.nodes, P = R.P, rad = Math.PI / 180, az = v.az * rad, el = Math.max(4, Math.min(90, v.el)) * rad, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
@@ -2507,6 +2552,7 @@ function drawIso(R, view) {
     const z0 = R.zs[k], z1 = R.zs[k + 1], items = [];
     for (const p of nd) if (p.top > k) { const w = R.vk[p.a][k]; if (!show(w.kind === 'W' ? 'placas' : 'cols')) continue; const cc = vcol(w, p, k); items.push([dep(p.x, p.y), rectF(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1]), z0, z1, cc[0], cc[1]]); }
     if (show('vigas')) for (const e of R.beams) if (e.k === k) { const p = nd[e.i], L = e.L - e.halfL - e.halfR, mx = p.x + e.cs * (e.halfL + L / 2), my = p.y + e.sn * (e.halfL + L / 2); const cc = bcol(e); items.push([dep(mx, my), rectF(mx, my, L / 2, e.sec.b / 2, e.cs, e.sn), z1 - e.sec.h, z1, cc[0], cc[1]]); }
+    if (arq) for (const t of arqTabs(R, k)) { const pc = (a, b) => { if (b - a > 0.02) { const c = (a + b) / 2, cx = t.x0 + t.cs * c, cy = t.y0 + t.sn * c; items.push([dep(cx, cy), rectF(cx, cy, (b - a) / 2, t.t / 2, t.cs, t.sn), z0, z1 - R.tl, CA.wall, '']); } }; if (t.door) { pc(0, t.door); pc(t.door + 0.9, t.L); } else pc(0, t.L); }
     if (arq) for (const w of arqBays(R, k)) { const e = w.e, pc = (c0, half, za, zb, col, ex, th) => items.push([dep(w.mx + e.cs * c0, w.my + e.sn * c0), rectF(w.mx + e.cs * c0, w.my + e.sn * c0, half, (th || 0.15) / 2, e.cs, e.sn), za, zb, col, ex || '']);
       if (w.blind) { pc(0, w.L / 2, z0, w.zt, CA.wall); continue; } const sp = (w.L - w.ww) / 2;
       pc(-(w.ww / 2 + sp / 2), sp / 2, z0, w.zt, CA.wall); pc(w.ww / 2 + sp / 2, sp / 2, z0, w.zt, CA.wall); if (w.sill > 0) pc(0, w.ww / 2, z0, z0 + w.sill, CA.wall); pc(0, w.ww / 2, z0 + w.head, w.zt, CA.wall); pc(0, w.ww / 2, z0 + w.sill, z0 + w.head, w.door ? CA.door : CA.glass, w.door ? '' : ' fill-opacity=".55"', 0.04); }
@@ -3261,6 +3307,8 @@ const ACT = {
   selwall: d => { const k = ST.Dg.walls.findIndex(w => w.i === +d.i && w.j === +d.j); if (k >= 0) { ST.sel.wall = k; renderOut(); } },
   selfoot: d => { ST.sel.fi = +d.i; ST.sel.fj = +d.j; renderOut(); },
   selmuro: d => { ST.sel.muro = d.id; renderOut(); },
+  addtab: () => { const P = ST.P, R = ST.R; if (!P.arq) P.arq = { tabs: [] }; const xs = R ? R.nodes.map(p => p.x) : [0, 4], ys = R ? R.nodes.map(p => p.y) : [0, 4], x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), n = P.arq.tabs.length; P.arq.tabs.push(n % 2 ? { dir: 'Y', pos: +((x0 + x1) / 2).toFixed(2), a: y0, b: +((y0 + y1) / 2).toFixed(2), t: 15, desde: 1, hasta: 99, puerta: 0 } : { dir: 'X', pos: +((y0 + y1) / 2).toFixed(2), a: x0, b: x1, t: 15, desde: 1, hasta: 99, puerta: 1 }); ST.v3.arq = true; recalc(); renderAll(); },
+  deltab: d => { const P = ST.P; if (P.arq && P.arq.tabs) P.arq.tabs.splice(+d.idx, 1); recalc(); renderAll(); },
   addplaca: () => { const P = ST.P, used = new Set(P.placas.map(p => p.nudo)); let nm = null; try { nm = (GEO.build(P).nodes.find(q => !used.has(q.name)) || {}).name; } catch (e) { } if (!nm) return toast('Todos los nudos ya tienen una placa'); P.placas.push({ nudo: nm, ang: 0, L: 1.5, t: 25, desde: 1, hasta: 99 }); recalc(); renderAll(); },
   cell: d => { const par = ST.P.geo.par, l = d.ret ? par.ret.off : par.off, i = l.indexOf(d.c); if (i >= 0) l.splice(i, 1); else l.push(d.c); recalc(); renderAll(); },
   alibre: () => { const R = ST.R; if (!R) return; const g = ST.P.geo; g.nodes = R.nodes.map(q => ({ x: +q.x.toFixed(3), y: +q.y.toFixed(3), top: q.top === R.n ? 0 : q.top })); g.beams = R.geo.beams.map(b => [b.i + 1, b.j + 1]); const o = R.geo.rings.find(r => !r.hole); g.outline = o ? o.pts.map(q => [+q[0].toFixed(3), +q[1].toFixed(3)]) : []; g.holes = R.geo.rings.filter(r => r.hole).map(r => r.pts.map(q => [+q[0].toFixed(3), +q[1].toFixed(3)])); const map = {}; R.nodes.forEach((q, a) => { map[q.name] = a; }); g.forma = 'libre'; const R2 = (() => { try { return GEO.build(ST.P); } catch (e) { return null; } })(); if (R2) ST.P.placas.forEach(p => { const a = map[p.nudo]; if (a !== undefined && R2.nodes[a]) p.nudo = R2.nodes[a].name; }); recalc(); renderAll(); toast('Planta convertida a libre: ahora puede editar nudos, vigas y contorno'); },
@@ -3676,6 +3724,7 @@ const VIEWS_CA = {
         + grp('Secciones', sz('Columnas de esquina', 'colE') + sz('Columnas de borde', 'colB') + sz('Columnas interiores', 'colI') + sz('Vigas en X', 'vx') + sz('Vigas en Y', 'vy') + fld('Brazo rígido en nudos', 'sec.fz', { num: true, opts: [[0, 'Sin brazo rígido'], [0.5, '50 % de la sección'], [1, '100 % de la sección']] }), 'Ancho en X × peralte en Y para columnas; ancho × peralte para vigas. Las vigas inclinadas usan la sección de la dirección más cercana.')
         + grp('Losa', fld('Tipo', 'sec.losa.tipo', { re: true, opts: [['alig', 'Aligerada en una dirección'], ['mac', 'Maciza en una dirección']] }) + (P.sec.losa.tipo === 'alig' ? fld('Espesor', 'sec.losa.h', { num: true, unit: 'cm', opts: [17, 20, 25, 30].map(v => [v, v]) }) : fld('Espesor', 'sec.losa.h', { unit: 'cm', step: 1 })) + fld('Dirección de armado', 'sec.losa.dir', { opts: [['X', 'Paralela a X'], ['Y', 'Paralela a Y']] }) + fld('La tabiquería se coloca', 'sec.losa.mes', { num: true, opts: [[0, 'De inmediato, al desencofrar'], [1, 'Al mes'], [3, 'A los 3 meses'], [6, 'A los 6 meses'], [12, 'Al año']], hint: 'Para la deflexión diferida que puede dañar los tabiques (Tabla 9.2).' }))
         + grp('Escalera', fld('Diseñar la escalera', 'esc.on', { type: 'chk', re: true }) + (P.esc.on ? fld('Ancho del tramo', 'esc.ancho', { unit: 'm', step: 0.05 }) + fld('Largo del descanso', 'esc.desc', { unit: 'm', step: 0.05 }) + fld('Paso', 'esc.paso', { unit: 'cm', step: 0.5 }) + fld('Contrapaso deseado', 'esc.cp', { unit: 'cm', step: 0.5, hint: 'Se ajusta para dividir exacto la altura.' }) + fld('Garganta (espesor)', 'esc.t', { unit: 'cm', step: 1 }) + fld('Apoyos', 'esc.apoyo', { opts: [['ss', 'Simplemente apoyada'], ['mono', 'Monolítica con vigas']] }) + fld('Carga viva', 'esc.cv', { unit: 'kg/m²', hint: '0 = según el uso (E.020).' }) + fld('Acabados', 'esc.acab', { unit: 'kg/m²' }) + fld('Pisos que sube', 'esc.pisos', { hint: '0 = todos.' }) : ''), 'Dos tramos por piso con descanso intermedio. El diseño está en Diseño › Escalera.')
+        + `<fieldset class="grp"><legend>Arquitectura: tabiques interiores</legend><p class="hint">Solo para los planos y la vista 3D de arquitectura; su peso ya está en la carga de tabiquería. Dirección X = paralelo al eje X. «Posición» es la coordenada del tabique (Y si va en X, X si va en Y); «De» y «A», dónde empieza y termina. «Puerta a» 0 = sin puerta.</p>${(P.arq.tabs || []).length ? `<div class="scroll"><table class="t edit"><thead><tr><th>Dir.</th><th>Posición (m)</th><th>De (m)</th><th>A (m)</th><th>t (cm)</th><th>Desde piso</th><th>Hasta piso</th><th>Puerta a (m)</th><th></th></tr></thead><tbody>${P.arq.tabs.map((t, k) => `<tr><td>${cell(`arq.tabs.${k}.dir`, { opts: [['X', 'X'], ['Y', 'Y']], al: 'Dirección' })}</td><td>${cell(`arq.tabs.${k}.pos`, { al: 'Posición' })}</td><td>${cell(`arq.tabs.${k}.a`, { al: 'Inicio' })}</td><td>${cell(`arq.tabs.${k}.b`, { al: 'Fin' })}</td><td>${cell(`arq.tabs.${k}.t`, { al: 'Espesor' })}</td><td>${cell(`arq.tabs.${k}.desde`, { al: 'Desde el piso' })}</td><td>${cell(`arq.tabs.${k}.hasta`, { al: 'Hasta el piso' })}</td><td>${cell(`arq.tabs.${k}.puerta`, { al: 'Distancia a la puerta' })}</td><td><button type="button" class="ic" data-act="deltab" data-idx="${k}" aria-label="Quitar tabique">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addtab">+ Agregar tabique</button></fieldset>`
         + `<fieldset class="grp"><legend>Placas (muros de corte)</legend><p class="hint">Cada placa reemplaza a la columna de su nudo. Ángulo: 0° = paralela a X, 90° = paralela a Y. «Desde» mayor que 1 modela una placa que nace sobre una columna; «Hasta» 99 significa hasta la azotea.</p>${P.placas.length ? `<div class="scroll"><table class="t edit"><thead><tr><th>Nudo</th><th>Áng. (°)</th><th>L (m)</th><th>t (cm)</th><th>Desde</th><th>Hasta</th><th></th></tr></thead><tbody>${P.placas.map((p, k) => `<tr><td>${cell(`placas.${k}.nudo`, { opts: nodeO, al: 'Nudo' })}</td><td>${cell(`placas.${k}.ang`, { al: 'Ángulo' })}</td><td>${cell(`placas.${k}.L`, { al: 'Longitud' })}</td><td>${cell(`placas.${k}.t`, { al: 'Espesor' })}</td><td>${cell(`placas.${k}.desde`, { al: 'Desde el piso' })}</td><td>${cell(`placas.${k}.hasta`, { al: 'Hasta el piso' })}</td><td><button type="button" class="ic" data-act="delplaca" data-idx="${k}" aria-label="Quitar placa">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addplaca">+ Agregar placa</button></fieldset>`;
     },
     out() {
@@ -4255,6 +4304,10 @@ function planosCA(R, Dg) {
     const c1 = plCol(LX, 800, [plFig(drawIso(R, { az: 35, el: 24, res: 'arq' }), 'VOLUMETRÍA', 'vista en perspectiva · sin escala', 600)]);
     const c2 = plCol(888, 752, [plFig(drawElev(R, 'F'), 'ELEVACIÓN FRONTAL', n => plE(n, 'niveles en metros'), 430), plFig(drawElev(R, 'L'), 'ELEVACIÓN LATERAL', n => plE(n, 'niveles en metros'), 430)]);
     add('A', 'Arquitectura: volumetría y elevaciones', c1.g + c2.g, 'Volumen del edificio con sus muros de fachada, ventanas y parapetos, y las elevaciones frontal y lateral con los niveles de cada piso.', ['Es una arquitectura esquemática que el programa genera a partir del modelo estructural: sirve para presentar el proyecto y revisar alturas y vanos.', nl ? 'Los lados marcados como lindero se dibujan como muros ciegos (medianeras), sin ventanas.' : 'Todas las fachadas llevan ventanas; marque los linderos en Proyecto > Suelo de cimentación para dibujar medianeras ciegas.', 'Las ventanas, la puerta y los parapetos son referenciales: la distribución definitiva es la del proyecto de arquitectura.']); }
+  if (P.sistema === 'CA' && R && R.beams) { const n = R.n, same = (a, b) => JSON.stringify(R.geo.ringsAt(a).map(r => r.pts)) === JSON.stringify(R.geo.ringsAt(b).map(r => r.pts)) && R.nodes.every(p => (p.top > a) === (p.top > b)), ks = [0]; if (n > 1) ks.push(1); if (n > 2 && !same(n - 1, 1)) ks.push(n - 1);
+    const nm = k => (k === 0 ? 'PLANTA DEL PRIMER PISO' : k === 1 && n > 2 && same(n - 1, 1) ? `PLANTA DE LOS PISOS 2 A ${n}` : k === 1 && n > 3 ? `PLANTA DE LOS PISOS 2 A ${n - 1}` : `PLANTA DEL PISO ${k + 1}`), ct = drawCorte(R), its = ks.map(k => [drawArqPlan(R, k), nm(k), 'medidas entre ejes en metros', 1]); if (ct) its.push([ct, 'CORTE LONGITUDINAL', 'niveles y alturas en metros', 0]);
+    for (let i = 0; i < its.length; i += 2) { const pr = its.slice(i, i + 2), fg = (q, x, w) => plCol(x, w, [plFig(q[0], q[1], u => plE(u, q[2]), 860)]).g, np = pr.filter(q => q[3]).length;
+      add('A', np === pr.length ? 'Arquitectura: plantas' : np ? 'Arquitectura: planta y corte' : 'Arquitectura: corte', fg(pr[0], LX, LW) + (pr[1] ? fg(pr[1], RX, RW) : ''), np ? 'Plantas de arquitectura con muros, vanos, columnas, ejes y cotas' + (np < pr.length ? ', y el corte longitudinal con alturas y niveles.' : '.') : 'Corte longitudinal con alturas y niveles.', ['Los muros oscuros son las fachadas y medianeras; los grises, los tabiques interiores que usted agrega en Estructura > Arquitectura: tabiques interiores.', 'Las ventanas se dibujan con línea doble y las puertas con el arco de su hoja.', 'El corte pasa por el pórtico central paralelo a X y muestra la altura libre bajo las vigas' + (Dg.foots.length ? ' y la cimentación.' : '.'), 'La escalera no se dibuja en planta: el programa no conoce su ubicación.']); } }
   { const cnt = {}; out.forEach(q => { const p = q.code === 'A' ? 'A' : 'E'; cnt[p] = (cnt[p] || 0) + 1; q.code = p + '-' + String(cnt[p]).padStart(2, '0'); }); }
   return out;
 }
@@ -4687,7 +4740,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '4.3', dlg: null, del: null, dp: null, sw: false,
+  ver: '4.4', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
