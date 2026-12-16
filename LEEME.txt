@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.4
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.5
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,15 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 4.5
+- Sistema mixto: pórticos de concreto con muros de albañilería confinada. En Estructura > Placas y
+  muros de albañilería elija el material «Albañilería» y, en Sismo, el sistema «Albañilería
+  confinada» para esa dirección (R0 = 3, deriva 5 por mil).
+- Los muros entran al análisis con su rigidez real y se verifican con la E.070: esfuerzo axial,
+  fisuración en sismo moderado, resistencia al corte y espesor; se diseñan sus columnas de
+  confinamiento, y salen en planos, metrado y exportación a ETABS.
+- Ejemplo nuevo: vivienda de 3 pisos con muros de albañilería en los linderos.
 
 NOVEDADES DE LA VERSIÓN 4.4
 - Plantas de arquitectura por piso (muros, ventanas, puertas, columnas, ejes y cotas) y corte
