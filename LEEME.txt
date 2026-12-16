@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.0
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.1
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -22,7 +22,11 @@ manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
 
-NOVEDADES DE LA VERSIÓN 4.0
+NOVEDADES DE LA VERSIÓN 4.1
+- Columnas esbeltas: el programa ya amplifica los momentos por efectos de segundo orden (E.060 10.11
+  a 10.13) y diseña el acero con ellos; antes solo lo advertía.
+- Proyecto nuevo con asistente: unas preguntas y el programa arma, predimensiona y ajusta el modelo.
+- Términos de uso (Menú) y recordatorio de copia de seguridad.
 - Zapatas de lindero: marque en Proyecto > Suelo de cimentación los lados donde la zapata no puede
   salir del terreno. El programa las hace excéntricas, con su viga de conexión, y las lleva a la
   planta, los planos, el metrado y las verificaciones.
