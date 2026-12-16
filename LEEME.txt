@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.6
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.7
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,17 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 4.7
+- Muros de albañilería entre ejes: en Estructura > Muros de albañilería entre ejes elija el tramo
+  entre dos columnas vecinas. Las columnas se conservan y hacen de confinamiento; el muro entra
+  al análisis como un elemento propio (comprobado con fórmulas cerradas y con OpenSees).
+- Se verifica con la E.070 y se comprueba que las columnas del pórtico alcancen como
+  confinamiento. Sale en planta, modelo 3D, pórticos, planos, memoria y metrado.
+- Zapata corrida: cada eje con muros lleva una sola zapata para sus columnas y muros, con el
+  método rígido; en lindero va excéntrica, con las vigas de cimentación perpendiculares.
+- El ejemplo «Vivienda de 3 pisos · con muros de albañilería» usa ahora muros entre ejes en los
+  dos linderos.
 
 NOVEDADES DE LA VERSIÓN 4.6
 - Zapatas de placas y de muros sobre un lindero: ya no pasan al lote vecino. Van con su borde en
