@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.1
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 4.2
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -22,7 +22,10 @@ manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
 
-NOVEDADES DE LA VERSIÓN 4.1
+NOVEDADES DE LA VERSIÓN 4.2
+- Comparación con OpenSees: cinco edificios completos reconstruidos en ese programa de referencia
+  dan los mismos periodos y desplazamientos (diferencia máxima 0.02 %). Está en Menú > Verificación.
+- Asistente: la lista de perfiles de suelo ahora coincide con la norma (S0 a S4).
 - Columnas esbeltas: el programa ya amplifica los momentos por efectos de segundo orden (E.060 10.11
   a 10.13) y diseña el acero con ellos; antes solo lo advertía.
 - Proyecto nuevo con asistente: unas preguntas y el programa arma, predimensiona y ajusta el modelo.

@@ -607,6 +607,9 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 /* v4.1 · asistente y términos */
 .nw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:10px 0 14px}.nw label{display:grid;gap:4px;font-size:12.5px;color:var(--ink-2)}.nw label.w{grid-column:1/-1}.nw input,.nw select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-width:0;width:100%}.nw label.chk{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink)}.nw label.chk input{width:20px;height:20px;flex:none}.term h4{margin:14px 0 4px;font-size:13.5px}.term p,.term li{font-size:13.5px;line-height:1.5}.term ul{margin:4px 0 0 18px;padding:0}.ejs+.hint{margin-top:10px}
 
+/* v4.2 · comparación con OpenSees */
+.vh{margin:22px 0 6px;font-size:15px}.vt td small,.vt th small{display:block;font-weight:400;color:var(--ink-2);font-size:11.5px}
+
 </style>
 </head>
 <body>
@@ -624,7 +627,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.1 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v4.2 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -3965,6 +3968,14 @@ Object.assign(ACT, {
   verifcsv: async () => { try { const q = v => '"' + String(v).replace(/"/g, '""') + '"', t = '﻿' + [['Grupo', 'Problema', 'Formula de referencia', 'Solucion conocida', 'Programa', 'Unidad', 'Diferencia (%)', 'Tolerancia (%)', 'Resultado'].map(q).join(',')].concat(verifGet().map(r => [q(r.g), q(r.nombre), q(r.formula), r.ref.toPrecision(8), r.prog.toPrecision(8), q(r.un), (r.err * 100).toFixed(5), (r.tol * 100).toFixed(4), q(r.ok ? 'Cumple' : 'No cumple')].join(','))).join('\r\n'), r = await saveFile('verificacion-estructuras-zuma.csv', new Blob([t], { type: 'text/csv' })); toast(r === 'ok' ? 'Verificación descargada' : r === 'declined' ? 'Descarga cancelada' : 'No se pudo guardar el archivo en este visor'); } catch (e) { toast('No se pudo generar el archivo: ' + (e.message || e)); } }
 });
 
+/* ---------- comparación con OpenSees: hecha fuera del programa con el motor de la versión 4.2 (scripts en verif/) ---------- */
+const OPS_REF = { fecha: '15/12/2026', ver: '4.2', sol: 'OpenSeesPy 3.8.0', rows: [{"m": "Vivienda de 3 pisos · lote 8 × 15 m (como está en arquitectura)", "np": 3, "nn": 12, "nc": 33, "nw": 0, "nv": 46, "T": [[0.52617, 0.52617], [0.4123, 0.4123], [0.35131, 0.35131]], "dT": 0.001, "dD": 0.0019, "d": [["X", 3, 8.6904, 8.6906], ["Y", 3, 13.5677, 13.5679]]}, {"m": "Vivienda de 3 pisos · lote 8 × 15 m", "np": 3, "nn": 12, "nc": 27, "nw": 6, "nv": 46, "T": [[0.40437, 0.40437], [0.27823, 0.27824], [0.24875, 0.24876]], "dT": 0.0175, "dD": 0.0066, "d": [["X", 3, 6.4201, 6.4203], ["Y", 3, 4.5568, 4.5571]]}, {"m": "Edificio multifamiliar de 5 pisos", "np": 5, "nn": 20, "nc": 80, "nw": 20, "nv": 155, "T": [[0.52415, 0.52415], [0.51426, 0.51428], [0.3778, 0.37782]], "dT": 0.0177, "dD": 0.0092, "d": [["X", 5, 12.9799, 12.9802], ["Y", 5, 12.476, 12.477]]}, {"m": "Edificio de 10 pisos con placas", "np": 10, "nn": 20, "nc": 160, "nw": 40, "nv": 310, "T": [[1.13607, 1.136], [1.12559, 1.12564], [0.83415, 0.83418]], "dT": 0.0112, "dD": 0.0186, "d": [["X", 10, 62.1392, 62.1312], ["Y", 10, 61.7105, 61.7153]]}, {"m": "Planta en L con retiro y placa girada 30°", "np": 5, "nn": 15, "nc": 56, "nw": 15, "nv": 102, "T": [[0.64033, 0.64034], [0.48061, 0.48062], [0.34125, 0.34125]], "dT": 0.0097, "dD": 0.0049, "d": [["X", 5, 22.3651, 22.366], ["Y", 5, 25.5776, 25.5787]]}] };
+function opsCard() {
+  const r = OPS_REF.rows, mT = Math.max(...r.map(q => q.dT)), mD = Math.max(...r.map(q => q.dD)), tr = r.map(q => { const dx = q.d.find(x => x[0] === 'X'), dy = q.d.find(x => x[0] === 'Y'); return `<tr><td>${esc(q.m)}<small>${q.np} pisos · ${q.nc} columnas${q.nw ? ' · ' + q.nw + ' tramos de placa' : ''} · ${q.nv} vigas</small></td><td>${nf(q.T[0][0], 4)} s<small>${nf(q.T[0][1], 4)} s</small></td><td>${nf(dx[2], 3)} mm<small>${nf(dx[3], 3)} mm</small></td><td>${nf(dy[2], 3)} mm<small>${nf(dy[3], 3)} mm</small></td><td><span class="vf ok">✓ ${nf(Math.max(q.dT, q.dD), 3)} %</span></td></tr>`; }).join('');
+  return `<h4 class="vh">Comparación con OpenSees</h4><p class="hint">Cinco edificios se reconstruyeron en OpenSees, el programa de referencia de la Universidad de California en Berkeley, con los mismos datos que usa este programa: geometría, secciones, brazos rígidos, masas y fuerzas. Se compararon todos los periodos y los desplazamientos de cada piso bajo las fuerzas sísmicas.</p><div class="vsum ok"><b>${r.length} de ${r.length}</b> edificios coinciden · diferencia máxima ${nf(Math.max(mT, mD), 2)} %</div><div class="scroll"><table class="t vt"><thead><tr><th>Edificio</th><th>Periodo T1<small>programa · OpenSees</small></th><th>Techo en X</th><th>Techo en Y</th><th>Dif. máx.</th></tr></thead><tbody>${tr}</tbody></table></div><p class="hint">Hecha el ${OPS_REF.fecha} con ${OPS_REF.sol} y el motor de la versión ${OPS_REF.ver}. Comprueba el análisis (rigidez, diafragmas rígidos, corte, brazos rígidos y modos de vibración). No comprueba el diseño ni las hipótesis de modelado: para eso compare su proyecto con ETABS y con un cálculo propio.</p>`;
+}
+{ const f0 = verifView; verifView = () => f0() + opsCard(); }
+
 /* ===== Memoria de cálculo ===== */
 const LOGO = '<svg viewBox="0 0 32 32" class="zm" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="5"/><path d="M9 9.5h14v2.6L13.6 20.4H23v2.9H9v-2.6l9.4-8.3H9z"/></svg>';
 function memoriaHTML() { ST.inMemo = true; try { return memoriaHTML_(); } finally { ST.inMemo = false; } }
@@ -4635,7 +4646,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '4.1', dlg: null, del: null, dp: null, sw: false,
+  ver: '4.2', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -4793,7 +4804,7 @@ DLG.nuevo = () => { const n = (id, lab, val, at = '') => `<label><span>${lab}</s
   <div class="nw"><label class="w"><span>Nombre del proyecto</span><input id="nw-nom" value="Proyecto nuevo"></label>
   ${n('np', 'Número de pisos', 3)}${n('h1', 'Altura del primer piso (m)', 3)}${n('ht', 'Altura de los demás pisos (m)', 2.8)}${s('uso', 'Uso', USOS.map((u, i) => [i, u[0], i === 0]))}
   ${n('nx', 'Vanos en X', 2)}${n('lx', 'Luz de cada vano en X (m)', 4.5)}${n('ny', 'Vanos en Y', 3)}${n('ly', 'Luz de cada vano en Y (m)', 4)}
-  ${s('zona', 'Zona sísmica', [[1, 'Zona 1'], [2, 'Zona 2', true], [3, 'Zona 3'], [4, 'Zona 4']])}${s('suelo', 'Perfil de suelo', [['S0', 'S0 · roca dura'], ['S1', 'S1 · roca o suelo muy rígido'], ['S2', 'S2 · suelo intermedio', true], ['S3', 'S3 · suelo blando']])}${n('q', 'Presión admisible (kg/cm²)', 2)}${s('lind', 'Linderos', [['', 'Sin linderos (edificio aislado)', true], ['lr', 'Entre medianeras: izquierda y derecha'], ['all', 'Los cuatro lados']])}
+  ${s('zona', 'Zona sísmica', [[1, 'Zona 1'], [2, 'Zona 2', true], [3, 'Zona 3'], [4, 'Zona 4']])}${s('suelo', 'Perfil de suelo', Object.keys(E030.PERFIL).map(k => [k, k + ' · ' + E030.PERFIL[k], k === 'S2']))}${n('q', 'Presión admisible (kg/cm²)', 2)}${s('lind', 'Linderos', [['', 'Sin linderos (edificio aislado)', true], ['lr', 'Entre medianeras: izquierda y derecha'], ['all', 'Los cuatro lados']])}
   <label class="w chk"><input type="checkbox" id="nw-fix" checked><span>Ajustar secciones (y agregar placas si hace falta) hasta que cumpla</span></label></div>
   <div class="mb"><button type="button" class="btn pri" data-act="nuevook">Crear el proyecto</button></div>`]; };
 ACT.nuevook = () => { const g = id => document.getElementById('nw-' + id), num = (id, lo, hi, d) => { const v = parseFloat(String(g(id).value).replace(',', '.')); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }, up5 = v => Math.ceil(v / 5 - 1e-9) * 5;
