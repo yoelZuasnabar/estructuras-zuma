@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.1
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.2
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,20 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.2
+- Fachada a plomo: en cada lado del contorno, la cara exterior de las columnas, las vigas de
+  borde, los muros y la losa queda en una misma línea; las columnas ya no sobresalen. Es la
+  opción por defecto (Estructura > Planta y alturas > Fachada); el análisis no cambia.
+- Terreno: en Proyecto > Terreno indique el frente, el fondo y los retiros izquierdo y
+  frontal. Las zapatas y la platea quedan dentro del límite de propiedad (las del borde se
+  hacen excéntricas con viga de conexión solo cuando hace falta) y una verificación lo
+  confirma. El terreno se dibuja acotado en la planta de cimentación y en la arquitectura.
+- Planos a color como en AutoCAD: un color por capa (ejes, cotas, columnas, vigas, zapatas,
+  vigas de cimentación, acero) sobre fondo negro, o sobre blanco para imprimir; se elige en
+  Planos > Estilo de los planos. El DXF sale con las mismas capas y colores.
+- Planos mejor acotados: cotas parciales y totales en las plantas, medidas de cada zapata en
+  la planta de cimentación, y medidas y retiros del terreno.
 
 NOVEDADES DE LA VERSIÓN 5.1
 - Sótanos: en Estructura > Planta y alturas elija de 1 a 3 sótanos, su altura, el espesor del
