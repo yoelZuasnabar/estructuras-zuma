@@ -1,5 +1,6 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.1
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.2
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
+Autor del programa: Ing. Yoel R. Zuasnabar M.
 
 QUÉ ES ESTA CARPETA
 Es la aplicación completa. Funciona en computadora, tablet y celular, y se instala desde el
@@ -21,6 +22,17 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.2
+- La escalera se modela en la vista 3D: los peldaños de sus dos tramos y el descanso a media
+  altura, dentro del paño de la escalera, en la vista de estructura y en la de arquitectura.
+- Estructura > Arquitectura: ambientes. Cada ambiente es un rectángulo con nombre, tipo y
+  piso; en los planos de arquitectura sale con su mobiliario típico a escala (camas, sofá,
+  mesa y sillas, cocina, aparatos de baño, autos, piscina...), su nombre, el nivel de piso
+  terminado y su área. No cambia el cálculo.
+- El ejemplo de la vivienda de 3 pisos en lote de 11 × 16 m trae sus ambientes y tabiques
+  principales según los planos de arquitectura.
+- Desde el segundo piso, la planta de arquitectura incluye los volados de la losa.
 
 NOVEDADES DE LA VERSIÓN 6.1
 - Cimentación con linderos (en uno, dos, tres o los cuatro lados). La viga de conexión de cada
