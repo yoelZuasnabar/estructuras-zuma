@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.5
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.6
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,21 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.6
+- Desfase de placas: en Estructura > Placas, la nueva columna «Desfase» corre la placa a lo largo
+  de su eje. Es la distancia del nudo al centro de la placa (positiva hacia donde apunta el ángulo:
+  +X con 0°, +Y con 90°): 0 = centrada, L/2 = la placa empieza en el nudo, −L/2 = termina en él.
+  Una placa que arranca en una esquina o que sigue a una columna ya no necesita nudos auxiliares.
+- En el modelo, la placa se une a su nudo con un brazo rígido: las vigas que llegan a ella toman su
+  luz libre real (más corta de un lado y más larga del otro) y su peso se ubica en su centro. Se
+  comprobó contra el mismo edificio con el nudo en el centro de la placa: la rigidez lateral
+  difiere menos de 0.2 %. Con desfase 0 los resultados son idénticos a la versión 5.5.
+- La revisión «Muros dentro de la planta» considera el desfase y lo propone para corregir una placa
+  que sale de la planta. Los planos, el modelo 3D, las zapatas y las elevaciones de los pórticos
+  dibujan la placa en su lugar.
+- Exportación a ETABS: las placas con desfase salen centradas en su nudo y el LEEME del paquete
+  indica cuáles corregir.
 
 NOVEDADES DE LA VERSIÓN 5.5
 - Memoria de zapatas paso a paso: cada zapata aislada se calcula como en una hoja de cálculo,
