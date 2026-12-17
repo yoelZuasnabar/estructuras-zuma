@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.8
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.9
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,17 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.9
+- Estructura > Vacíos de doble altura: un rectángulo sin losa en los techos que usted indique
+  (sala a doble altura, patio techado más arriba). Su área sale del metrado, del peso sísmico
+  y de las cargas de las vigas de esos niveles, cuenta como abertura del diafragma (E.030) y
+  se dibuja en la planta, en los planos de arquitectura y en la vista 3D.
+- Ejemplo nuevo en Menú > Ejemplos: vivienda de 3 pisos con sala a doble altura en un lote de
+  11 × 16 m, según los planos de arquitectura del usuario (placas en C en los costados,
+  placas de la escalera, tercer piso parcial, volados y gimnasio como carga especial).
+- Corrección: los volados definidos con el contorno de la losa cuentan completos en los pisos
+  a los que llegan todas las columnas, aunque el último piso sea parcial.
 
 NOVEDADES DE LA VERSIÓN 5.8
 - Cargas > Cargas especiales por zona: piscina, tanque elevado, casetón de escalera, equipos o
