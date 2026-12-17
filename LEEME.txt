@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.3
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.4
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,14 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.4
+- La aplicación instalada se actualiza sola: al abrirla con conexión busca la versión nueva,
+  la instala y se recarga (el proyecto queda guardado en el equipo). El número de versión se
+  ve siempre arriba, junto al nombre; al tocarlo se abren las novedades. En Menú > Aplicación
+  hay un botón para buscar una versión más nueva.
+- Después de cada actualización se muestran una vez las novedades, con un botón «Ver» que
+  lleva a la pestaña donde está cada mejora.
 
 NOVEDADES DE LA VERSIÓN 5.3
 - Gráficas a color y didácticas: cada gráfica lleva su título y una línea que explica qué

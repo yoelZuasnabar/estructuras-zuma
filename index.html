@@ -681,11 +681,19 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 .dw.cadw .plth{fill:#e4ecf5}.dw.cadw .plc,.dw.cadw .plh{fill:#0d3b66}.dw.cadw .plcu{stroke:#0d3b66}.dw.cadw .col{stroke:#fff}
 .dw.cadw .foot{fill-opacity:.10}.dw.cadw .tie{fill-opacity:.32}.dw.cadw .lot,.dw.cadw .lotf{stroke:#e85d04}
 
+/* ===== v5.4 · versión visible, aviso de actualización y novedades ===== */
+.vchip{margin-left:8px;align-self:center;background:var(--gold);color:#0d1f38;border:0;border-radius:999px;font:700 10.5px/1 var(--f-m);padding:5px 8px;letter-spacing:.04em;cursor:pointer;flex:none;min-height:0}
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:60;display:flex;gap:12px;align-items:center;background:#0d1f38;color:#fff;border:1px solid var(--gold);border-radius:12px;padding:10px 12px 10px 16px;box-shadow:var(--sh-2);max-width:calc(100vw - 24px);font:500 13px/1.3 var(--f-b)}
+.upd[hidden]{display:none}.upd button{background:var(--gold);color:#0d1f38;border:0;border-radius:8px;padding:9px 12px;font:700 12.5px/1 var(--f-b);white-space:nowrap}
+.nov{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.nov li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}.nov li span{min-width:0}
+.dw .dg.dPM{fill:#16a34a;fill-opacity:.09}
+@media print{.upd,.vchip{display:none!important}}
+
 </style>
 </head>
 <body>
 <header class="band">
-  <div class="brand"><span class="lgc"><img id="hd-logo" alt="" width="35" height="40"></span><div><b>ZUMA</b><span><em>Ingenieros</em> · Estructuras</span></div></div>
+  <div class="brand"><span class="lgc"><img id="hd-logo" alt="" width="35" height="40"></span><div><b>ZUMA</b><span><em>Ingenieros</em> · Estructuras</span></div><button type="button" class="vchip" id="hd-ver" data-act="dlg" data-v="nov" title="Ver las novedades de esta versión"></button></div>
   <div class="proy"><small>Proyecto</small><strong id="hd-proy"></strong><span id="hd-ubic"></span></div>
   <div class="norm"><small>Normas del RNE</small><span>E.020 · E.030-2026 · E.050</span><span>E.060 · E.070</span></div>
   <div class="segw-c"><small>Sistema estructural</small><div class="segw" id="hd-sis"></div></div>
@@ -698,11 +706,12 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.3 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.4 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
 <div id="dlg" class="dg" hidden><div class="dg-bg" data-act="dlgclose"></div><section class="dg-p" role="dialog" aria-modal="true" aria-labelledby="dg-t"><header><strong id="dg-t"></strong><button type="button" data-act="dlgclose" aria-label="Cerrar">✕</button></header><div id="dg-b" class="dg-b"></div></section></div>
+<div id="upd" class="upd" role="status" hidden><span></span><button type="button" data-act="updnow">Actualizar ahora</button></div>
 <div id="tip" role="tooltip"></div><div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept=".json,application/json" hidden><input type="file" id="file2" accept=".json,application/json" hidden>
 <script>
@@ -3316,6 +3325,7 @@ function chartPM(cv, combos, key, title) {
   g += S.poly(p.map(q => [X(q.Mn), Y(q.Pn)]), 'cl nom dash');
   const mc = E060.capM(cv, cv.Pcap), des = [[X(0), Y(cv.Pcap)], [X(mc), Y(cv.Pcap)], ...p.filter(q => q.P < cv.Pcap).map(q => [X(q.M), Y(q.P)])];
   g += S.poly([...des, [X(0), Y(p[p.length - 1].P)]], 'dg dPM', '', true) + S.poly(des, 'cl s1');
+  g += S.text(X(mc * 0.42), Y(cv.Pcap * 0.42), 'zona segura', 'zokt');
   const ib = p.reduce((b, q, i) => (q.Mn > p[b].Mn ? i : b), 0); g += S.circle(X(p[ib].Mn), Y(p[ib].Pn), 2.6, 'node') + S.text(X(p[ib].Mn) - 5, Y(p[ib].Pn) - 5, 'balanceado', 'tk', 'end');
   g += S.text(X(mc) + 5, Y(cv.Pcap) - 4, `φPn,máx = ${nf(cv.Pcap, 0)} t`, 'tk', 'start');
   const gov = combos.reduce((a, b) => (b.dc > a.dc ? b : a), combos[0]);
@@ -5466,7 +5476,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '5.3', dlg: null, del: null, dp: null, sw: false,
+  ver: '5.4', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -5536,6 +5546,7 @@ const DLG = {
     else if (APP.android) inst = '<ol><li>Abra el menú <b>⋮</b> del navegador.</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla principal</b>.</li></ol>';
     else inst = '<ol><li>En Chrome o Edge, use el ícono de <b>instalar</b> que aparece en la barra de direcciones.</li><li>O abra el menú del navegador y elija la opción de <b>instalar</b> esta página como aplicación.</li></ol><p class="hint">Si no aparece la opción, es posible que ya esté instalada o que el navegador no admita la instalación.</p>';
     return ['Aplicación', `<div class="ab"><img src="${LOGO_EMB}" alt="" width="49" height="56"><div><strong>ZUMA Ingenieros · Estructuras</strong><span>Versión ${APP.ver} · ${esc(MARCA.razon || '')}</span></div></div>
+      ${APP.pwa ? '<p><button type="button" class="btn" data-act="updnow">Buscar una versión más nueva</button> <button type="button" class="btn" data-act="dlg" data-v="nov">Ver novedades</button></p>' : '<p><button type="button" class="btn" data-act="dlg" data-v="nov">Ver novedades</button></p>'}
       <h4>Instalación</h4>${inst}
       <h4>Uso sin conexión</h4><p>${APP.pwa ? (on ? 'Lista: la aplicación se abre y calcula sin internet.' : 'Se prepara sola la primera vez que la abre con conexión; después funciona sin internet.') : 'El archivo único funciona sin conexión; solo la tipografía puede variar si no hay internet.'}</p>
       <h4>Sus datos</h4><p>Los cálculos se hacen en este equipo; nada se envía a un servidor. Los proyectos se guardan en este dispositivo: haga respaldos con «Guardar en archivo».</p>
@@ -5590,8 +5601,10 @@ function appSync() {
   /* aplicación instalable: trabajador de servicio para abrir sin conexión y recibir las versiones nuevas */
   if (APP.pwa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     const had = !!navigator.serviceWorker.controller;
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').then(() => { APP.sw = true; }).catch(() => { }); });
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast('Hay una versión nueva instalada: cierre la aplicación y ábrala otra vez para usarla'); });
+    /* la versión nueva se instala y la página se recarga sola: el proyecto ya está guardado en el equipo */
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => { APP.sw = true; APP.reg = reg; if (navigator.onLine !== false) reg.update().catch(() => { }); }).catch(() => { }); setTimeout(APP.checkUpdate, 2500); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; let done = false; try { done = sessionStorage.getItem('zuma-rl') === APP.ver; sessionStorage.setItem('zuma-rl', APP.ver); } catch (e) { } if (done) toast('Hay una versión nueva instalada: cierre la aplicación y ábrala otra vez'); else { try { saveProject(); } catch (e) { } location.reload(); } });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && navigator.onLine !== false) { if (APP.reg) APP.reg.update().catch(() => { }); APP.checkUpdate(); } });
     window.addEventListener('offline', () => toast('Sin conexión: la aplicación sigue funcionando con sus datos'));
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
   }
@@ -5652,7 +5665,18 @@ function firstCasa(force) { if (LIC.on || (navigator.webdriver && !force)) retur
 const EJ_BTNS = '<button type="button" class="btn" data-act="ejload" data-v="casa0">Vivienda de 3 pisos · como está en el plano</button><button type="button" class="btn" data-act="ejload" data-v="casa">Vivienda de 3 pisos · con placas (cumple)</button><button type="button" class="btn" data-act="ejload" data-v="casaA">Vivienda de 3 pisos · con muros de albañilería</button><button type="button" class="btn" data-act="ejload" data-v="edif">Edificio multifamiliar de 5 pisos</button>';
 ACT.ejload = d => { const kept = keepCurrent(), casa = d.v === 'casa' || d.v === 'casa0' || d.v === 'casaA'; ST.P = casa ? exampleCasa(d.v === 'casaA' ? 'alb' : d.v === 'casa0') : defaultProject(); recalc(); closeDlg(); goTab(d.v === 'casa0' ? 'estructura' : 'proyecto'); toast((d.v === 'casa0' ? 'Se cargó la vivienda tal como está en el plano' : d.v === 'casaA' ? 'Se cargó la vivienda con pórticos y muros de albañilería' : casa ? 'Se cargó la vivienda de 3 pisos con placas' : 'Se cargó el edificio de 5 pisos') + (kept ? '; el proyecto anterior quedó en «Mis proyectos»' : '')); };
 { const base = DLG.proy; DLG.proy = () => { const r = base(); return [r[0], r[1] + `<div class="bkp"><b>Proyectos de ejemplo</b><p class="hint">Ábralos para ver el programa con un caso completo. Su proyecto actual se conserva.</p><div class="mb">${EJ_BTNS}</div></div><div class="bkp"><b>Copia de seguridad</b><p class="hint">Un solo archivo con todos sus proyectos, para guardarlo en la nube o pasarlo a otro equipo.</p><div class="mb"><button type="button" class="btn" data-act="libexp">Descargar todos los proyectos</button><button type="button" class="btn" data-act="libimp">Restaurar desde un archivo</button></div></div>`]; }; }
-{ const base = DLG.menu, mit = (act, ic, t, sub, x = '') => `<button type="button" class="mi" data-act="${act}"${x}><i>${ICO[ic]}</i><span><b>${t}</b><small>${sub}</small></span></button>`; DLG.menu = () => { const r = base(), extra = `<div class="mg">${ST.P.sistema === 'CA' ? mit('optcost', 'app', 'Optimizar secciones', 'Cumplir todo al menor costo', ' data-close="1"') : ''}${mit('revdocx', 'xls', 'Informe de revisión', 'Observaciones y dictamen, en Word', ' data-close="1"')}${mit('dlg', 'app', 'Proyecto nuevo con asistente', 'Responda unas preguntas y el programa arma el modelo', ' data-v="nuevo"') + mit('dlg', 'info', 'Guía de uso', 'Los pasos del cálculo, de principio a fin', ' data-v="guia"') + mit('dlg', 'info', 'Términos de uso', 'Alcance, responsabilidad y licencia', ' data-v="terminos"')}${LIC.on ? mit('dlg', 'app', 'Licencia', licOK() ? 'Activa en este equipo' : 'Versión de demostración: active su clave', ' data-v="lic"') : ''}</div>`; return [r[0], r[1] + extra]; }; }
+/* ---------- actualización visible: versión en la cabecera, aviso de versión nueva y novedades ---------- */
+APP.newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) || navigator.onLine === false) return Promise.resolve(null); return fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.ver && APP.newer(j.ver, APP.ver)) { APP.remote = j.ver; const b = $('upd'); if (b) { b.hidden = false; b.querySelector('span').textContent = `Hay una versión nueva: ${j.ver}. Usted tiene la ${APP.ver}.`; } } return j; }).catch(() => null); };
+APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
+ACT.updnow = () => APP.updateNow();
+const NOVEDADES = [
+  ['5.4', 'La aplicación se actualiza sola', [['Arriba, junto al nombre, se ve siempre el número de versión. Tóquelo para leer estas novedades.', ''], ['Cuando hay una versión nueva, la aplicación la instala y se recarga sola; también puede buscarla en Menú › Aplicación.', '']]],
+  ['5.3', 'Gráficas, planos y memoria a color', [['Gráficas con título, explicación, valores y zona verde o roja en las derivas.', 'analisis'], ['Diagramas de pórticos en rojo y azul según el signo, con el máximo marcado.', 'porticos'], ['Espectro de diseño con sus tres tramos de color.', 'sismo'], ['Planos a color por capas sobre fondo claro, con cada zapata acotada desde su eje.', 'planos'], ['Memoria con resumen, color por parte, notas «Qué se hace» y glosario.', 'memoria']]],
+  ['5.2', 'Terreno y fachada a plomo', [['Proyecto › Terreno: frente, fondo y retiros. Las zapatas quedan dentro del límite de propiedad.', 'proyecto'], ['Las columnas ya no sobresalen: fachada con una sola cara exterior.', 'estructura']]],
+  ['5.1', 'Sótanos', [['Estructura › Sótanos: muro de sótano, columnas con su carga mayor y cimentación al fondo.', 'estructura']]]];
+DLG.nov = () => ['Novedades', `<div class="ab"><img src="${LOGO_EMB}" alt="" width="49" height="56"><div><strong>Versión ${APP.ver}</strong><span>${APP.remote ? `Hay una versión más nueva: ${APP.remote}` : 'Es la que tiene instalada'}</span></div></div>${APP.pwa ? '<p><button type="button" class="btn" data-act="updnow">Buscar una versión más nueva</button></p>' : ''}${NOVEDADES.map(([v, t, its]) => `<h4>Versión ${v} · ${t}</h4><ul class="nov">${its.map(([tx_, tab]) => `<li><span>${tx_}</span>${tab && TABS[ST.P.sistema].some(q => q[0] === tab) ? `<button type="button" class="btn sm" data-act="tab" data-tab="${tab}" data-close="1">Ver</button>` : ''}</li>`).join('')}</ul>`).join('')}`];
+{ const base = DLG.menu, mit = (act, ic, t, sub, x = '') => `<button type="button" class="mi" data-act="${act}"${x}><i>${ICO[ic]}</i><span><b>${t}</b><small>${sub}</small></span></button>`; DLG.menu = () => { const r = base(), extra = `<div class="mg">${ST.P.sistema === 'CA' ? mit('optcost', 'app', 'Optimizar secciones', 'Cumplir todo al menor costo', ' data-close="1"') : ''}${mit('revdocx', 'xls', 'Informe de revisión', 'Observaciones y dictamen, en Word', ' data-close="1"')}${mit('dlg', 'app', 'Proyecto nuevo con asistente', 'Responda unas preguntas y el programa arma el modelo', ' data-v="nuevo"') + mit('dlg', 'info', 'Novedades', `Qué cambió · versión ${APP.ver}`, ' data-v="nov"')}${mit('dlg', 'info', 'Guía de uso', 'Los pasos del cálculo, de principio a fin', ' data-v="guia"') + mit('dlg', 'info', 'Términos de uso', 'Alcance, responsabilidad y licencia', ' data-v="terminos"')}${LIC.on ? mit('dlg', 'app', 'Licencia', licOK() ? 'Activa en este equipo' : 'Versión de demostración: active su clave', ' data-v="lic"') : ''}</div>`; return [r[0], r[1] + extra]; }; }
 Object.assign(ACT, {
   licset: async () => { const k = ($('lic-k').value || '').replace(/\s+/g, ''), r = await licCheck(k); if (!r.ok) return toast(r.msg || 'Pegue la clave de licencia'); try { localStorage.setItem(LIC.KEY, k); } catch (e) { } LIC.st = r; licSync(); renderAll(); renderDlg(); toast('Licencia activada. Gracias, ' + r.n); },
   licdel: () => { try { localStorage.removeItem(LIC.KEY); } catch (e) { } LIC.st = { ok: false, msg: 'Se quitó la licencia de este equipo' }; licSync(); renderAll(); renderDlg(); },
@@ -5667,6 +5691,8 @@ licInit();
 (function boot() {
   try { const t = localStorage.getItem(KEY + '-tema'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) { }
   const hl = document.getElementById('hd-logo'); if (hl) hl.src = LOGO_EMB;
+  let hadP = false, seenV = null; try { hadP = !!localStorage.getItem(KEY); seenV = localStorage.getItem(KEY + '-ver'); } catch (e) { }
+  { const hv = document.getElementById('hd-ver'); if (hv) hv.textContent = 'v' + APP.ver; }
   ST.P = loadProject();
   /* v3.9: la primera vez que se abre esta versión se muestra la vivienda del plano de arquitectura (el proyecto que estaba en curso se conserva en «Mis proyectos») */
   const casa1 = firstCasa(window.__casa);
@@ -5674,6 +5700,8 @@ licInit();
   bindEvents(); bind3(); bindVerts(); recalc(); renderAll();
   if (casa1 && ST.tab === 'estructura') setTimeout(() => { const c = [...document.querySelectorAll('#out section.card')].find(q => /Planta estructural/.test((q.querySelector('h2, h3, header') || q).textContent || '')); if (c && c.getBoundingClientRect().top > window.innerHeight * 0.5) c.scrollIntoView({ block: 'start' }); }, 250);   // en el celular los datos van primero: baja hasta la planta
   backupNag();
+  /* después de una actualización se muestran una vez las novedades, para que el cambio se vea */
+  try { if (seenV !== APP.ver) { localStorage.setItem(KEY + '-ver', APP.ver); if (hadP && !casa1) setTimeout(() => { if (!APP.dlg) openDlg('nov'); }, 900); } } catch (e) { }
   if (casa1) setTimeout(() => toast('Se abrió la vivienda de 3 pisos del plano' + (casa1 === 2 ? '; su proyecto anterior quedó en «Mis proyectos»' : '')), 600);
 })();
 
