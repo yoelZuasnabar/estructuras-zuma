@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.4
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.5
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,22 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.5
+- Memoria de zapatas paso a paso: cada zapata aislada se calcula como en una hoja de cálculo,
+  con figuras a color: 1) datos, geometría y cargas; 2) presión sobre el suelo con cargas de
+  servicio (área efectiva de Meyerhof); 3) presión última de diseño; 4 y 5) flexión en X y en Y
+  con la tabla de diámetros y separaciones; 6) cortante por flexión; 7) punzonamiento;
+  8) aplastamiento en la unión columna–zapata; 9) anclaje de las barras de la columna;
+  10) resumen de verificaciones D/C; 11) esquema final en corte y planta.
+- La presión última se calcula solo con las cargas de la columna amplificadas (el peso de la
+  zapata y del relleno no produce flexión ni cortante en la zapata), con las cinco
+  combinaciones de la E.060 y los factores φ de la E.060.
+- Nueva verificación de aplastamiento (E.060 10.17 y 15.8) en la base de la columna y en la
+  zapata. El anclaje de las barras de la columna usa además el mínimo de 20 cm.
+- El número de varillas de cada zapata ya no deja pasar la separación indicada.
+- En Diseño > Cimentación se elige la vista «Memoria paso a paso» o «Solo resumen». La
+  memoria en PDF y Word incluye el cálculo completo de la zapata seleccionada.
 
 NOVEDADES DE LA VERSIÓN 5.4
 - La aplicación instalada se actualiza sola: al abrirla con conexión busca la versión nueva,

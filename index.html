@@ -689,6 +689,31 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 .dw .dg.dPM{fill:#16a34a;fill-opacity:.09}
 @media print{.upd,.vchip{display:none!important}}
 
+/* v5.5 · memoria paso a paso de la zapata aislada */
+.dw .zarea{fill:var(--sy);fill-opacity:.17;stroke:none}
+.dw .zeff{fill:var(--sx);fill-opacity:.15;stroke:var(--sx);stroke-width:1.3;stroke-dasharray:5 3}
+.dw .zcut{fill:var(--paper);stroke:var(--bad);stroke-width:1.6;stroke-dasharray:6 3}
+.dw .zcrit{stroke:var(--bad);stroke-width:1.5;stroke-dasharray:6 3;fill:none}
+.dw .zcritt{fill:var(--bad);font:600 9.8px var(--f-b)}
+.dw .zres{stroke:var(--sy);stroke-width:1.8;fill:var(--sy)}
+.dw .zrest{fill:var(--sy);font:700 10.4px var(--f-m)}
+.dw .zprt{fill:var(--s3);font:600 10px var(--f-m)}
+.dw .za2{fill:var(--accent);fill-opacity:.1;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:6 3}
+.dw .zdiag{stroke:var(--accent);stroke-width:.9}
+.dw .zpt{fill:var(--sy);stroke:var(--paper);stroke-width:1.5}
+.dw .zln{stroke:var(--sx);stroke-width:1.1;stroke-dasharray:4 3;fill:none}
+.dw .zokt2{fill:var(--good);font:600 10px var(--f-b)}
+.dw .zbt{fill:var(--accent);font:600 10px var(--f-m)}
+.zapm{display:flex;flex-direction:column;gap:14px;min-width:0}
+.zapm .t.zmt td{vertical-align:top;white-space:normal}
+.zapm .t.zmt td:first-child{font-weight:500;color:var(--ink);min-width:150px}
+.zapm .t.zmt .zx{font-family:var(--f-m);font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.zapm .t.zmt td:last-child{text-align:right;font-family:var(--f-m);font-size:12px;min-width:96px}
+@media (max-width:560px){.zapm .t.zmt td:first-child{min-width:0}.zapm .t.zmt .zx{font-size:11px}}
+.zapm .t tr.bad td{background:var(--bad-bg)}
+.zapm .t tr.warn td{background:var(--warn-bg)}
+.zmv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.zmv>span{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -706,7 +731,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.4 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.5 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -2067,6 +2092,67 @@ function designSlab(R) {
   return { alig, h, d, dir, strip, spans, bs, wD, wL, wu, w, anc, cb, secs, Vu, phiVc, okV: Vu <= phiVc, Amin, temp: alig ? 'ø 6 mm @ 0.25 m en la losa superior de 5 cm' : `ø 3/8" @ ${fmtS(roundS(Math.min(0.71 * 100 / (0.0018 * 100 * h), 3 * h, 40), [40, 35, 30, 25, 20, 15]))} m (retracción y temperatura)`, ok: secs.every(s => s.ok) && Vu <= phiVc, okH: secs.filter(s => s.tipo === 'tramo').every(s => s.okH), okH25: h >= Math.max(...spans) * 100 / 25 - 1e-6, h25: Math.max(...spans) * 100 / 25 };
 }
 
+/* ---------- Zapata aislada: acero de una dirección y verificación completa (base de la memoria paso a paso) ---------- */
+/* Acero de una dirección: Mu en t·m sobre todo el ancho B (m). Diámetro según la separación; n con 7.5 cm de recubrimiento a cada lado y sin pasar la separación */
+function zapSteel(Mu, B, d, hz, fc, fy) {
+  const r = E060.flexAs(Mu, B * 100, d * 100, fc, fy), Amin = 0.0018 * B * 100 * hz * 100, req = Math.max(r.As, Amin);
+  let dia = '5/8"', s = BAR[dia].a * B * 100 / req;
+  if (s > 25) { dia = '1/2"'; s = BAR[dia].a * B * 100 / req; } else if (s < 10) { dia = '3/4"'; s = BAR[dia].a * B * 100 / req; if (s < 10) { dia = '1"'; s = BAR[dia].a * B * 100 / req; } }
+  s = roundS(Math.min(s, 30), [30, 25, 22.5, 20, 17.5, 15, 12.5, 10, 7.5]);
+  return { Mu, Aflex: r.As, a: r.a, okF: r.ok, Amin, req, dia, s, As: BAR[dia].a * B * 100 / s, n: Math.ceil((B * 100 - 15) / s - 1e-9) + 1, txt: `ø ${dia} @ ${fmtS(s)} m` };
+}
+/* Opciones de acero para la memoria: cada diámetro con su separación (máx. 30 cm) y el número de varillas en el ancho B */
+function zapBarOpts(req, B) {
+  return ['1/2"', '5/8"', '3/4"', '1"'].map(dia => { const a = BAR[dia].a, sc = a * B * 100 / req, s = roundS(Math.min(sc, 30), [30, 25, 22.5, 20, 17.5, 15, 12.5, 10, 7.5]), fits = sc >= 7.5 - 1e-9; return { dia, a, sc, s, fits, n: Math.ceil((B * 100 - 15) / s - 1e-9) + 1, As: a * B * 100 / s }; });
+}
+/* Verificación de una zapata aislada concéntrica ya dimensionada.
+   I = { fc, fy, qadm (kg/cm²), gm (t/m³), df (m), sc (kg/m²), bx, by (columna, m), Bx, By, hz (m),
+         D, L, SX, SY: { P, M1, M2 } en t y t·m (M1: momento en el plano X, mueve la carga a lo largo de B; M2: en el plano Y),
+         k1, k2 (0 si una viga de cimentación toma el momento de esa dirección), db (cm), dia, Ast (cm², acero de la columna), as (αs), steel: { X, Y } } */
+function zapCheck(I) {
+  const ab = Math.abs, { fc, fy, Bx, By, bx, by, hz, D, L } = I, k1 = I.k1 === 0 ? 0 : 1, k2 = I.k2 === 0 ? 0 : 1, sq = Math.sqrt(fc), A = Bx * By, d = hz - 0.10, dc = d * 100, mx = (Bx - bx) / 2, my = (By - by) / 2;
+  const qn = I.qadm * 10 - I.gm * I.df - I.sc / 1000, qns = 1.3 * I.qadm * 10 - I.gm * I.df - I.sc / 1000;
+  /* presión uniforme en el área efectiva de Meyerhof B' × L' (E.050) y, como referencia, la distribución lineal en las esquinas */
+  const mey = (P, m1, m2) => { if (P <= 1e-9) return { e1: Infinity, e2: Infinity, b1: 0, b2: 0, q: Infinity }; const e1 = m1 / P, e2 = m2 / P, b1 = Bx - 2 * e1, b2 = By - 2 * e2; return { e1, e2, b1, b2, q: b1 <= Bx / 3 || b2 <= By / 3 ? Infinity : P / (b1 * b2) }; };
+  const nav = (P, m1, m2) => { const t = P / A, u = 6 * m1 / (By * Bx * Bx), w = 6 * m2 / (Bx * By * By); return { max: t + u + w, min: t - u - w }; };
+  const Ps = D.P + L.P, M1 = k1 * ab(D.M1 + L.M1), M2 = k2 * ab(D.M2 + L.M2), svc = [{ n: 'CM + CV', P: Ps, m1: M1, m2: M2, lim: qn }];
+  for (const [sn, S] of [['SX', I.SX], ['SY', I.SY]]) svc.push({ n: `CM + CV + 0.8·${sn}`, P: Ps + 0.8 * S.P, m1: M1 + k1 * 0.8 * S.M1, m2: M2 + k2 * 0.8 * S.M2, lim: qns, sis: true }, { n: `CM − 0.8·${sn}`, P: D.P - 0.8 * S.P, m1: k1 * (ab(D.M1) + 0.8 * S.M1), m2: k2 * (ab(D.M2) + 0.8 * S.M2), lim: qns, sis: true, min: true });
+  for (const c of svc) { Object.assign(c, mey(c.P, c.m1, c.m2)); c.nv = nav(c.P, c.m1, c.m2); c.dc = c.q / c.lim; }
+  const q1 = svc[0].q, gs = svc.filter(c => c.sis && !c.min).reduce((a, c) => (c.q > a.q ? c : a)), q2 = gs.q;
+  /* presión última: solo las cargas de la columna amplificadas (el peso de la zapata y del relleno lo equilibra su propia reacción) */
+  const ult = [{ n: '1.4CM + 1.7CV', P: 1.4 * D.P + 1.7 * L.P, m1: k1 * ab(1.4 * D.M1 + 1.7 * L.M1), m2: k2 * ab(1.4 * D.M2 + 1.7 * L.M2) }];
+  for (const [sn, S] of [['SX', I.SX], ['SY', I.SY]]) for (const [gn, f1, f2] of [['1.25(CM + CV)', 1.25, 1.25], ['0.9CM', 0.9, 0]]) ult.push({ n: `${gn} + ${sn}`, P: f1 * D.P + f2 * L.P + S.P, m1: k1 * (ab(f1 * D.M1 + f2 * L.M1) + S.M1), m2: k2 * (ab(f1 * D.M2 + f2 * L.M2) + S.M2), sis: true });
+  for (const c of ult) { Object.assign(c, mey(c.P, c.m1, c.m2)); c.qu = isFinite(c.q) ? c.q : c.P / A * 3; }
+  const gu = ult.reduce((a, c) => (c.qu > a.qu ? c : a)), su = gu.qu;
+  /* flexión en la cara de la columna */
+  const st = I.steel || {}, fX = Object.assign({}, st.X || zapSteel(su * By * mx * mx / 2, By, d, hz, fc, fy)), fY = Object.assign({}, st.Y || zapSteel(su * Bx * my * my / 2, Bx, d, hz, fc, fy));
+  for (const [f, B, m] of [[fX, By, mx], [fY, Bx, my]]) { const r = E060.flexAs(f.Mu, B * 100, dc, fc, fy); Object.assign(f, { B, m, Aflex: r.As, a: r.a, Amin: 0.0018 * B * 100 * hz * 100, phiMn: 0.9 * E060.Mn(f.As, B * 100, dc, fc, fy), opts: zapBarOpts(f.req, B) }); f.dc = f.Mu / f.phiMn; }
+  /* cortante por flexión a la distancia d de la cara */
+  const vc = 0.53 * sq, cX = { m: mx, B: By, Vu: su * By * Math.max(0, mx - d), phiVn: 0.85 * vc * By * 100 * dc / 1000 }, cY = { m: my, B: Bx, Vu: su * Bx * Math.max(0, my - d), phiVn: 0.85 * vc * Bx * 100 * dc / 1000 };
+  /* punzonamiento: perímetro crítico a d/2 de las caras (E.060 11.12.2.1) */
+  const bc = Math.max(bx, by) / Math.min(bx, by), b0 = 2 * (bx + d) * 100 + 2 * (by + d) * 100, A0 = (bx + d) * (by + d), as = I.as || 40, v1 = 0.53 * (1 + 2 / bc) * sq, v2 = 0.27 * (as * dc / b0 + 2) * sq, v3 = 1.06 * sq, vcp = Math.min(v1, v2, v3);
+  const pun = { b0, A0, bc, as, Vu: su * (A - A0), v1, v2, v3, vc: vcp, phivc: 0.85 * vcp, phiVn: 0.85 * vcp * b0 * dc / 1000 }; pun.vu = pun.Vu * 1000 / (b0 * dc);
+  /* aplastamiento (E.060 10.17 y 15.8): en la base de la columna y en la zapata, con A2 semejante a A1 y pendiente 1:2 dentro de la zapata */
+  const Pb = Math.max(...ult.map(c => c.P)), gb = ult.find(c => c.P === Pb), A1 = bx * by * 1e4, kr = Math.min((bx + 4 * hz) / bx, (by + 4 * hz) / by, Bx / bx, By / by), kb = Math.min(2, kr), Bc = 0.70 * 0.85 * fc * A1 / 1000, Bz = Bc * kb, AsT = Pb > Bc ? (Pb - Bc) * 1000 / (0.70 * fy) : 0;
+  const bear = { Pu: Pb, gov: gb.n, A1, A2: A1 * kr * kr, kr, k: kb, Bc, Bz, AsT, Amin: 0.005 * A1, Ast: I.Ast || 0, dcZ: Pb / Bz, dcC: Pb / Bc };
+  bear.okBars = !I.Ast || I.Ast >= AsT - 1e-9; bear.ok = Pb <= Bz + 1e-9 && (Pb <= Bc + 1e-9 || bear.okBars);
+  /* anclaje en compresión de las barras de la columna (E.060 12.3) */
+  const db = I.db || 1.91, l1 = 0.075 * fy * db / sq, l2 = 0.0044 * fy * db, ldc = Math.max(l1, l2, 20), anc = { db, dia: I.dia || '3/4"', l1, l2, l3: 20, ldc, disp: dc, dc: ldc / dc };
+  const chk = [
+    { k: 'q1', t: 'Presión del suelo · gravedad', dem: q1, cap: qn, u: 't/m²', ref: 'E.050' },
+    { k: 'q2', t: 'Presión del suelo · con sismo', dem: q2, cap: qns, u: 't/m²', ref: 'E.060 15.2.4' },
+    { k: 'fx', t: 'Flexión · acero paralelo a X', dem: fX.Mu, cap: fX.phiMn, u: 't·m', ref: 'E.060 15.4' },
+    { k: 'fy', t: 'Flexión · acero paralelo a Y', dem: fY.Mu, cap: fY.phiMn, u: 't·m', ref: 'E.060 15.4' },
+    { k: 'vx', t: 'Cortante por flexión en X', dem: cX.Vu, cap: cX.phiVn, u: 't', ref: 'E.060 11.3' },
+    { k: 'vy', t: 'Cortante por flexión en Y', dem: cY.Vu, cap: cY.phiVn, u: 't', ref: 'E.060 11.3' },
+    { k: 'vp', t: 'Punzonamiento', dem: pun.Vu, cap: pun.phiVn, u: 't', ref: 'E.060 11.12' },
+    { k: 'bz', t: 'Aplastamiento en la zapata', dem: Pb, cap: Bz, u: 't', ref: 'E.060 10.17' },
+    Pb <= Bc || !I.Ast ? { k: 'bc', t: 'Aplastamiento en la base de la columna', dem: Pb, cap: Bc, u: 't', ref: 'E.060 10.17' } : { k: 'bc', t: 'Aplastamiento en la columna: exceso a las barras', dem: AsT, cap: I.Ast, u: 'cm²', ref: 'E.060 15.8' },
+    { k: 'ld', t: 'Anclaje de las barras de la columna', dem: ldc, cap: dc, u: 'cm', ref: 'E.060 12.3' }];
+  for (const c of chk) c.dc = c.cap > 0 ? c.dem / c.cap : Infinity;
+  return { I, A, d, dc, mx, my, qn, qns, Ps, Anec: Ps / qn, svc, q1, q2, gs, ult, gu, su, fX, fY, cX, cY, pun, bear, anc, chk, ok: chk.every(c => c.dc <= 1 + 1e-9) };
+}
+
 /* ---------- Zapatas aisladas concéntricas (Cap. 15; E.050; E.030 Arts. 29 y 65) ---------- */
 function designFooting(R, a_, colDes, tie) {            // tie = { d1, d2 }: planos en los que una viga de cimentación toma el momento de la base
   const P = R.P, fc = P.mat.fc, fy = P.mat.fy, v = R.vert[a_], i = a_, j = 0, su = P.suelo, a = baseActions(R, a_), D = a.D, L = a.L;
@@ -2090,7 +2176,7 @@ function designFooting(R, a_, colDes, tie) {            // tie = { d1, d2 }: pla
   const pu = (Pv, m1, m2) => { const q = press(Pv, m1, m2, Bx, By); return isFinite(q) ? q : Pv / (Bx * By) * 3; };
   let su_ = pu(1.4 * D.P + 1.7 * L.P, k1 * Math.abs(1.4 * D.M1b + 1.7 * L.M1b), k2 * Math.abs(1.4 * D.M2b + 1.7 * L.M2b)), gov = '1.4CM + 1.7CV';
   for (const [sn, S] of [['SX', a.SX], ['SY', a.SY]]) for (const [gn, fd, fl] of [['1.25(CM+CV)', 1.25, 1.25], ['0.9CM', 0.9, 0]]) { const s = pu(fd * D.P + fl * L.P + S.P, k1 * (Math.abs(fd * D.M1b + fl * L.M1b) + S.M1b), k2 * (Math.abs(fd * D.M2b + fl * L.M2b) + S.M2b)); if (s > su_) { su_ = s; gov = `${gn} + ${sn}`; } }
-  const db = colDes ? BAR[colDes.cur.dia].d : 1.91, ldc = Math.max(0.075 * fy * db / Math.sqrt(fc), 0.0044 * fy * db), sq = Math.sqrt(fc), as = v.tipo === 'colI' ? 40 : v.tipo === 'colB' ? 30 : 20, bc = Math.max(bx, by) / Math.min(bx, by);
+  const db = colDes ? BAR[colDes.cur.dia].d : 1.91, ldc = Math.max(0.075 * fy * db / Math.sqrt(fc), 0.0044 * fy * db, 20), sq = Math.sqrt(fc), as = v.tipo === 'colI' ? 40 : v.tipo === 'colB' ? 30 : 20, bc = Math.max(bx, by) / Math.min(bx, by);
   let hz = Math.max(0.4, (su.hzmin || 60) / 100), d, pun, cx, cy;
   for (; hz <= 2.5; hz += 0.1) {
     d = hz - 0.10; const dc = d * 100, bo = 2 * (bx + d) * 100 + 2 * (by + d) * 100;
@@ -2100,10 +2186,11 @@ function designFooting(R, a_, colDes, tie) {            // tie = { d1, d2 }: pla
     if (Vp <= phiVp && Vx <= phiVx && Vy <= phiVy && dc >= ldc) break;
   }
   hz = Math.round(hz * 10) / 10; d = hz - 0.10;
-  const flex = (mm, B) => { const Mu = su_ * B * mm * mm / 2, r = E060.flexAs(Mu, B * 100, d * 100, fc, fy), req = Math.max(r.As, 0.0018 * B * 100 * hz * 100); let dia = '5/8"', s = BAR[dia].a * B * 100 / req; if (s > 25) { dia = '1/2"'; s = BAR[dia].a * B * 100 / req; } else if (s < 10) { dia = '3/4"'; s = BAR[dia].a * B * 100 / req; if (s < 10) { dia = '1"'; s = BAR[dia].a * B * 100 / req; } } s = roundS(Math.min(s, 30), [30, 25, 22.5, 20, 17.5, 15, 12.5, 10, 7.5]); return { Mu, req, dia, s, As: BAR[dia].a * B * 100 / s, n: Math.floor((B * 100 - 15) / s) + 1, txt: `ø ${dia} @ ${fmtS(s)} m` }; };
-  const fxx = flex(mx, By), fyy = flex(my, Bx);       // acero paralelo a X (voladizo mx) repartido en By; paralelo a Y repartido en Bx
+  const fxx = zapSteel(su_ * By * mx * mx / 2, By, d, hz, fc, fy), fyy = zapSteel(su_ * Bx * my * my / 2, Bx, d, hz, fc, fy);       // acero paralelo a X (voladizo mx) repartido en By; paralelo a Y repartido en Bx
+  /* verificación completa con las medidas finales: memoria paso a paso, aplastamiento y anclaje */
+  const zc = zapCheck({ fc, fy, qadm: su.qadm, gm: su.gm, df: su.df, sc: su.sc, bx, by, Bx, By, hz, D: { P: D.P, M1: D.M1b, M2: D.M2b }, L: { P: L.P, M1: L.M1b, M2: L.M2b }, SX: { P: a.SX.P, M1: a.SX.M1b, M2: a.SX.M2b }, SY: { P: a.SY.P, M1: a.SY.M1b, M2: a.SY.M2b }, k1, k2, db, dia: colDes ? colDes.cur.dia : '3/4"', Ast: colDes ? colDes.cur.Ast : 0, as, steel: { X: fxx, Y: fyy } });
   const conex = ((P.sismo.perfil === 'S3' || P.sismo.perfil === 'S4') && P.sismo.zona >= 3) || su.qadm < 1.02;
-  return { a: a_, i, j, v, id: 'Z-' + R.nodes[a_].name, Bx, By, hz, d, mx, my, q1, q2, qn, qns, su: su_, gov, Ps, PD: D.P, PL: L.P, PSx: a.SX.P, PSy: a.SY.P, pun, cx, cy, ldc, fxx, fyy, conex, tie: tie || null, lastre, Pmin, ok: q1 <= qn + 1e-9 && q2 <= qns + 1e-9 && pun.Vu <= pun.phiVn && cx.Vu <= cx.phiVn && cy.Vu <= cy.phiVn, levanta, exc };
+  return { a: a_, i, j, v, id: 'Z-' + R.nodes[a_].name, Bx, By, hz, d, mx, my, q1, q2, qn, qns, su: su_, gov, Ps, PD: D.P, PL: L.P, PSx: a.SX.P, PSy: a.SY.P, pun, cx, cy, ldc, fxx, fyy, zc, bear: zc.bear, conex, tie: tie || null, lastre, Pmin, ok: q1 <= qn + 1e-9 && q2 <= qns + 1e-9 && pun.Vu <= pun.phiVn && cx.Vu <= cx.phiVn && cy.Vu <= cy.phiVn && zc.bear.ok, levanta, exc };
 }
 
 function designCA(R) {
@@ -3416,6 +3503,232 @@ function drawFooting(fd, R) {
   return S.svg(W, H, g, 'Detalle de la zapata', 'detail').replace(' role="img"', ` data-ppm="${r1(sp)}" role="img"`);
 }
 
+/* ===== Zapata aislada: memoria paso a paso con sus figuras a color (formato de hoja de cálculo, E.050 y E.060) ===== */
+const zBreak = (x, y, w) => S.path(`M${r1(x - w / 2 - 7)} ${r1(y)}H${r1(x - 5)}l3 -6l4 12l3 -6H${r1(x + w / 2 + 7)}`, 'ln');
+/* bloque de presión uniforme con flechas hacia arriba */
+const zPress = (x0, w, y, h, n) => { let g = S.rect(x0, y, w, h, 'prsb'); const na = n || Math.max(6, Math.round(w / 24)); for (let k = 0; k <= na; k++) { const x = x0 + 3 + (w - 6) * k / na; g += S.arrow(x, y + h, x, y + 3, 'prs', 2.2); } return g; };
+
+/* 1. Planta y corte con medidas */
+function zmFigDims(Z, o) {
+  const I = Z.I, W = 760, H = 330, { Bx, By, bx, by, hz } = I, df = I.df; let g = '';
+  const sp = Math.min(210 / Bx, 196 / By), bw = Bx * sp, bh = By * sp, cx = 196, cy = 166, px = cx - bw / 2, py = cy - bh / 2, cw = bx * sp, ch = by * sp;
+  g += S.text(26, 20, `Planta · ${o.id}`, 'ttl', 'start') + S.text(26, 34, 'medidas en metros', 'tk', 'start');
+  g += S.rect(px, py, bw, bh, 'ccl') + S.line(px - 14, cy, px + bw + 14, cy, 'axis') + S.line(cx, py - 14, cx, py + bh + 14, 'axis') + S.rect(cx - cw / 2, cy - ch / 2, cw, ch, 'wallp');
+  const yT = py - 12, xR = px + bw + 14;
+  g += S.dimH(px, cx - cw / 2, yT, nf(Z.mx, 2)) + S.dimH(cx - cw / 2, cx + cw / 2, yT, nf(bx, 2)) + S.dimH(cx + cw / 2, px + bw, yT, nf(Z.mx, 2));
+  g += S.dimV(py, cy - ch / 2, xR, nf(Z.my, 2), true) + S.dimV(cy - ch / 2, cy + ch / 2, xR, nf(by, 2), true) + S.dimV(cy + ch / 2, py + bh, xR, nf(Z.my, 2), true);
+  g += S.dimH(px, px + bw, py + bh + 16, `B = ${nf(Bx, 2)} m`, true) + S.dimV(py, py + bh, px - 18, `L = ${nf(By, 2)} m`);
+  g += S.arrow(30, H - 16, 58, H - 16, 'ln', 3) + S.text(63, H - 12.5, 'X', 'lbl', 'start') + S.arrow(30, H - 16, 30, H - 44, 'ln', 3) + S.text(30, H - 48, 'Y', 'lbl');
+  /* corte con el relleno, el piso y la sobrecarga */
+  const ex0 = 420, ss = Math.min(220 / Bx, 190 / (df + 0.55)), fw = Bx * ss, ecx = 590, yg = 84, yb = yg + df * ss, yt = yb - hz * ss, ce = bx * ss, xa = ecx - fw / 2 - 34, xb = ecx + fw / 2 + 34;
+  g += S.text(ex0, 20, 'Corte en X', 'ttl', 'start') + S.text(ex0, 34, 'cargas que no vienen de la columna', 'tk', 'start');
+  g += S.rect(xa, yg, xb - xa, yb - yg + 12, 'soil') + S.rect(ecx - fw / 2 - 4, yb, fw + 8, 5, 'sol') + S.rect(ecx - fw / 2, yt, fw, hz * ss, 'conc') + S.rect(ecx - ce / 2, yg - 38, ce, yt - yg + 38, 'conc');
+  g += S.line(xa, yg, ecx - ce / 2, yg, 'ln2') + S.line(ecx + ce / 2, yg, xb, yg, 'ln2') + zBreak(ecx, yg - 38, ce);
+  const sx0 = xa + 6, sx1 = ecx - ce / 2 - 6; for (let k = 0; k < 5; k++) { const x = sx0 + (sx1 - sx0) * k / 4; g += S.arrow(x, yg - 20, x, yg - 3, 'prs', 2.4); }
+  g += S.text(sx0 - 2, yg - 25, `s/c = ${nf(I.sc, 0)} kg/m²`, 'zprt', 'start') + S.level(ecx + ce / 2 + 10, yg, 'NPT ±0.00');
+  g += S.dimV(yg, yb, xa - 10, `Df = ${nf(df, 2)} m`) + S.dimV(yt, yb, xb + 8, `h = ${nf(hz, 2)}`, true) + (df - hz > 0.14 ? S.dimV(yg, yt, xb + 8, nf(df - hz, 2), true) : '') + S.dimH(ecx - fw / 2, ecx + fw / 2, yb + 24, `B = ${nf(Bx, 2)} m`, true);
+  if (df - hz > 0.3) { const xm = (xa + ecx - ce / 2) / 2, ym = (yg + yt) / 2; g += S.text(xm, ym - 2, 'relleno', 'lbl halo') + S.text(xm, ym + 11, `γm = ${nf(I.gm, 2)} t/m³`, 'lbl halo'); }
+  return S.svg(W, H, g, `Planta y corte de la zapata ${o.id}`, 'detail');
+}
+
+/* 2. Área efectiva de Meyerhof de la combinación de servicio que manda */
+function zmFigEff(Z, c) {
+  const I = Z.I, W = 620, H = 300, { Bx, By, bx, by } = I, sp = Math.min(220 / Bx, 206 / By), bw = Bx * sp, bh = By * sp, cx = 160, cy = 160, px = cx - bw / 2, py = cy - bh / 2; let g = '';
+  const fin = isFinite(c.q), e1 = fin ? c.e1 : 0, e2 = fin ? c.e2 : 0, x1 = px + 2 * e1 * sp, y2 = py + bh - 2 * e2 * sp;
+  g += S.text(26, 20, 'Área efectiva de Meyerhof', 'ttl', 'start') + S.text(26, 34, 'la carga excéntrica se reparte uniforme en B′ × L′', 'tk', 'start');
+  g += S.rect(px, py, bw, bh, 'ccl') + (fin ? S.rect(x1, py, px + bw - x1, y2 - py, 'zeff') : '') + S.line(px - 10, cy, px + bw + 10, cy, 'axis') + S.line(cx, py - 10, cx, py + bh + 10, 'axis') + S.rect(cx - bx * sp / 2, cy - by * sp / 2, bx * sp, by * sp, 'wallp');
+  if (fin) g += S.circle(cx + e1 * sp, cy - e2 * sp, 4.5, 'zpt') + S.text(cx + e1 * sp + 7, cy - e2 * sp - 7, 'P', 'zrest halo', 'start') + S.dimH(x1, px + bw, py + bh + 16, `B′ = ${nf(c.b1, 2)} m`, true) + S.dimV(py, y2, px + bw + 14, `L′ = ${nf(c.b2, 2)} m`, true);
+  const L_ = [[c.n, 'lblb'], [`P = ${nf(c.P, 1)} t`], [`M en X = ${nf(c.m1, 2)} t·m · M en Y = ${nf(c.m2, 2)} t·m`], [`eX = MX / P = ${fin ? nf(e1, 3) : '—'} m`], [`eY = MY / P = ${fin ? nf(e2, 3) : '—'} m`], [`B′ = B − 2·eX = ${nf(c.b1, 2)} m`], [`L′ = L − 2·eY = ${nf(c.b2, 2)} m`], [`q = P / (B′·L′) = ${fin ? nf(c.q, 2) : '—'} t/m²`, 'zrest'], [`límite = ${nf(c.lim, 2)} t/m² → D/C = ${fin ? nf(c.dc, 2) : '—'}`, fin && c.dc <= 1 ? 'zokt2' : 'zcritt']];
+  L_.forEach((l, i) => { g += S.text(338, 64 + i * 22, l[0], l[1] || 'lbl', 'start'); });
+  return S.svg(W, H, g, 'Área efectiva de Meyerhof', 'detail');
+}
+
+/* 4 y 5. Volado en flexión (sección en la cara) o en cortante (sección a d de la cara) */
+function zmFigCant(Z, dir, kind) {
+  const I = Z.I, X = dir === 'X', B = X ? I.Bx : I.By, b = X ? I.bx : I.by, m = X ? Z.mx : Z.my, d = Z.d, hz = I.hz, su = Z.su, W = 560, H = 340, sh = kind === 'corte';
+  const ss = Math.min(440 / B, 150), fw = B * ss, cx = W / 2, x0 = cx - fw / 2, x3 = cx + fw / 2, fh = Math.max(26, Math.min(64, hz * ss)), yt = 96, yb = yt + fh, cw = b * ss, xl = cx - cw / 2, xf = cx + cw / 2, xs = sh ? Math.min(x3, xf + d * ss) : xf, py0 = yb + 6, ph = 34; let g = '';
+  g += S.text(20, 20, sh ? `Cortante por flexión · dirección ${dir}` : `Flexión · acero paralelo a ${dir}`, 'ttl', 'start') + S.text(20, 34, sh ? 'sección crítica a la distancia d de la cara de la columna' : 'sección crítica en la cara de la columna', 'tk', 'start');
+  const yd = yt - 46;
+  if (sh && m > d) { const xsl = xl - d * ss; g += S.dimH(x0, xsl, yd, nf(m - d, 2)) + S.dimH(xsl, xl, yd, nf(d, 2)) + S.dimH(xl, xf, yd, nf(b, 2)) + S.dimH(xf, xs, yd, nf(d, 2)) + S.dimH(xs, x3, yd, nf(m - d, 2)); }
+  else g += S.dimH(x0, xl, yd, nf(m, 2)) + S.dimH(xl, xf, yd, nf(b, 2)) + S.dimH(xf, x3, yd, nf(m, 2));
+  g += S.rect(x0, yt, fw, fh, 'conc') + S.rect(xl, yt - 34, cw, 34, 'conc') + zBreak(cx, yt - 34, cw) + S.dimV(yt, yb, x0 - 12, `h = ${nf(hz, 2)}`);
+  g += zPress(x0, fw, py0, ph) + (x3 - xs > 1 ? S.rect(xs, py0, x3 - xs, ph, 'zarea') : '');
+  g += S.line(xs, yd + 9, xs, py0 + ph + 6, 'zcrit') + S.text(xs + 5, yt - 9, 'sección crítica', 'zcritt halo', 'start');
+  g += S.text(x0, py0 + ph + 15, `σu = ${nf(su, 2)} t/m²`, 'zprt', 'start');
+  const Lm = Math.max(0, (x3 - xs) / ss), R = su * Lm, xr = (xs + x3) / 2, yr = py0 + ph + 52;
+  if (Lm > 0.01) { g += S.arrow(xr, yr, xr, py0 + ph + 3, 'zres', 4) + S.text(Math.max(140, Math.min(W - 140, xr)), yr + 14, `R = ${nf(su, 2)} × ${nf(Lm, 2)} = ${nf(R, 2)} t/m`, 'zrest halo'); if (!sh) g += S.dimH(xs, xr, yr + 30, `brazo = m/2 = ${nf(Lm / 2, 3)} m`, true); }
+  g += sh ? (m > d ? S.text(20, H - 26, `Vu = σu·(m − d) = ${nf(su, 2)} × ${nf(m - d, 2)}`, 'lblb', 'start') + S.text(20, H - 9, `Vu = ${nf(R, 2)} t por metro de ancho`, 'zrest', 'start') : S.text(20, H - 9, 'El volado no pasa de d: no hay cortante por flexión que verificar', 'lblb', 'start'))
+    : S.text(20, H - 26, `Mu = σu·m²/2 = ${nf(su, 2)} × ${nf(m, 2)}² / 2`, 'lblb', 'start') + S.text(20, H - 9, `Mu = ${nf(su * m * m / 2, 2)} t·m por metro de ancho`, 'zrest', 'start');
+  return S.svg(W, H, g, (sh ? 'Cortante por flexión en ' : 'Flexión del acero paralelo a ') + dir, 'detail');
+}
+
+/* 6. Punzonamiento: perímetro crítico a d/2 en planta y en corte */
+function zmFigPunch(Z) {
+  const I = Z.I, { Bx, By, bx, by, hz } = I, d = Z.d, W = 680, H = 318, sp = Math.min(206 / Bx, 196 / By), bw = Bx * sp, bh = By * sp, cx = 150, cy = 162, px = cx - bw / 2, py = cy - bh / 2, ax = (bx + d) * sp, ay = (by + d) * sp; let g = '';
+  const rX = (Bx - bx - d) / 2, rY = (By - by - d) / 2;
+  g += S.text(20, 20, 'Punzonamiento · planta', 'ttl', 'start') + S.text(20, 34, 'en naranja, el área que empuja hacia arriba', 'tk', 'start');
+  g += S.rect(px, py, bw, bh, 'ccl') + S.rect(px, py, bw, bh, 'zarea') + S.rect(cx - ax / 2, cy - ay / 2, ax, ay, 'zcut') + S.rect(cx - bx * sp / 2, cy - by * sp / 2, bx * sp, by * sp, 'wallp');
+  g += S.dimH(px, cx - ax / 2, py - 12, nf(rX, 2)) + S.dimH(cx - ax / 2, cx + ax / 2, py - 12, nf(bx + d, 2)) + S.dimH(cx + ax / 2, px + bw, py - 12, nf(rX, 2));
+  g += S.dimV(py, cy - ay / 2, px + bw + 14, nf(rY, 2), true) + S.dimV(cy - ay / 2, cy + ay / 2, px + bw + 14, nf(by + d, 2), true) + S.dimV(cy + ay / 2, py + bh, px + bw + 14, nf(rY, 2), true);
+  g += S.text(cx, py + bh + 18, `b0 = ${nf(Z.pun.b0 / 100, 2)} m · A0 = ${nf(Z.pun.A0, 2)} m²`, 'zcritt');
+  const ex0 = 352, ss = Math.min(290 / Bx, 120), fw = Bx * ss, ecx = ex0 + 160, fh = Math.max(30, Math.min(72, hz * ss)), yt = 100, yb = yt + fh, cw = bx * ss, hd = d / 2 * ss, x0 = ecx - fw / 2, py0 = yb + 6, ph = 30, kx = fh / (hz * ss);
+  g += S.text(ex0, 20, 'Corte', 'ttl', 'start') + S.text(ex0, 34, 'el perímetro crítico está a d/2 de cada cara', 'tk', 'start');
+  const xL = ecx - cw / 2 - hd, xR = ecx + cw / 2 + hd;
+  g += S.dimH(x0, xL, yt - 46, nf(rX, 2)) + S.dimH(xL, ecx - cw / 2, yt - 46, nf(d / 2, 2)) + S.dimH(ecx - cw / 2, ecx + cw / 2, yt - 46, nf(bx, 2)) + S.dimH(ecx + cw / 2, xR, yt - 46, nf(d / 2, 2)) + S.dimH(xR, x0 + fw, yt - 46, nf(rX, 2));
+  g += S.rect(x0, yt, fw, fh, 'conc') + S.rect(ecx - cw / 2, yt - 30, cw, 30, 'conc') + zBreak(ecx, yt - 30, cw);
+  for (const s of [-1, 1]) g += S.line(ecx + s * cw / 2, yt, ecx + s * (cw / 2 + Math.min(d * ss, fw / 2 - cw / 2)), yt + Math.min(fh, d * ss * kx), 'zln') + S.line(ecx + s * (cw / 2 + hd), yt - 38, ecx + s * (cw / 2 + hd), py0 + ph + 4, 'zcrit');
+  g += zPress(x0, fw, py0, ph) + S.rect(x0, py0, xL - x0, ph, 'zarea') + S.rect(xR, py0, x0 + fw - xR, ph, 'zarea');
+  g += S.text(x0, py0 + ph + 15, `σu = ${nf(Z.su, 2)} t/m²`, 'zprt', 'start') + S.dimV(yt, yb, x0 - 12, `h = ${nf(hz, 2)}`);
+  g += S.text(ex0, H - 30, `Vu = σu·(B·L − A0) = ${nf(Z.su, 2)} × (${nf(Z.A, 2)} − ${nf(Z.pun.A0, 2)})`, 'lblb', 'start') + S.text(ex0, H - 12, `Vu = ${nf(Z.pun.Vu, 1)} t`, 'zrest', 'start');
+  return S.svg(W, H, g, 'Punzonamiento: perímetro crítico', 'detail');
+}
+
+/* 7. Aplastamiento: A1 (columna) y A2 (tronco de pirámide con pendiente 1:2 dentro de la zapata) */
+function zmFigBear(Z) {
+  const I = Z.I, { Bx, By, bx, by, hz } = I, b = Z.bear, W = 640, H = 300, sp = Math.min(206 / Bx, 196 / By), bw = Bx * sp, bh = By * sp, cx = 150, cy = 160, px = cx - bw / 2, py = cy - bh / 2, ax = bx * b.kr * sp, ay = by * b.kr * sp, cw = bx * sp, ch = by * sp; let g = '';
+  g += S.text(20, 20, 'Aplastamiento · planta', 'ttl', 'start') + S.text(20, 34, 'A2 es semejante a A1 y concéntrica con ella', 'tk', 'start');
+  g += S.rect(px, py, bw, bh, 'ccl') + S.rect(cx - ax / 2, cy - ay / 2, ax, ay, 'za2');
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g += S.line(cx + sx * cw / 2, cy + sy * ch / 2, cx + sx * ax / 2, cy + sy * ay / 2, 'zdiag');
+  g += S.rect(cx - cw / 2, cy - ch / 2, cw, ch, 'wallp');
+  g += S.leader(cx + cw / 4, cy - ch / 4, px + bw + 14, py + 14, `A1 = ${nf(b.A1 / 1e4, 3)} m²`) + S.leader(cx + ax / 2 - 5, cy + ay / 2 - 10, px + bw + 14, py + bh - 14, `A2 = ${nf(b.A2 / 1e4, 2)} m²`);
+  const ex0 = 380, ss = Math.min(230 / Bx, 120), fw = Bx * ss, ecx = ex0 + 125, fh = Math.max(34, Math.min(80, hz * ss)), yt = 132, yb = yt + fh, c2 = bx * ss, x0 = ecx - fw / 2, sx_ = Math.min(2 * fh, fw / 2 - c2 / 2), yy = yt + sx_ / 2;
+  g += S.text(ex0, 20, 'Corte', 'ttl', 'start') + S.text(ex0, 34, 'pendiente 1 vertical : 2 horizontal', 'tk', 'start');
+  g += S.rect(x0, yt, fw, fh, 'conc') + S.poly([[ecx - c2 / 2, yt], [ecx - c2 / 2 - sx_, yy], [ecx - c2 / 2 - sx_, yb], [ecx + c2 / 2 + sx_, yb], [ecx + c2 / 2 + sx_, yy], [ecx + c2 / 2, yt]], 'za2', '', true) + S.rect(ecx - c2 / 2, yt - 34, c2, 34, 'wallp') + zBreak(ecx, yt - 34, c2);
+  g += S.arrow(ecx, yt - 76, ecx, yt - 38, 'zres', 4) + S.text(ecx + 8, yt - 62, `Pu = ${nf(b.Pu, 1)} t`, 'zrest', 'start') + S.text(ecx - c2 / 2 - sx_ / 2 - 6, (yt + yy) / 2 - 4, '1 : 2', 'zbt halo', 'end') + S.dimV(yt, yb, x0 - 12, `h = ${nf(hz, 2)}`);
+  g += S.text(ex0, H - 30, `√(A2/A1) = ${nf(b.kr, 2)} → se usa ${nf(b.k, 2)} (máximo 2)`, 'lblb', 'start') + S.text(ex0, H - 12, `φBn zapata = ${nf(b.Bz, 1)} t · columna = ${nf(b.Bc, 1)} t`, 'zrest', 'start');
+  return S.svg(W, H, g, 'Aplastamiento: áreas A1 y A2', 'detail');
+}
+
+/* 8. Anclaje de las barras de la columna */
+function zmFigAnc(Z) {
+  const I = Z.I, a = Z.anc, hz = I.hz, W = 560, H = 344, ss = 180 / hz, yt = 104, yb = yt + hz * ss, x0 = 70, x3 = 430, cx = (x0 + x3) / 2, cw = Math.min(150, Math.max(70, I.bx * ss * 0.6)), ok = a.dc <= 1 + 1e-9; let g = '';
+  g += S.text(20, 20, 'Anclaje de las barras de la columna', 'ttl', 'start') + S.text(20, 34, 'escala vertical; el ancho no está a escala', 'tk', 'start');
+  g += S.path(`M${x0} ${yt}H${x3}l6 ${r1(hz * ss / 2 - 6)}l-10 8l6 ${r1(hz * ss / 2 - 2)}H${x0}l6 ${r1(-hz * ss / 2 + 2)}l-10 -8l6 ${r1(-hz * ss / 2 + 6)}z`, 'conc') + S.rect(cx - cw / 2, yt - 44, cw, 44, 'conc') + zBreak(cx, yt - 44, cw);
+  const ym = yb - 7.5 * ss / 100 - 4, hk = Math.min(46, Math.max(24, 12 * a.db * ss / 100));
+  g += S.line(x0 + 12, ym, x3 - 12, ym, 'rebar'); for (let k = 0; k < 13; k++) g += S.bar(x0 + 18 + (x3 - x0 - 36) * k / 12, ym + 5, 2.4);
+  for (const s of [-1, 1]) { const xb = cx + s * (cw / 2 - 9); g += S.path(`M${r1(xb)} ${yt - 42}V${r1(ym - 5)}H${r1(xb + s * hk)}`, 'rebar'); }
+  const yl = yt + a.ldc / 100 * ss, yd = yt + a.disp / 100 * ss;
+  g += S.dimV(yt, yl, cx - cw / 2 - 18, `ldc = ${nf(a.ldc, 1)} cm`) + S.dimV(yt, yd, x3 + 22, `d = ${nf(a.disp, 0)} cm`, true) + S.dimV(yt, yb, x0 - 14, `h = ${nf(hz * 100, 0)} cm`);
+  g += S.line(cx - cw / 2 - 30, yl, cx + cw / 2 + 30, yl, ok ? 'zln' : 'zcrit');
+  g += S.text(20, H - 30, `ldc = máx(0.075·db·fy/√f′c ; 0.0044·db·fy ; 20 cm) = ${nf(a.ldc, 1)} cm`, 'lblb', 'start') + S.text(20, H - 12, `${ok ? 'Cumple' : 'No cumple'}: ldc ${ok ? '≤' : '>'} d = ${nf(a.disp, 0)} cm (barras ø ${a.dia}, db = ${nf(a.db, 2)} cm)`, ok ? 'zokt2' : 'zcritt', 'start');
+  return S.svg(W, H, g, 'Anclaje de las barras de la columna en la zapata', 'detail');
+}
+
+/* 10. Esquema final: corte y planta con el refuerzo */
+function zmFigFinal(Z, o) {
+  const I = Z.I, { Bx, By, bx, by, hz } = I, df = I.df, fX = Z.fX, fY = Z.fY, W = 890, H = 372; let g = '';
+  const ss = Math.min(300 / Bx, 180 / (df + 0.35)), fw = Bx * ss, ecx = 200, yg = 78, yb = yg + df * ss, yt = yb - hz * ss, ce = bx * ss, xa = ecx - fw / 2 - 26, xb = ecx + fw / 2 + 26;
+  g += S.text(20, 20, 'Corte en X', 'ttl', 'start') + S.text(20, 34, `${o.id} · ${nf(Bx, 2)} × ${nf(By, 2)} × ${nf(hz, 2)} m`, 'tk', 'start');
+  g += S.rect(xa, yg, xb - xa, yb - yg + 10, 'soil') + S.rect(ecx - fw / 2 - 4, yb, fw + 8, 5, 'sol') + S.rect(ecx - fw / 2, yt, fw, hz * ss, 'conc') + S.rect(ecx - ce / 2, yg - 34, ce, yt - yg + 34, 'conc') + S.line(xa, yg, ecx - ce / 2, yg, 'ln2') + S.line(ecx + ce / 2, yg, xb, yg, 'ln2') + zBreak(ecx, yg - 34, ce);
+  const cv = Math.max(5, 0.075 * ss), yx = yb - cv, yy = yx - 4.6, nb = Math.min(fY.n, 36);    // capa inferior: barras ∥ X (se ven a lo largo); encima, las ∥ Y (cortadas)
+  g += S.path(`M${r1(ecx - fw / 2 + cv)} ${r1(yx - 14)}Q${r1(ecx - fw / 2 + cv)} ${r1(yx)} ${r1(ecx - fw / 2 + cv + 8)} ${r1(yx)}L${r1(ecx + fw / 2 - cv - 8)} ${r1(yx)}Q${r1(ecx + fw / 2 - cv)} ${r1(yx)} ${r1(ecx + fw / 2 - cv)} ${r1(yx - 14)}`, 'rebar rb1');
+  for (let k = 0; k < nb; k++) g += S.bar(ecx - fw / 2 + cv + 6 + (fw - 2 * cv - 12) * (nb === 1 ? 0.5 : k / (nb - 1)), yy, 2.1);
+  for (const s of [-1, 1]) g += S.path(`M${r1(ecx + s * (ce / 2 - 5))} ${yg - 32}V${r1(yy - 3.5)}H${r1(ecx + s * (ce / 2 + 18))}`, 'rebar');
+  g += S.dimV(yg, yb, xa - 8, `Df = ${nf(df, 2)}`) + S.dimV(yt, yb, xb + 6, `h = ${nf(hz, 2)}`, true) + S.dimH(ecx - fw / 2, ecx + fw / 2, yb + 18, `B = ${nf(Bx, 2)} m`, true) + S.level(ecx + ce / 2 + 8, yg, 'NPT ±0.00');
+  const kb = Math.floor(nb * 0.7), xk = ecx - fw / 2 + cv + 6 + (fw - 2 * cv - 12) * (nb === 1 ? 0.5 : kb / (nb - 1));
+  g += S.leader(xk, yy, xk - 40, yb + 58, `${fY.n} ø ${fY.dia} @ ${fmtS(fY.s)} m (∥ Y)`, 'start') + S.leader(ecx - fw / 4, yx, ecx - fw / 4 - 30, yb + 80, `${fX.n} ø ${fX.dia} @ ${fmtS(fX.s)} m (∥ X)`, 'start');
+  /* planta con el refuerzo en las dos direcciones */
+  const sp = Math.min(190 / Bx, 200 / By), bw = Bx * sp, bh = By * sp, pcx = 600, pcy = 196, px = pcx - bw / 2, py = pcy - bh / 2, c2 = 0.075 * sp;
+  g += S.text(480, 20, 'Planta', 'ttl', 'start') + S.text(480, 34, 'barras dibujadas solo en una franja', 'tk', 'start');
+  g += S.rect(px, py, bw, bh, 'ccl') + S.rect(pcx - bx * sp / 2, pcy - by * sp / 2, bx * sp, by * sp, 'wallp');
+  const sX = Math.min(16, fX.s / 100 * sp), sY = Math.min(16, fY.s / 100 * sp); let dX = '', dY = '';
+  for (let k = 0; k < 3; k++) { const y = py + c2 + 6 + k * sX; dX += `M${r1(px + c2)} ${r1(y)}H${r1(px + bw - c2)}`; const x = px + bw - c2 - 6 - k * sY; dY += `M${r1(x)} ${r1(py + c2)}V${r1(py + bh - c2)}`; }
+  g += S.path(dX, 'rebar rb1') + S.path(dY, 'rebar rb2');
+  g += S.leader(px + bw * 0.42, py + c2 + 6 + sX, px + bw + 20, py + 26, `${fX.n} ø ${fX.dia} @ ${fmtS(fX.s)} m (∥ X)`) + S.leader(px + bw - c2 - 6 - sY, py + bh * 0.68, px + bw + 20, py + bh - 26, `${fY.n} ø ${fY.dia} @ ${fmtS(fY.s)} m (∥ Y)`);
+  g += S.dimH(px, px + bw, py + bh + 16, `B = ${nf(Bx, 2)} m`, true) + S.dimV(py, py + bh, px - 16, `L = ${nf(By, 2)} m`);
+  g += S.text(20, H - 10, `Recubrimiento 7.5 cm · concreto f′c = ${I.fc} kg/cm² · acero fy = ${I.fy} kg/cm² · solado de 10 cm`, 'tk', 'start');
+  return S.svg(W, H, g, `Esquema final de la zapata ${o.id}`, 'detail');
+}
+
+/* Memoria paso a paso de una zapata aislada (Z = zapCheck(...)); o = { id, tie, lastre, levanta, exc } */
+function zapMemo(Z, o) {
+  const I = Z.I, id = o.id, fc = I.fc, fy = I.fy, sq = Math.sqrt(fc), lc = t => t.charAt(0).toLowerCase() + t.slice(1), le = (a, b) => (a <= b + 1e-9 ? '≤' : '>');
+  const calc = rows => tbl(['Concepto', 'Cálculo', 'Resultado'], rows.filter(Boolean).map(r => ({ c: [r[0], `<span class="zx">${r[1]}</span>`, `<b>${r[2]}</b>`], cls: r[3] || '' })), 'zmt');
+  const T = (n, t) => `${id} · ${n}. ${t}`, hint = t => `<p class="hint">${t}</p>`;
+  let h = '';
+  /* 1. datos */
+  const S_ = I.SX, Y_ = I.SY, tie = (I.k1 === 0 ? ['X'] : []).concat(I.k2 === 0 ? ['Y'] : []);
+  h += card(T(1, 'Datos, geometría y cargas'), hint(`Se diseña la zapata ${id} paso a paso. Primero se revisa que el suelo resista con las cargas de servicio (pasos 2 y 3) y después se diseña el concreto armado con las cargas últimas (pasos 4 a 9). Cada paso indica la norma que lo pide.`)
+    + fig(zmFigDims(Z, o), 'Planta y corte de la zapata. El relleno sobre la zapata y la sobrecarga del piso no vienen de la columna: se descuentan de la presión admisible del suelo.')
+    + kv([['Concreto f′c · acero fy', `${fc} · ${fy} kg/cm²`], ['Módulo de elasticidad del concreto', `Ec = 15 000·√f′c = ${nf(15000 * sq, 0)} kg/cm²`, 'E.060 8.5'], ['Presión admisible del suelo', `qadm = ${nf(I.qadm, 2)} kg/cm² = ${nf(I.qadm * 10, 1)} t/m²`, 'estudio de suelos'], ['Profundidad de cimentación · peso del relleno', `Df = ${nf(I.df, 2)} m · γm = ${nf(I.gm, 2)} t/m³`], ['Sobrecarga sobre el piso', `s/c = ${nf(I.sc, 0)} kg/m²`, 'E.020'], ['Zapata B × L × h', `${nf(I.Bx, 2)} × ${nf(I.By, 2)} × ${nf(I.hz, 2)} m`], ['Columna b1 × b2', `${nf(I.bx * 100, 0)} × ${nf(I.by * 100, 0)} cm`], ['Peralte efectivo', `d = h − 0.10 = ${nf(Z.d, 2)} m`, 'recubrimiento 7.5 cm + barras'], ['Factores de reducción φ', 'flexión 0.90 · cortante 0.85 · aplastamiento 0.70', 'E.060 9.3.2']])
+    + tbl(['Carga en la base de la columna', 'P (t)', 'M en X (t·m)', 'M en Y (t·m)'], [['Muerta CM', nf(I.D.P, 2), nf(I.D.M1, 2), nf(I.D.M2, 2)], ['Viva CV', nf(I.L.P, 2), nf(I.L.M1, 2), nf(I.L.M2, 2)], ['Sismo SX (±)', nf(S_.P, 2), nf(S_.M1, 2), nf(S_.M2, 2)], ['Sismo SY (±)', nf(Y_.P, 2), nf(Y_.M1, 2), nf(Y_.M2, 2)]], 'num')
+    + hint(`«M en X» es el momento en el plano X: corre la carga a lo largo de B. SX y SY son la envolvente del sismo en cada dirección con el 30 % de la otra (E.030), por eso valen con signo ±.${tie.length ? ` En ${tie.join(' y ')} el momento de la base lo toma la viga de cimentación: la zapata trabaja con carga centrada en esa dirección.` : ''}`), { ref: 'E.020 · E.030 · E.060 Cap. 15' });
+  /* 2. presión de servicio */
+  const svR = Z.svc.map(c => { const fin = isFinite(c.q); return { c: [esc(c.n), nf(c.P, 1), nf(c.m1, 2), nf(c.m2, 2), fin ? nf(c.e1, 3) : '—', fin ? nf(c.e2, 3) : '—', fin ? nf(c.q, 2) : (c.P <= 0 ? 'tracción' : 'fuera del tercio'), nf(c.lim, 2), fin ? util(c.dc) : '—', `${nf(c.nv.max, 1)} / ${nf(c.nv.min, 1)}`], cls: c === Z.gs || c === Z.svc[0] ? 'hl' : (!fin || c.dc > 1 ? (c.min ? 'warn' : 'bad') : '') }; });
+  const minNote = o.levanta ? 'Con CM − 0.8·S la columna queda en tracción: se necesitan vigas de cimentación que la equilibren.' : o.exc ? 'Con CM − 0.8·S la excentricidad es grande para una zapata aislada: conviene unirla con vigas de cimentación.' : o.lastre ? 'Con CM − 0.8·S había tracción: la zapata se amplió para equilibrarla con su peso y el del relleno.' : 'Con CM − 0.8·S (el sismo descarga la columna) la zapata no se levanta.';
+  h += card(T(2, 'Presión sobre el suelo con cargas de servicio'), hint('Con las cargas sin amplificar se comprueba que el suelo no se sobrecargue. A la presión admisible se le resta lo que pesan el relleno y la sobrecarga sobre la zapata; con sismo se admite un 30 % más.')
+    + calc([['Presión neta por gravedad', `qn = qadm − γm·Df − s/c = ${nf(I.qadm * 10, 2)} − ${nf(I.gm, 2)} × ${nf(I.df, 2)} − ${nf(I.sc / 1000, 2)}`, `${nf(Z.qn, 2)} t/m²`],
+      ['Presión neta con sismo', `qns = 1.3·qadm − γm·Df − s/c = ${nf(1.3 * I.qadm * 10, 2)} − ${nf(I.gm * I.df, 2)} − ${nf(I.sc / 1000, 2)}`, `${nf(Z.qns, 2)} t/m²`],
+      ['Área mínima por carga vertical', `A = (PCM + PCV) / qn = ${nf(Z.Ps, 1)} / ${nf(Z.qn, 2)}`, `${nf(Z.Anec, 2)} ${le(Z.Anec, Z.A)} ${nf(Z.A, 2)} m²`, Z.Anec > Z.A + 1e-9 ? 'bad' : '']])
+    + tbl(['Combinación de servicio', 'P (t)', 'M en X', 'M en Y', 'eX (m)', 'eY (m)', 'q (t/m²)', 'Límite', 'D/C', 'σ máx / mín lineal'], svR, 'num')
+    + fig(zmFigEff(Z, Z.gs), `Combinación con sismo que manda (${Z.gs.n}): la carga se reparte uniforme en el área efectiva B′ × L′, centrada en el punto donde actúa.`)
+    + hint(`La presión q se calcula en el área efectiva de Meyerhof B′ × L′ (B′ = B − 2·eX, L′ = L − 2·eY), que es la que se compara con la presión admisible. La última columna da, como referencia, la presión en las esquinas con una distribución lineal: σ = P/A ± 6·MX/(L·B²) ± 6·MY/(B·L²). ${minNote}`), { ref: 'E.050 · E.060 15.2' });
+  /* 3. presión última */
+  h += card(T(3, 'Presión última de diseño'), hint('Para diseñar el concreto se usan solo las cargas de la columna, amplificadas con las combinaciones de la E.060. El peso de la zapata y del relleno no se suma: baja y lo equilibra su propia reacción del suelo, así que no produce flexión ni cortante en la zapata.')
+    + tbl(['Combinación última', 'Pu (t)', 'Mu en X (t·m)', 'Mu en Y (t·m)', 'B′ × L′ (m)', 'σu (t/m²)'], Z.ult.map(c => ({ c: [esc(c.n), nf(c.P, 1), nf(c.m1, 2), nf(c.m2, 2), isFinite(c.q) ? `${nf(c.b1, 2)} × ${nf(c.b2, 2)}` : '—', nf(c.qu, 2)], cls: c === Z.gu ? 'hl' : '' })), 'num')
+    + calc([['Presión última de diseño', `σu = Pu / (B′·L′) = ${nf(Z.gu.P, 1)} / (${isFinite(Z.gu.q) ? nf(Z.gu.b1, 2) + ' × ' + nf(Z.gu.b2, 2) : '—'}) · manda ${Z.gu.n}`, `${nf(Z.su, 2)} t/m²`]]), { ref: 'E.060 9.2 y 15.2.2' });
+  /* 4 y 5. flexión */
+  const flexCard = (f, dir, n) => { const X = dir === 'X', Bn = X ? 'B' : 'L', Wn = X ? 'L' : 'B';
+    return card(T(n, `Flexión · acero paralelo a ${dir}`), fig(zmFigCant(Z, dir, 'flex'), `El volado en ${dir} se dobla como una losa en voladizo cargada por la presión del suelo; la sección crítica es la cara de la columna.`)
+      + calc([['Volado', `m = (${Bn} − b) / 2 = (${nf(X ? I.Bx : I.By, 2)} − ${nf(X ? I.bx : I.by, 2)}) / 2`, `${nf(f.m, 2)} m`],
+        ['Momento en la cara de la columna', `Mu = σu·m²/2·${Wn} = ${nf(Z.su, 2)} × ${nf(f.m, 2)}² / 2 × ${nf(f.B, 2)}`, `${nf(f.Mu, 2)} t·m (${nf(f.Mu / f.B, 2)} t·m/m)`],
+        ['Acero por flexión', `Mu = 0.9·As·fy·(d − a/2), a = As·fy / (0.85·f′c·b) con b = ${nf(f.B * 100, 0)} cm, d = ${nf(Z.dc, 0)} cm`, isFinite(f.Aflex) ? `${nf(f.Aflex, 2)} cm²` : 'la sección no alcanza', isFinite(f.Aflex) ? '' : 'bad'],
+        ['Acero mínimo (retracción y temperatura)', `As,mín = 0.0018·b·h = 0.0018 × ${nf(f.B * 100, 0)} × ${nf(I.hz * 100, 0)}`, `${nf(f.Amin, 2)} cm²`],
+        ['Acero de diseño', `As = máx(${nf(f.Aflex, 2)} ; ${nf(f.Amin, 2)})`, `${nf(f.req, 2)} cm² (${nf(f.req / f.B, 2)} cm²/m)`]])
+      + tbl(['Diámetro', 'Área de una barra (cm²)', 'Separación calculada (cm)', 'Separación a usar (m)', `Varillas en ${nf(f.B, 2)} m`, 'As colocado (cm²)'], f.opts.map(p => ({ c: [`ø ${p.dia}`, nf(p.a, 2), nf(p.sc, 1), p.fits ? fmtS(p.s) : 'no cabe', p.fits ? String(p.n) : '—', p.fits ? nf(p.As, 2) : '—'], cls: p.dia === f.dia ? 'hl' : '' })), 'num')
+      + calc([['Refuerzo elegido', `${f.n} ø ${f.dia} @ ${fmtS(f.s)} m → As = ${nf(f.As, 2)} cm² · φMn = 0.9·As·fy·(d − a/2)`, `φMn = ${nf(f.phiMn, 2)} ${f.Mu <= f.phiMn + 1e-9 ? '≥' : '<'} Mu = ${nf(f.Mu, 2)} t·m`, f.dc > 1 ? 'bad' : 'hl']])
+      + hint(`La fila resaltada es el diámetro elegido: el que da una separación cómoda entre 10 y 25 cm. La separación no pasa de 30 cm (E.060 15.4, máximo 3h o 40 cm). El número de varillas cuenta 7.5 cm de recubrimiento a cada lado y no deja pasar la separación.`), { ref: 'E.060 15.4 y 10.5.4' }); };
+  h += flexCard(Z.fX, 'X', 4) + flexCard(Z.fY, 'Y', 5);
+  /* 6. cortante */
+  const shR = (c, dir) => { const X = dir === 'X', Wn = X ? 'L' : 'B'; return [[`Cortante a d de la cara · dirección ${dir}`, c.m > Z.d ? `Vu = σu·(m − d)·${Wn} = ${nf(Z.su, 2)} × (${nf(c.m, 2)} − ${nf(Z.d, 2)}) × ${nf(c.B, 2)}` : 'm ≤ d: la sección crítica cae fuera de la zapata', `${nf(c.Vu, 2)} t`], [`Resistencia · dirección ${dir}`, `φVc = 0.85·0.53·√f′c·${Wn}·d = 0.85 × 0.53 × √${fc} × ${nf(c.B * 100, 0)} × ${nf(Z.dc, 0)} / 1000`, `${nf(c.phiVn, 2)} t → D/C = ${nf(c.Vu / c.phiVn, 2)}`, c.Vu > c.phiVn + 1e-9 ? 'bad' : '']]; };
+  h += card(T(6, 'Cortante por flexión'), fig(zmFigCant(Z, 'X', 'corte'), 'Dirección X: la parte del volado más allá de d empuja hacia arriba y corta la zapata en la sección crítica.') + (Math.abs(I.Bx - I.By) > 1e-6 || Math.abs(I.bx - I.by) > 1e-6 ? fig(zmFigCant(Z, 'Y', 'corte'), 'Dirección Y.') : '')
+    + calc([...shR(Z.cX, 'X'), ...shR(Z.cY, 'Y')]) + hint('La zapata no lleva estribos: el concreto solo resiste el cortante. Si no alcanza, se aumenta el peralte h.'), { ref: 'E.060 11.3 y 11.1.3.1' });
+  /* 7. punzonamiento */
+  const p = Z.pun;
+  h += card(T(7, 'Punzonamiento'), fig(zmFigPunch(Z), 'La columna tiende a perforar la zapata. Toda la presión fuera del perímetro crítico (en naranja) la debe resistir el concreto en ese perímetro.')
+    + calc([['Perímetro crítico a d/2 de las caras', `b0 = 2·(b1 + d) + 2·(b2 + d) = 2 × (${nf(I.bx, 2)} + ${nf(Z.d, 2)}) + 2 × (${nf(I.by, 2)} + ${nf(Z.d, 2)})`, `${nf(p.b0 / 100, 2)} m`],
+      ['Área dentro del perímetro', `A0 = (b1 + d)·(b2 + d) = ${nf(I.bx + Z.d, 2)} × ${nf(I.by + Z.d, 2)}`, `${nf(p.A0, 3)} m²`],
+      ['Cortante de punzonamiento', `Vu = σu·(B·L − A0) = ${nf(Z.su, 2)} × (${nf(Z.A, 2)} − ${nf(p.A0, 3)})`, `${nf(p.Vu, 1)} t`],
+      ['Esfuerzo actuante', `vu = Vu / (b0·d) = ${nf(p.Vu * 1000, 0)} / (${nf(p.b0, 0)} × ${nf(Z.dc, 0)})`, `${nf(p.vu, 2)} kg/cm²`],
+      ['Resistencia (a)', `vc1 = 0.53·(1 + 2/βc)·√f′c con βc = ${nf(p.bc, 2)}`, `${nf(p.v1, 2)} kg/cm²`],
+      ['Resistencia (b)', `vc2 = 0.27·(αs·d/b0 + 2)·√f′c con αs = ${p.as}`, `${nf(p.v2, 2)} kg/cm²`],
+      ['Resistencia (c)', 'vc3 = 1.06·√f′c', `${nf(p.v3, 2)} kg/cm²`],
+      ['Resistencia de diseño', `φvc = 0.85 × mín(vc1 ; vc2 ; vc3) = 0.85 × ${nf(p.vc, 2)}`, `${nf(p.phivc, 2)} kg/cm²`],
+      ['Comprobación', `vu = ${nf(p.vu, 2)} ${le(p.vu, p.phivc)} φvc = ${nf(p.phivc, 2)} kg/cm²`, `D/C = ${nf(p.vu / p.phivc, 2)}`, p.vu > p.phivc + 1e-9 ? 'bad' : 'hl']])
+    + hint('βc es el lado mayor de la columna entre el menor. αs vale 40 en columnas interiores, 30 en las de borde y 20 en las de esquina.'), { ref: 'E.060 11.12.2.1' });
+  /* 8. aplastamiento */
+  const b = Z.bear;
+  h += card(T(8, 'Aplastamiento en la unión columna–zapata'), fig(zmFigBear(Z), 'El concreto de la zapata que rodea al área cargada A1 la confina: su resistencia se multiplica por √(A2/A1), hasta 2. En la base de la columna no hay ese aumento.')
+    + calc([['Carga axial última mayor', `Pu con ${b.gov}`, `${nf(b.Pu, 1)} t`],
+      ['Área cargada (columna)', `A1 = b1·b2 = ${nf(I.bx * 100, 0)} × ${nf(I.by * 100, 0)}`, `${nf(b.A1, 0)} cm²`],
+      ['Área de apoyo en la zapata', 'A2: base del tronco de pirámide de pendiente 1:2 que cabe en la zapata', `${nf(b.A2 / 1e4, 2)} m²`],
+      ['Factor de confinamiento', `√(A2/A1) = ${nf(b.kr, 2)}, máximo 2`, nf(b.k, 2)],
+      ['Resistencia en la base de la columna', `φBn = 0.70·0.85·f′c·A1 = 0.70 × 0.85 × ${fc} × ${nf(b.A1, 0)} / 1000`, `${nf(b.Bc, 1)} t → D/C = ${nf(b.dcC, 2)}`, b.dcC > 1 ? 'warn' : ''],
+      ['Resistencia en la zapata', `φBn = 0.70·0.85·f′c·A1·√(A2/A1) = ${nf(b.Bc, 1)} × ${nf(b.k, 2)}`, `${nf(b.Bz, 1)} t → D/C = ${nf(b.dcZ, 2)}`, b.dcZ > 1 ? 'bad' : ''],
+      b.AsT > 0 ? ['Exceso que toman las barras de la columna', `As = (Pu − φBn) / (0.70·fy) = (${nf(b.Pu, 1)} − ${nf(b.Bc, 1)}) × 1000 / (0.70 × ${fy})`, `${nf(b.AsT, 2)} cm²${b.Ast ? ` ${le(b.AsT, b.Ast)} ${nf(b.Ast, 2)} cm² de la columna` : ''}`, b.okBars ? '' : 'bad'] : null,
+      ['Barras de arranque mínimas', `As,mín = 0.005·A1 = 0.005 × ${nf(b.A1, 0)}`, `${nf(b.Amin, 2)} cm²${b.Ast ? ` (la columna baja con ${nf(b.Ast, 2)} cm²)` : ''}`]])
+    + hint(b.AsT > 0 ? 'La carga supera la resistencia del concreto de la columna en su base: la diferencia la toman las barras de la columna, que bajan hasta la malla de la zapata.' : 'El concreto resiste la carga de la columna sin ayuda de las barras; aun así, las barras de la columna bajan hasta la zapata como arranque.'), { ref: 'E.060 10.17 y 15.8' });
+  /* 9. anclaje */
+  const a = Z.anc;
+  h += card(T(9, 'Anclaje de las barras de la columna'), fig(zmFigAnc(Z), 'Las barras de la columna bajan hasta la malla inferior y terminan en un gancho de 90° apoyado sobre ella. En compresión el gancho no cuenta: la longitud recta debe alcanzar ldc.')
+    + calc([['Diámetro de las barras de la columna', `ø ${a.dia}`, `db = ${nf(a.db, 2)} cm`],
+      ['Longitud en compresión (1)', `0.075·db·fy / √f′c = 0.075 × ${nf(a.db, 2)} × ${fy} / √${fc}`, `${nf(a.l1, 1)} cm`],
+      ['Longitud en compresión (2)', `0.0044·db·fy = 0.0044 × ${nf(a.db, 2)} × ${fy}`, `${nf(a.l2, 1)} cm`],
+      ['Longitud mínima (3)', 'ldc ≥ 20 cm', '20.0 cm'],
+      ['Longitud necesaria', 'ldc = máx(1 ; 2 ; 3)', `${nf(a.ldc, 1)} cm`],
+      ['Longitud disponible', `d = h − 10 = ${nf(I.hz * 100, 0)} − 10`, `${nf(a.disp, 0)} cm → D/C = ${nf(a.dc, 2)}`, a.dc > 1 ? 'bad' : 'hl'],
+      ['Peralte mínimo de la zapata por anclaje', 'h mín = ldc + 10 cm', `${nf(a.ldc + 10, 1)} cm`]]), { ref: 'E.060 12.3' });
+  /* 10. resumen */
+  const bad = Z.chk.filter(c => c.dc > 1 + 1e-9), w = Z.chk.reduce((x, c) => (c.dc > x.dc ? c : x));
+  h += card(T(10, 'Resumen de verificaciones'), `<p class="lead">${bad.length ? `La zapata ${id} no cumple ${bad.length === 1 ? 'una verificación' : bad.length + ' verificaciones'}: ${bad.map(c => esc(lc(c.t))).join('; ')}.` : `La zapata ${id} cumple todas las verificaciones. La más exigida es ${esc(lc(w.t))}, con D/C = ${nf(w.dc, 2)}.`}</p>`
+    + tbl(['Verificación', 'Demanda', 'Capacidad', 'D/C', 'Estado', 'Norma'], Z.chk.map(c => ({ c: [esc(c.t), `${nf(c.dem, c.u === 't/m²' || c.u === 'cm²' ? 2 : 1)} ${c.u}`, `${nf(c.cap, c.u === 't/m²' || c.u === 'cm²' ? 2 : 1)} ${c.u}`, util(c.dc), pill(c.dc <= 1 + 1e-9 ? 'ok' : 'bad'), esc(c.ref)], cls: c.dc > 1 + 1e-9 ? 'bad' : '' })), 'num')
+    + hint('D/C es la demanda entre la capacidad: la zapata cumple si todas valen 1.00 o menos.'), { ref: 'E.050 · E.060' });
+  /* 11. esquema final */
+  h += card(T(11, 'Esquema final de la zapata'), fig(zmFigFinal(Z, o), 'Refuerzo final. Las barras paralelas a X van abajo; las paralelas a Y, encima de ellas.')
+    + kv([['Zapata B × L × h', `${nf(I.Bx, 2)} × ${nf(I.By, 2)} × ${nf(I.hz, 2)} m`], ['Acero inferior paralelo a X', `${Z.fX.n} ø ${Z.fX.dia} @ ${fmtS(Z.fX.s)} m`, 'capa inferior'], ['Acero inferior paralelo a Y', `${Z.fY.n} ø ${Z.fY.dia} @ ${fmtS(Z.fY.s)} m`, 'sobre la anterior'], ['Concreto · acero', `f′c = ${fc} kg/cm² · fy = ${fy} kg/cm²`], ['Recubrimiento · solado', '7.5 cm · 10 cm de concreto pobre']]), { ref: 'E.060 Cap. 15' });
+  return `<div class="zapm">${h}</div>`;
+}
+
 /* Zapata de placa: elevación a lo largo de la placa con el bloque de presiones de Meyerhof, y corte transversal */
 function drawWallFooting(w, R) {
   const W = 800, df = w.df, lw = w.v.L, t = w.v.t, ss = Math.min(410 / w.Lz, 150 / (df + 0.3)), cx = 270, yg = 100, yb = yg + df * ss, yt = yb - w.hz * ss, fw = w.Lz * ss, ww = lw * ss, xa = cx - fw / 2 - 34, xb = cx + fw / 2 + 34; let g = '';
@@ -3544,6 +3857,8 @@ function checksCA(R, Dg) {
   }
   if (on('zap')) {
     const F = Dg.foots, WF = Dg.wfoots || [], T = Dg.ties, fb = F.filter(f => !f.ok);
+    { const zp = F.filter(f => f.zc && !f.edge && !f.comb); if (zp.length) { const zb = zp.filter(f => !f.zc.bear.ok || f.zc.anc.dc > 1 + 1e-9), zw = zp.reduce((x, f) => (f.zc.bear.Pu / f.zc.bear.Bc > x.zc.bear.Pu / x.zc.bear.Bc ? f : x)), B_ = zw.zc.bear;
+      add('E.060', 'Zapatas: aplastamiento y anclaje de columnas', zb.length ? `${zb.slice(0, 4).map(f => f.id).join(', ')}${zb.length > 4 ? '…' : ''}: ${!zb[0].zc.bear.ok ? 'la carga de la columna supera la resistencia al aplastamiento: aumente la sección de la columna o su acero' : 'el peralte no alcanza para anclar las barras de la columna: aumente h'}` : `la más exigida es ${zw.id}: Pu = ${nf(B_.Pu, 1)} t frente a φBn = ${nf(B_.Bc, 1)} t en la base de la columna${B_.AsT > 0 ? ` (el exceso, ${nf(B_.AsT, 1)} cm², lo toman sus barras)` : ''} y ${nf(B_.Bz, 1)} t en la zapata`, zb.length ? 'bad' : 'ok', '10.17 · 12.3 · 15.8'); } }
     if (F.length) add('E.050 / E.060', 'Zapatas: presiones y cortantes', fb.length ? `${fb.length} de ${F.length} no cumplen (p. ej. ${fb[0].id})` : `${F.length} zapatas cumplen`, fb.length ? 'bad' : 'ok', 'Cap. 15');
     if (T && T.n) {
       const lv = F.filter(f => f.levanta), la = F.filter(f => f.lastre);
@@ -3749,7 +4064,7 @@ function adviseALB(R, C) {
 /* ===== Interfaz: estado, formularios y eventos ===== */
 const KEY = 'zumatic-estructuras-v1';
 const ST = { sug: { rows: [], n: 0 }, v3: { az: 45, el: 30, spin: false, res: 'mod', rsel: 'def', caso: 'SX', play: !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches), amp: 1, t: Math.PI / 2 }, P: null, tab: 'proyecto', sub: 'vigas', R: null, Dg: null, checks: [], err: null, railOpen: false,
-  sel: { fr: 'X1', caso: 'ENV', diag: 'M', labels: true, bk: 0, ba: 0, ci: 1, cj: 1, ck: 0, wall: 0, wf: 0, fi: 1, fj: 1, muro: null, piso: 0 } };
+  sel: { fr: 'X1', caso: 'ENV', diag: 'M', labels: true, bk: 0, ba: 0, ci: 1, cj: 1, ck: 0, wall: 0, wf: 0, fi: 1, fj: 1, zm: 1, muro: null, piso: 0 } };
 const TABS = { CA: [['proyecto', 'Proyecto'], ['estructura', 'Estructura'], ['cargas', 'Cargas'], ['sismo', 'Sismo'], ['analisis', 'Análisis'], ['porticos', 'Pórticos'], ['diseno', 'Diseño'], ['planos', 'Planos'], ['metrado', 'Metrado y costo'], ['memoria', 'Memoria']],
   ALB: [['proyecto', 'Proyecto'], ['estructura', 'Muros'], ['cargas', 'Cargas'], ['sismo', 'Sismo'], ['analisis', 'Verificación'], ['diseno', 'Confinamientos'], ['planos', 'Planos'], ['memoria', 'Memoria']] };
 const $ = id => document.getElementById(id);
@@ -3899,7 +4214,7 @@ function applyField(el) {
   setP(ST.P, path, v); return true;
 }
 const ACT = {
-  tab: d => goTab(d.tab),
+  tab: d => { if (d.sub) ST.sub = d.sub; goTab(d.tab); },
   sistema: d => { if (ST.P.sistema === d.v) return; ST.P.sistema = d.v; ST.P.sismo.sisX = ST.P.sismo.sisX || 'dual'; recalc(); goTab(TABS[d.v].some(x => x[0] === ST.tab) ? ST.tab : 'estructura'); },
   sub: d => { ST.sub = d.v; renderOut(); },
   alc: d => { const a = ST.P.alc, k = d.v; if (k === 'conZap') a.zap = true; else if (k === 'sinZap') a.zap = false; else if (k in a) a[k] = !a[k]; recalc(); renderAll(); toast(k === 'conZap' ? 'Cimentación incluida: zapatas' + (a.vcim ? ' y vigas de cimentación' : '') : k === 'sinZap' ? 'Sin cimentación: el modelo queda con la base empotrada' : `${(ALC.find(q => q[0] === k) || [0, k])[1]}: ${a[k] ? 'se diseña y se dibuja' : 'fuera del alcance'}`); },
@@ -4521,7 +4836,9 @@ const DSUB = {
     const F = Dg.foots, WF = Dg.wfoots || [], T = Dg.ties, fd = F.find(f => f.i === s.fi && f.j === s.fj) || F[0], wk = Math.max(0, Math.min(s.wf || 0, WF.length - 1)), wf = WF[wk];
     if (!fd && !wf) return card('Cimentación', '<p>No hay columnas ni placas que cimentar.</p>');
     let h = card('Planta de cimentación', fig(drawPlan(R, { foots: F, wfoots: WF, ties: T, selW: wk, sel: fd ? { i: fd.i, j: fd.j } : null, tall: !!(R.lot && R.lot.def), label: 'Planta de cimentación' }), `Zapatas${T ? ' y vigas de cimentación' : ''} a escala. Toque una zapata para ver su diseño.`), { ref: 'E.050 · E.060 Cap. 15' });
-    if (fd) h += card(`Zapata ${fd.id} · ${nf(fd.Bx, 2)} × ${nf(fd.By, 2)} × ${nf(fd.hz, 2)} m`, fig(drawFooting(fd, R), '') + kv([['Cargas de servicio CM · CV', `${nf(fd.PD, 1)} · ${nf(fd.PL, 1)} t`], ['Axial sísmico SX · SY', `±${nf(fd.PSx, 1)} · ±${nf(fd.PSy, 1)} t`, 'E.030 Art. 29: ×0.8'], ['Momentos de la base de la columna', fd.tie && fd.tie.d1 && fd.tie.d2 ? 'los toman las vigas de cimentación: la zapata trabaja con carga centrada' : fd.tie && (fd.tie.d1 || fd.tie.d2) ? 'en una dirección los toma la viga de cimentación; en la otra, la zapata' : 'los toma la zapata, con la presión de Meyerhof (B − 2e)'], fd.lastre ? ['Carga mínima CM − 0.8·S', `${nf(fd.Pmin, 1)} t de tracción: la zapata se amplió para equilibrarla con su peso y el del relleno`] : null, ['Presión por gravedad', `${nf(fd.q1, 1)} ≤ ${nf(fd.qn, 1)} t/m² (neta)`, 'E.050'], ['Presión con sismo', `${nf(fd.q2, 1)} ≤ ${nf(fd.qns, 1)} t/m² (1.3·qadm)`, 'E.060 15.2.4'], ['Presión última de diseño', `${nf(fd.su, 1)} t/m² · ${esc(fd.gov)}`], ['Punzonamiento', `Vu = ${nf(fd.pun.Vu, 1)} ≤ φVc = ${nf(fd.pun.phiVn, 1)} t`, '11.12.2.1'], ['Corte por flexión en X · Y', `${nf(fd.cx.Vu, 1)} ≤ ${nf(fd.cx.phiVn, 1)} · ${nf(fd.cy.Vu, 1)} ≤ ${nf(fd.cy.phiVn, 1)} t`, '11.3'], ['Acero paralelo a X', `${fd.fxx.txt} (Mu = ${nf(fd.fxx.Mu, 1)} t·m, As = ${nf(fd.fxx.req, 1)} cm²)`, '15.4'], ['Acero paralelo a Y', `${fd.fyy.txt} (Mu = ${nf(fd.fyy.Mu, 1)} t·m, As = ${nf(fd.fyy.req, 1)} cm²)`, '15.4'], ['Anclaje de las barras de la columna', `d = ${nf(fd.d * 100, 0)} cm ≥ ldc = ${nf(fd.ldc, 0)} cm`, '12.3']]))
+    const zPlain = fd && fd.zc && !fd.edge && !fd.comb, zStep = zPlain && (ST.inMemo || s.zm !== 0);
+    if (fd) h += card(`Zapata ${fd.id} · ${nf(fd.Bx, 2)} × ${nf(fd.By, 2)} × ${nf(fd.hz, 2)} m`, (zPlain && !ST.inMemo ? `<div class="zmv"><span>Vista</span>${seg('zm', [[1, 'Memoria paso a paso'], [0, 'Solo resumen']], s.zm === 0 ? 0 : 1, true)}</div>` : '') + fig(drawFooting(fd, R), '') + kv([['Cargas de servicio CM · CV', `${nf(fd.PD, 1)} · ${nf(fd.PL, 1)} t`], ['Axial sísmico SX · SY', `±${nf(fd.PSx, 1)} · ±${nf(fd.PSy, 1)} t`, 'E.030 Art. 29: ×0.8'], ['Momentos de la base de la columna', fd.tie && fd.tie.d1 && fd.tie.d2 ? 'los toman las vigas de cimentación: la zapata trabaja con carga centrada' : fd.tie && (fd.tie.d1 || fd.tie.d2) ? 'en una dirección los toma la viga de cimentación; en la otra, la zapata' : 'los toma la zapata, con la presión de Meyerhof (B − 2e)'], fd.lastre ? ['Carga mínima CM − 0.8·S', `${nf(fd.Pmin, 1)} t de tracción: la zapata se amplió para equilibrarla con su peso y el del relleno`] : null, ['Presión por gravedad', `${nf(fd.q1, 1)} ≤ ${nf(fd.qn, 1)} t/m² (neta)`, 'E.050'], ['Presión con sismo', `${nf(fd.q2, 1)} ≤ ${nf(fd.qns, 1)} t/m² (1.3·qadm)`, 'E.060 15.2.4'], ['Presión última de diseño', `${nf(fd.su, 1)} t/m² · ${esc(fd.gov)}`], ['Punzonamiento', `Vu = ${nf(fd.pun.Vu, 1)} ≤ φVc = ${nf(fd.pun.phiVn, 1)} t`, '11.12.2.1'], ['Corte por flexión en X · Y', `${nf(fd.cx.Vu, 1)} ≤ ${nf(fd.cx.phiVn, 1)} · ${nf(fd.cy.Vu, 1)} ≤ ${nf(fd.cy.phiVn, 1)} t`, '11.3'], ['Acero paralelo a X', `${fd.fxx.txt} (Mu = ${nf(fd.fxx.Mu, 1)} t·m, As = ${nf(fd.fxx.req, 1)} cm²)`, '15.4'], ['Acero paralelo a Y', `${fd.fyy.txt} (Mu = ${nf(fd.fyy.Mu, 1)} t·m, As = ${nf(fd.fyy.req, 1)} cm²)`, '15.4'], ['Anclaje de las barras de la columna', `d = ${nf(fd.d * 100, 0)} cm ≥ ldc = ${nf(fd.ldc, 0)} cm`, '12.3'], zPlain ? ['Aplastamiento columna · zapata', `Pu = ${nf(fd.bear.Pu, 1)} t · φBn = ${nf(fd.bear.Bc, 1)} · ${nf(fd.bear.Bz, 1)} t${fd.bear.AsT > 0 ? ` (el exceso, ${nf(fd.bear.AsT, 1)} cm², lo toman las barras de la columna)` : ''}`, '10.17'] : null]))
+      + (zStep ? zapMemo(fd.zc, { id: fd.id, tie: fd.tie, lastre: fd.lastre, levanta: fd.levanta, exc: fd.exc }) : '')
       + card('Cuadro de zapatas', tbl(['Zapata', 'B × L × h (m)', 'P servicio (t)', 'q gravedad / q neta', 'q sismo / 1.3·q', 'Punzonamiento D/C', 'Acero ∥ X', 'Acero ∥ Y'].concat(F.some(f => f.comb) ? ['Acero superior'] : []), F.map(f => ({ c: [f.id, `${nf(f.Bx, 2)} × ${nf(f.By, 2)} × ${nf(f.hz, 2)}`, nf(f.Ps, 1), util(f.q1 / f.qn), util(f.q2 / f.qns), util(f.pun.Vu / f.pun.phiVn), f.fxx.txt, f.fyy.txt].concat(F.some(g => g.comb) ? [f.comb ? f.comb.top.txt : '—'] : []), cls: f === fd ? 'hl' : '', attr: ` data-act="selfoot" data-i="${f.i}" data-j="${f.j}"` })), 'num pickrows'));
     if (fd && fd.edge && fd.edge.corner) { const E = fd.edge, ld_ = { izq: 'izquierdo', der: 'derecho', fre: 'del frente', fon: 'del fondo' }; h += card('Zapata de esquina con dos linderos: cómo se diseñó', kv([['Linderos', `${ld_[E.side]} y ${ld_[E.side2]} · del eje de la columna a cada lindero: ${nf(E.c, 2)} y ${nf(E.c2, 2)} m`], ['Medidas', `${nf(E.T, 2)} × ${nf(E.T, 2)} m, con dos bordes en los linderos`], ['Excentricidades', `e₁ = ${nf(E.e, 2)} m en X · e₂ = ${nf(E.e2, 2)} m en Y`], ['Vigas de conexión', `${esc(E.tie)} (${nf(E.L, 2)} m) y ${esc(E.tie2)} (${nf(E.L2, 2)} m)`], ['Reacción del terreno', `P / (1 − e₁/L₁ − e₂/L₂) = ${nf(E.Ps * E.k, 1)} t en servicio (${nf((E.k - 1) * 100, 0)} % más que la carga de la columna)`, 'equilibrio con las dos vigas'], ['Presión por gravedad · con sismo', `${nf(fd.q1, 1)} ≤ ${nf(fd.qn, 1)} · ${nf(fd.q2, 1)} ≤ ${nf(fd.qns, 1)} t/m²`, 'E.050'], ['Momento y cortante de cada viga', `${nf(E.M, 1)} t·m y ${nf(E.V, 1)} t · ${nf(E.M2, 1)} t·m y ${nf(E.V2, 1)} t`, 'se suman a su diseño'], ['Acero paralelo a X · a Y', `${fd.fxx.txt} · ${fd.fyy.txt}`], ['Punzonamiento (2 lados) · corte (D/C)', `${nf(fd.pun.Vu / fd.pun.phiVn, 2)} · ${nf(Math.max(fd.cx.Vu / fd.cx.phiVn, fd.cy.Vu / fd.cy.phiVn), 2)}`, 'E.060 11.12 y 11.3']]) + '<p class="hint">La columna está en la esquina del lote: la zapata no puede salir por ninguno de los dos lados, queda excéntrica en las dos direcciones y cada viga de conexión equilibra el momento de su dirección apoyándose en la columna vecina. No se descuenta el alivio de carga en las zapatas vecinas (queda del lado seguro).</p>', { ref: 'E.060 Cap. 15' }); }
     else if (fd && fd.edge) { const E = fd.edge, lado = { izq: 'izquierdo', der: 'derecho', fre: 'del frente', fon: 'del fondo' }[E.side]; h += card('Zapata de lindero: cómo se diseñó', kv([['Lindero', `${lado} · del eje de la columna al lindero: ${nf(E.c, 2)} m`], ['Medidas', `${nf(E.T, 2)} m hacia adentro × ${nf(E.S, 2)} m a lo largo del lindero`, 'largo ≤ 2 veces el ancho'], ['Excentricidad', `e = T/2 − ${nf(E.c, 2)} = ${nf(E.e, 2)} m`], ['Viga de conexión', `${E.tie} · ${nf(E.L, 2)} m entre columnas`], ['Reacción del terreno', `P·L/(L − e) = ${nf(E.Ps * E.k, 1)} t en servicio (${nf((E.k - 1) * 100, 0)} % más que la carga de la columna)`], ['Presión por gravedad · con sismo', `${nf(fd.q1, 1)} ≤ ${nf(fd.qn, 1)} · ${nf(fd.q2, 1)} ≤ ${nf(fd.qns, 1)} t/m²`, 'E.050'], ['Momento y cortante que toma la viga', `M = Pu·e = ${nf(E.M, 1)} t·m · V = ${nf(E.V, 1)} t`, 'se suman a su diseño'], ['Acero paralelo a X · a Y', `${fd.fxx.txt} · ${fd.fyy.txt}`], ['Punzonamiento (3 lados) · corte (D/C)', `${nf(fd.pun.Vu / fd.pun.phiVn, 2)} · ${nf(Math.max(fd.cx.Vu / fd.cx.phiVn, fd.cy.Vu / fd.cy.phiVn), 2)}`, 'E.060 11.12 y 11.3']]) + '<p class="hint">La zapata no cruza el lindero: queda excéntrica respecto a la columna y la viga de conexión equilibra ese momento apoyándose en la columna interior. No se descuenta el alivio de carga en la zapata interior (queda del lado seguro).</p>', { ref: 'E.060 Cap. 15' }); }
@@ -4796,7 +5113,7 @@ function memoriaHTML_() {
   /* glosario y resumen inicial */
   const GLOS = [['Z, U, S', 'Factores de zona, de uso y de suelo', 'E.030: definen la aceleración del terreno para el diseño'], ['C', 'Factor de amplificación sísmica', 'Depende del periodo T del edificio; vale 2.5 en la meseta del espectro'], ['R', 'Coeficiente de reducción', 'Reduce las fuerzas según el sistema estructural y sus irregularidades'], ['T', 'Periodo fundamental (s)', 'Tiempo de una oscilación completa del edificio'], ['P', 'Peso sísmico (t)', 'Carga muerta más la fracción de carga viva de la E.030'], ['V', 'Cortante en la base (t)', 'Fuerza horizontal total del sismo: V = Z·U·C·S·P / R'],
     ['Deriva', 'Desplazamiento relativo de un entrepiso entre su altura (‰)', 'Límite: 7 ‰ en concreto armado y 5 ‰ en albañilería'], ['CM, CV, CS', 'Carga muerta, carga viva y carga de sismo', 'Se combinan con los factores de la E.060 (9.2)'], ['Mu, Vu, Pu', 'Momento, cortante y carga axial últimos', 'Demandas ya amplificadas por las combinaciones'], ['φMn, φVn, φPn', 'Resistencias de diseño', 'Capacidad nominal multiplicada por el factor de reducción φ'], ['D/C', 'Demanda entre capacidad', 'Cumple si es menor o igual que 1.00'],
-    ['f′c, fy', 'Resistencia del concreto y fluencia del acero (kg/cm²)', 'Materiales del proyecto'], ['ρ', 'Cuantía de acero', 'Área de acero entre el área de concreto'], ['qadm', 'Presión admisible del suelo (kg/cm²)', 'Del estudio de mecánica de suelos (E.050)'], ['Df', 'Profundidad de cimentación (m)', 'Del nivel del piso al fondo de la zapata']];
+    ['f′c, fy', 'Resistencia del concreto y fluencia del acero (kg/cm²)', 'Materiales del proyecto'], ['ρ', 'Cuantía de acero', 'Área de acero entre el área de concreto'], ['qadm', 'Presión admisible del suelo (kg/cm²)', 'Del estudio de mecánica de suelos (E.050)'], ['Df', 'Profundidad de cimentación (m)', 'Del nivel del piso al fondo de la zapata'], ['qn', 'Presión neta admisible (t/m²)', 'qadm menos el peso del relleno y la sobrecarga sobre la zapata'], ['B′ × L′', 'Área efectiva de Meyerhof (m²)', 'Área en la que se reparte uniforme una carga excéntrica: B − 2e por L − 2e'], ['σu', 'Presión última del suelo (t/m²)', 'Con las cargas de la columna amplificadas; con ella se diseña la zapata'], ['b0', 'Perímetro crítico de punzonamiento', 'A d/2 de las caras de la columna'], ['A1, A2', 'Áreas para el aplastamiento', 'A1: la columna; A2: la base del tronco de pirámide 1:2 dentro de la zapata'], ['ldc', 'Longitud de anclaje en compresión (cm)', 'De las barras de la columna dentro de la zapata']];
   body += sec(secs.length + 1, 'Símbolos y términos', tbl(['Símbolo', 'Significado', 'Para qué sirve'], GLOS.map(q => [`<b>${q[0]}</b>`, q[1], q[2]])));
   const nb = ST.checks.filter(c => c.st === 'bad'), nw = ST.checks.filter(c => c.st === 'warn'), nok = ST.checks.filter(c => c.st === 'ok').length, vered = nb.length ? `El proyecto tiene ${nb.length} verificación${nb.length > 1 ? 'es' : ''} que no cumple${nb.length > 1 ? 'n' : ''} (${nb.slice(0, 3).map(c => esc(c.t)).join('; ')}${nb.length > 3 ? '…' : ''}): debe corregirse antes de usar estos resultados.` : nw.length ? `La estructura cumple las verificaciones de las normas, con ${nw.length} advertencia${nw.length > 1 ? 's' : ''} que conviene revisar (${nw.slice(0, 2).map(c => esc(c.t)).join('; ')}).` : 'La estructura cumple todas las verificaciones de las normas aplicadas.';
   const tl = ca ? tile('Edificación', `${R.n} piso${R.n > 1 ? 's' : ''}`, '', `${nf(R.hn, 2)} m de altura · ${nf(R.levels.reduce((a, l) => a + l.A, 0), 0)} m² techados`) + tile('Sistema X · Y', `${esc(R.D.X.sis.n.split(' ')[0])} · ${esc(R.D.Y.sis.n.split(' ')[0])}`, '', `R = ${nf(R.D.X.R, 2)} · ${nf(R.D.Y.R, 2)}`) + tile('Periodos Tx · Ty', `${nf(R.D.X.Tmodal, 2)} · ${nf(R.D.Y.Tmodal, 2)}`, 's', 'análisis modal') + tile('Peso sísmico', nf(R.Ptot, 0), 't', '') + tile('Cortante en la base X · Y', `${nf(R.D.X.stories[0].V, 0)} · ${nf(R.D.Y.stories[0].V, 0)}`, 't', 'de diseño') + tile('Deriva máxima X · Y', `${nf(R.D.X.driftMax * 1000, 1)} · ${nf(R.D.Y.driftMax * 1000, 1)}`, '‰', `límite ${nf(driftLim(R, 'X') * 1000, 0)} ‰`)
@@ -5476,7 +5793,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '5.4', dlg: null, del: null, dp: null, sw: false,
+  ver: '5.5', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -5671,11 +5988,12 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['5.5', 'Memoria de zapatas paso a paso', [['Cada zapata aislada se calcula paso a paso, como en una hoja de cálculo: datos, presión sobre el suelo, presión última, flexión, cortante, punzonamiento, aplastamiento, anclaje, resumen y esquema final, con figuras a color.', 'diseno:zapatas'], ['Nueva verificación de aplastamiento en la unión columna–zapata (E.060 10.17) y anclaje con el mínimo de 20 cm.', 'diseno:zapatas'], ['El número de varillas de cada zapata respeta la separación indicada (antes podía faltar una).', 'planos'], ['La memoria en PDF y Word incluye el cálculo completo de la zapata seleccionada.', 'memoria']]],
   ['5.4', 'La aplicación se actualiza sola', [['Arriba, junto al nombre, se ve siempre el número de versión. Tóquelo para leer estas novedades.', ''], ['Cuando hay una versión nueva, la aplicación la instala y se recarga sola; también puede buscarla en Menú › Aplicación.', '']]],
   ['5.3', 'Gráficas, planos y memoria a color', [['Gráficas con título, explicación, valores y zona verde o roja en las derivas.', 'analisis'], ['Diagramas de pórticos en rojo y azul según el signo, con el máximo marcado.', 'porticos'], ['Espectro de diseño con sus tres tramos de color.', 'sismo'], ['Planos a color por capas sobre fondo claro, con cada zapata acotada desde su eje.', 'planos'], ['Memoria con resumen, color por parte, notas «Qué se hace» y glosario.', 'memoria']]],
   ['5.2', 'Terreno y fachada a plomo', [['Proyecto › Terreno: frente, fondo y retiros. Las zapatas quedan dentro del límite de propiedad.', 'proyecto'], ['Las columnas ya no sobresalen: fachada con una sola cara exterior.', 'estructura']]],
   ['5.1', 'Sótanos', [['Estructura › Sótanos: muro de sótano, columnas con su carga mayor y cimentación al fondo.', 'estructura']]]];
-DLG.nov = () => ['Novedades', `<div class="ab"><img src="${LOGO_EMB}" alt="" width="49" height="56"><div><strong>Versión ${APP.ver}</strong><span>${APP.remote ? `Hay una versión más nueva: ${APP.remote}` : 'Es la que tiene instalada'}</span></div></div>${APP.pwa ? '<p><button type="button" class="btn" data-act="updnow">Buscar una versión más nueva</button></p>' : ''}${NOVEDADES.map(([v, t, its]) => `<h4>Versión ${v} · ${t}</h4><ul class="nov">${its.map(([tx_, tab]) => `<li><span>${tx_}</span>${tab && TABS[ST.P.sistema].some(q => q[0] === tab) ? `<button type="button" class="btn sm" data-act="tab" data-tab="${tab}" data-close="1">Ver</button>` : ''}</li>`).join('')}</ul>`).join('')}`];
+DLG.nov = () => ['Novedades', `<div class="ab"><img src="${LOGO_EMB}" alt="" width="49" height="56"><div><strong>Versión ${APP.ver}</strong><span>${APP.remote ? `Hay una versión más nueva: ${APP.remote}` : 'Es la que tiene instalada'}</span></div></div>${APP.pwa ? '<p><button type="button" class="btn" data-act="updnow">Buscar una versión más nueva</button></p>' : ''}${NOVEDADES.map(([v, t, its]) => `<h4>Versión ${v} · ${t}</h4><ul class="nov">${its.map(([tx_, tab]) => { const [tb, sb] = String(tab || '').split(':'); return `<li><span>${tx_}</span>${tb && TABS[ST.P.sistema].some(q => q[0] === tb) ? `<button type="button" class="btn sm" data-act="tab" data-tab="${tb}"${sb ? ` data-sub="${sb}"` : ''} data-close="1">Ver</button>` : ''}</li>`; }).join('')}</ul>`).join('')}`];
 { const base = DLG.menu, mit = (act, ic, t, sub, x = '') => `<button type="button" class="mi" data-act="${act}"${x}><i>${ICO[ic]}</i><span><b>${t}</b><small>${sub}</small></span></button>`; DLG.menu = () => { const r = base(), extra = `<div class="mg">${ST.P.sistema === 'CA' ? mit('optcost', 'app', 'Optimizar secciones', 'Cumplir todo al menor costo', ' data-close="1"') : ''}${mit('revdocx', 'xls', 'Informe de revisión', 'Observaciones y dictamen, en Word', ' data-close="1"')}${mit('dlg', 'app', 'Proyecto nuevo con asistente', 'Responda unas preguntas y el programa arma el modelo', ' data-v="nuevo"') + mit('dlg', 'info', 'Novedades', `Qué cambió · versión ${APP.ver}`, ' data-v="nov"')}${mit('dlg', 'info', 'Guía de uso', 'Los pasos del cálculo, de principio a fin', ' data-v="guia"') + mit('dlg', 'info', 'Términos de uso', 'Alcance, responsabilidad y licencia', ' data-v="terminos"')}${LIC.on ? mit('dlg', 'app', 'Licencia', licOK() ? 'Activa en este equipo' : 'Versión de demostración: active su clave', ' data-v="lic"') : ''}</div>`; return [r[0], r[1] + extra]; }; }
 Object.assign(ACT, {
   licset: async () => { const k = ($('lic-k').value || '').replace(/\s+/g, ''), r = await licCheck(k); if (!r.ok) return toast(r.msg || 'Pegue la clave de licencia'); try { localStorage.setItem(LIC.KEY, k); } catch (e) { } LIC.st = r; licSync(); renderAll(); renderDlg(); toast('Licencia activada. Gracias, ' + r.n); },
