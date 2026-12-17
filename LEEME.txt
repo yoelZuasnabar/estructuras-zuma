@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.0
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.1
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,20 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.1
+- Cimentación con linderos (en uno, dos, tres o los cuatro lados). La viga de conexión de cada
+  zapata excéntrica se diseña aparte de las vigas de amarre: sección de menor área que cumple
+  (30 a 60 cm de ancho, hasta 1.50 m de peralte) y hasta dos capas de barras por cara, en dos
+  tipos como mucho. Antes todas las vigas compartían una sección con 4 barras como máximo, y
+  una sola zapata de placa en el lindero hacía que «Vigas de cimentación» no cumpliera.
+- Una zapata de placa en el lindero puede conectarse a otra placa (antes solo a una columna).
+- Diseño > Zapatas > Alternativas de cimentación: calcula la misma estructura con zapatas y
+  con platea y las muestra lado a lado: cuál cumple todo, qué observa la que no, qué lleva y
+  cuánto cuesta el casco con cada una. Un toque cambia el proyecto a la recomendada. Si ninguna
+  cumple (suelo blando sin espacio para crecer), lo dice y explica qué hace falta.
+- Tres ejemplos con linderos en Menú > Ejemplos (ahora son 20): edificio entre medianeras,
+  edificio con límite en los cuatro lados y hostal en un lote ocupado por completo.
 
 NOVEDADES DE LA VERSIÓN 6.0
 - Menú > Ejemplos: biblioteca de 17 casos completos, agrupados y con su estado. 14 cumplen todas
