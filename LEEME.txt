@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.2
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.3
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,18 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.3
+- Gráficas a color y didácticas: cada gráfica lleva su título y una línea que explica qué
+  muestra, los valores escritos sobre las barras y los puntos, y su leyenda. En las derivas
+  se ve la zona verde (cumple) y la roja (excede). El espectro distingue con color sus tres
+  tramos. Los diagramas de los pórticos van en rojo y azul según el signo, con el valor
+  máximo marcado.
+- Planos a color por capas siempre sobre fondo claro (se retiró el fondo negro). Cada zapata
+  se acota desde su eje y se agrega la medida exterior del edificio.
+- Memoria de cálculo: resumen del proyecto con sus resultados principales, contenido, un
+  color por cada parte, una nota «Qué se hace» y «Cómo leer los resultados» al inicio de cada
+  parte y un glosario de símbolos. El PDF y el Word salen igual.
 
 NOVEDADES DE LA VERSIÓN 5.2
 - Fachada a plomo: en cada lado del contorno, la cara exterior de las columnas, las vigas de
