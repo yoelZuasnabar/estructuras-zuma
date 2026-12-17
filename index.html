@@ -721,6 +721,13 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 /* v5.9 · vacíos de doble altura */
 .dw .vacz{fill:var(--surface);stroke:#64748b;stroke-width:1.1;stroke-dasharray:7 4}.dw .vacp{fill:none;stroke:#64748b;stroke-width:.9;stroke-dasharray:3 4}.dw .vacx{fill:none;stroke:#64748b;stroke-width:.8;stroke-dasharray:7 4}.dw .vact{fill:#475569;font-size:11px;font-weight:700;letter-spacing:.04em}
 
+/* v6.0 · biblioteca de ejemplos */
+.ejg{margin:16px 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.ejg:first-of-type{margin-top:8px}
+.eji{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 6px;min-height:54px;color:var(--ink);cursor:pointer;font:inherit}.eji:hover{border-color:var(--accent)}
+.eji span{min-width:0}.eji b{display:block;font-size:14px;line-height:1.25}.eji small{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:var(--muted)}
+.ejt{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}.ejt.ok{background:var(--good-bg);color:var(--good)}.ejt.irr{background:var(--warn-bg);color:var(--warn)}.ejt.no{background:var(--bad-bg);color:var(--bad)}
+@media (max-width:520px){.eji{flex-direction:column;align-items:flex-start;gap:6px}}
+
 </style>
 </head>
 <body>
@@ -738,7 +745,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.9 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v6.0 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -927,7 +934,8 @@ function exampleEsquina() { const P = defaultProject(); P.sistema = 'CA';
   P.placas = [{ nudo: 'N3', ang: 90, L: 2.5, t: 25, desde: 1, hasta: 99 }, { nudo: 'N9', ang: 90, L: 2.5, t: 25, desde: 1, hasta: 99 }, { nudo: 'N13', ang: 0, L: 1.25, t: 25, desde: 1, hasta: 99 }, { nudo: 'N14', ang: 0, L: 1.25, t: 25, desde: 1, hasta: 99 }];
   Object.assign(P.cargas, { uso: 'Viviendas', cv: 200, cvt: 200, acab: 100, acabT: 100, tab: 250, perim: 650, parapeto: 285 });   // tabiquería 150 + muros de fachada sobre los volados ≈ 100 kg/m²; azotea con terrazas y parrilla
   P.cargasEsp = [{ n: 'Piscina (agua 1.20 m y vaso)', piso: 5, x0: 0.20, y0: 5.95, x1: 2.60, y1: 8.30, cm: 2200, cv: 0 }, { n: 'Casetón de escalera y lavandería', piso: 5, x0: 0.20, y0: 9.35, x1: 5.75, y1: 13.375, cm: 1000, cv: 100 }];
-  Object.assign(P.sismo, { zona: 2, perfil: 'S2', cat: 'C', sisX: 'dual', sisY: 'muros', metodo: 'modal' }); Object.assign(P.suelo, { qadm: 2.0, df: 1.5 }); Object.assign(P.suelo.lind, { izq: true, der: false, fre: false, fon: true });   // vecinos a la izquierda y al fondo; calles al frente y al costado derecho
+  Object.assign(P.sismo, { zona: 2, perfil: 'S1', cat: 'C', sisX: 'dual', sisY: 'muros', metodo: 'modal' }); Object.assign(P.suelo, { qadm: 3.0, df: 1.5, tipoCim: 'platea' }); P.suelo.platea = { h: 0, vol: 0 };   // v6.0: edificio esbelto en lote angosto: con suelo S2 una esquina de la platea se levanta y con zapatas la placa del lindero no tiene viga de conexión; se supone suelo rígido (S1, 3 kg/cm²) y platea en todo el lote
+   Object.assign(P.suelo.lind, { izq: true, der: false, fre: false, fon: true });   // vecinos a la izquierda y al fondo; calles al frente y al costado derecho
   Object.assign(P.esc, { on: true, ancho: 1.0, paso: 25, cp: 17.5, desc: 1.0, t: 17, apoyo: 'ss' });
   return P; }
 /* v5.9 · Vivienda de 3 pisos con sala a doble altura, según los planos de arquitectura del usuario: lote de 11.00 × 16.00 m y edificio de 11.00 × 11.15 m,
@@ -957,6 +965,102 @@ function migrate(o) {
   if (o && Array.isArray(o.placas)) o.placas = o.placas.map(p => p.nudo !== undefined ? p : { nudo: ejeNum(p.i) + ejeLet(p.j), ang: p.dir === 'Y' ? 90 : 0, L: p.L, t: p.t, desde: 1, hasta: 99 });
   return o;
 }
+
+/* v6.0 · Biblioteca de ejemplos: casos completos con formas de planta, usos, zonas sísmicas, suelos y cimentaciones distintos, armados con
+   tipologías usuales en el Perú (lotes de 6 × 20 y 8 × 15 m, multifamiliares con placas, pabellón de aulas, albañilería confinada…).
+   Las dimensiones, secciones, zona y suelo de los ejemplos nuevos son datos típicos elegidos para que el caso cumpla; no salen de un expediente real.
+   Cada ejemplo se prueba en test/t17.js: los marcados «ok» pasan todas las verificaciones, los «irr» solo dejan el aviso de irregularidad permitida. */
+const ejBase = (nombre, ubic, f) => { const P = defaultProject(); P.sistema = 'CA'; Object.assign(P.proy, { nombre, ubic, prop: '' }); f(P);
+  if (P.geo.np < 2) P.esc.on = false; else if (P.geo.h1 > 3.25 || P.geo.ht > 3.0) Object.assign(P.esc, { paso: 28, t: 20, desc: 1.2 });   // entrepisos altos: paso de 28 cm y garganta de 20 cm
+  return P; };
+const ejPl = (nudo, ang, L, t = 25, off = 0) => ({ nudo, ang, L, t, off, desde: 1, hasta: 99 });
+const ejRect = (P, np, h1, ht, lx, ly, off = [], ret = { desde: 0, off: [] }) => { const g = P.geo; g.np = np; g.h1 = h1; g.ht = ht; g.forma = 'rect'; Object.assign(g.par, { lx, ly, off, ret }); };
+const ejSec = (P, c, ci, vx, vy, losa) => { P.sec.colE = { b: c, h: c }; P.sec.colB = { b: c, h: c }; P.sec.colI = { b: ci, h: ci }; P.sec.vx = { b: vx[0], h: vx[1] }; P.sec.vy = { b: vy[0], h: vy[1] }; Object.assign(P.sec.losa, losa); };
+const ejViv = { uso: 'Viviendas', cv: 200, cvt: 100, acab: 100, acabT: 100, tab: 150, perim: 560, parapeto: 285 };
+
+/* Oficinas de 8 pisos y un sótano: 24 × 15 m, placas de 30 cm en las dos direcciones, grava densa (S1) y platea bajo el sótano */
+function exampleOficinas() { return ejBase('Edificio de oficinas de 8 pisos con sótano', 'Lima · zona 4, suelo S1 (datos típicos)', P => {
+  ejRect(P, 8, 3.6, 3.2, [6, 6, 6, 6], [5.5, 4, 5.5]); P.geo.sot = { n: 1, h: 3.0, t: 25, sc: 500 }; ejSec(P, 50, 60, [30, 60], [30, 55], { tipo: 'alig', h: 25, dir: 'Y' }); P.mat.fc = 280;
+  P.placas = [ejPl('1B', 90, 6, 30, -1), ejPl('5C', 90, 6, 30, 1), ejPl('3B', 90, 5, 30, -1.5), ejPl('3C', 90, 5, 30, 1.5), ejPl('2A', 0, 4, 30), ejPl('4A', 0, 4, 30), ejPl('2D', 0, 4, 30), ejPl('4D', 0, 4, 30)];
+  Object.assign(P.cargas, { uso: 'Oficinas', cv: 250, cvt: 100, acab: 100, acabT: 100, tab: 100, perim: 400, parapeto: 285 }); Object.assign(P.sismo, { zona: 4, perfil: 'S1', cat: 'C', sisX: 'muros', sisY: 'muros' });
+  Object.assign(P.suelo, { qadm: 4.0, df: 1.5, tipoCim: 'platea' }); P.suelo.platea = { h: 0, vol: 0.5 }; }); }
+
+/* Pabellón de aulas de 2 pisos (categoría A2): tres aulas de 7.80 × 7.20 m por piso y corredor de 2.40 m; placas cortas en X y muros entre aulas en Y */
+function exampleAulas() { return ejBase('Pabellón de aulas de 2 pisos', 'Arequipa · zona 3, suelo S2 (datos típicos)', P => {
+  ejRect(P, 2, 3.6, 3.3, [3.9, 3.9, 3.9, 3.9, 3.9, 3.9], [7.2, 2.4]); P.sec.colE = { b: 30, h: 60 }; P.sec.colB = { b: 30, h: 60 }; P.sec.colI = { b: 30, h: 60 }; P.sec.vx = { b: 25, h: 50 }; P.sec.vy = { b: 30, h: 65 }; Object.assign(P.sec.losa, { tipo: 'alig', h: 20, dir: 'X' });
+  P.placas = [ejPl('2A', 0, 1.5), ejPl('6A', 0, 1.5), ejPl('2B', 0, 1.5), ejPl('6B', 0, 1.5), ejPl('1A', 90, 3, 25, 1.375), ejPl('3A', 90, 3, 25, 1.375), ejPl('5A', 90, 3, 25, 1.375), ejPl('7A', 90, 3, 25, 1.375)];
+  Object.assign(P.cargas, { uso: 'Centros educativos: aulas', cv: 250, cvt: 100, acab: 100, acabT: 100, tab: 0, perim: 500, parapeto: 285 }); Object.assign(P.sismo, { zona: 3, perfil: 'S2', cat: 'A2', sisX: 'muros', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 2.0, df: 1.5 }); }); }
+
+/* Hostal de 4 pisos con patio interior: 20 × 13 m con un paño central sin techar */
+function examplePatio() { return ejBase('Hostal de 4 pisos con patio interior', 'Cusco · zona 2, suelo S2 (datos típicos)', P => {
+  ejRect(P, 4, 3.2, 2.8, [4, 4, 4, 4, 4], [4.5, 4, 4.5], ['2,1']); ejSec(P, 40, 40, [25, 45], [25, 45], { tipo: 'alig', h: 20, dir: 'X' });
+  P.placas = [ejPl('1B', 90, 2.5), ejPl('6C', 90, 2.5), ejPl('2A', 0, 2.5), ejPl('5D', 0, 2.5)];
+  Object.assign(P.cargas, { ...ejViv, uso: 'Hoteles: cuartos' }); Object.assign(P.sismo, { zona: 2, perfil: 'S2', cat: 'C', sisX: 'muros', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 2.0, df: 1.5 }); }); }
+
+/* Multifamiliar de 7 pisos: 24 × 15 m en los cinco primeros y 20 × 15 m en los dos últimos (retiro de 4 m: 120 %, regular en altura) */
+function exampleRetiro() { return ejBase('Edificio de 7 pisos con retiro en los dos últimos', 'Trujillo · zona 4, suelo S2 (datos típicos)', P => {
+  ejRect(P, 7, 3.2, 2.8, [4, 4, 4, 4, 4, 4], [5.5, 4, 5.5], [], { desde: 6, off: ['5,0', '5,1', '5,2'] }); P.sec.colE = { b: 45, h: 45 }; P.sec.colB = { b: 50, h: 50 }; P.sec.colI = { b: 55, h: 55 }; P.sec.vx = { b: 30, h: 60 }; P.sec.vy = { b: 30, h: 60 }; Object.assign(P.sec.losa, { tipo: 'alig', h: 25, dir: 'Y' }); P.mat.fc = 280;
+  P.placas = [ejPl('2B', 90, 5, 30, -1.5), ejPl('2C', 90, 5, 30, 1.5), ejPl('5B', 90, 5, 30, -1.5), ejPl('5C', 90, 5, 30, 1.5), ejPl('3A', 0, 4, 30), ejPl('5A', 0, 4, 30), ejPl('3D', 0, 4, 30), ejPl('5D', 0, 4, 30)];
+  Object.assign(P.cargas, ejViv); Object.assign(P.sismo, { zona: 4, perfil: 'S2', cat: 'C', sisX: 'muros', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 3.0, df: 1.5, tipoCim: 'platea' }); P.suelo.platea = { h: 0, vol: 0.5 }; }); }
+
+/* Multifamiliar de 5 pisos sobre suelo blando (S3, 1.2 kg/cm²): platea con 1.50 m de volado */
+function exampleBlando() { return ejBase('Edificio de 5 pisos sobre suelo blando, con platea', 'Costa · zona 4, suelo S3 (datos típicos)', P => {
+  ejRect(P, 5, 3.0, 2.7, [4.5, 4.5, 4.5, 4.5], [4.5, 3.5, 4.5]); ejSec(P, 45, 50, [30, 50], [30, 50], { tipo: 'alig', h: 25, dir: 'Y' });
+  P.placas = [ejPl('1B', 90, 4, 25, -1), ejPl('1C', 90, 4, 25, 1), ejPl('5B', 90, 4, 25, -1), ejPl('5C', 90, 4, 25, 1), ejPl('2A', 0, 3), ejPl('4A', 0, 3), ejPl('2D', 0, 3), ejPl('4D', 0, 3)];
+  Object.assign(P.cargas, ejViv); Object.assign(P.sismo, { zona: 4, perfil: 'S3', cat: 'C', sisX: 'muros', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 1.2, df: 1.2, tipoCim: 'platea' }); P.suelo.platea = { h: 0, vol: 1.5 }; }); }
+
+/* Local comunal de un piso: 20 × 8 m, pórticos de 40 × 40 y techo a dos aguas con 25 % de pendiente */
+function exampleLocal() { return ejBase('Local comunal de un piso con techo a dos aguas', 'Sierra · zona 3, suelo S2 (datos típicos)', P => {
+  ejRect(P, 1, 3.5, 3.0, [4, 4, 4, 4, 4], [4, 4]); P.geo.techo = { tipo: 'a2x', pend: 25 }; ejSec(P, 40, 40, [25, 40], [25, 40], { tipo: 'alig', h: 20, dir: 'X' }); P.placas = [];
+  Object.assign(P.cargas, { uso: 'Restaurantes y lugares de asamblea con asientos movibles', cv: 400, cvt: 50, acab: 100, acabT: 80, tab: 0, perim: 0, parapeto: 0 }); Object.assign(P.sismo, { zona: 3, perfil: 'S2', cat: 'B', sisX: 'porticos', sisY: 'porticos' }); Object.assign(P.suelo, { qadm: 1.5, df: 1.2 }); }); }
+
+/* Multifamiliar de 4 pisos en un lote trapezoidal: 20 m de frente, 14 m de fondo y 13.50 m de profundidad */
+function exampleTrapecio() { return ejBase('Edificio de 4 pisos en lote trapezoidal', 'Huancayo · zona 3, suelo S2 (datos típicos)', P => { const g = P.geo; g.np = 4; g.h1 = 3.0; g.ht = 2.7; g.forma = 'pol';
+  Object.assign(g.par, { pts: [[0, 0], [20, 0], [14, 13.5], [0, 13.5]], lx: [4, 4, 4, 4, 4], ly: [4.5, 4.5, 4.5], off: [], ret: { desde: 0, off: [] } }); ejSec(P, 40, 45, [25, 45], [25, 45], { tipo: 'alig', h: 25, dir: 'X' });
+  P.placas = [ejPl('1B', 90, 3), ejPl('5B', 90, 3), ejPl('2A', 0, 3), ejPl('4A', 0, 3), ejPl('3D', 0, 3.5)];
+  Object.assign(P.cargas, ejViv); Object.assign(P.sismo, { zona: 3, perfil: 'S2', cat: 'C', sisX: 'muros', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 2.5, df: 1.5 }); }); }
+
+/* Departamentos en L de 4 pisos: 18 × 18 m con una esquina entrante de 9 × 9 m (50 %: irregular en planta, Ip = 0.90, permitida) */
+function exampleEle() { return ejBase('Edificio en L de 4 pisos', 'Arequipa · zona 3, suelo S2 (datos típicos)', P => {
+  ejRect(P, 4, 3.0, 2.7, [4.5, 4.5, 4.5, 4.5], [4.5, 4.5, 4.5, 4.5], ['2,2', '3,2', '2,3', '3,3']); ejSec(P, 40, 45, [25, 45], [25, 45], { tipo: 'alig', h: 25, dir: 'Y' });
+  P.placas = [ejPl('1B', 90, 2.5), ejPl('1D', 90, 2.5), ejPl('2A', 0, 2.5), ejPl('4A', 0, 2.5), ejPl('5B', 90, 2.5), ejPl('2E', 0, 2.5)];
+  Object.assign(P.cargas, ejViv); Object.assign(P.sismo, { zona: 3, perfil: 'S2', cat: 'C', sisX: 'muros', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 2.5, df: 1.5 }); }); }
+
+/* Centro cultural de planta circular, 3 pisos: radio de 8 m, dos anillos de 10 columnas y columna central (sistemas no paralelos: Ip = 0.90) */
+function exampleCircular() { return ejBase('Centro cultural de planta circular, 3 pisos', 'Cusco · zona 2, suelo S2 (datos típicos)', P => { const g = P.geo; g.np = 3; g.h1 = 3.6; g.ht = 3.2; g.forma = 'circ'; Object.assign(g.par, { R: 8, m: 10, nr: 2, centro: true });
+  ejSec(P, 55, 55, [30, 55], [30, 55], { tipo: 'mac', h: 20, dir: 'Y' }); P.placas = [];
+  Object.assign(P.cargas, { uso: 'Restaurantes y lugares de asamblea con asientos movibles', cv: 400, cvt: 100, acab: 100, acabT: 100, tab: 0, perim: 400, parapeto: 285 }); Object.assign(P.sismo, { zona: 2, perfil: 'S2', cat: 'B', sisX: 'porticos', sisY: 'porticos' }); Object.assign(P.suelo, { qadm: 2.0, df: 1.5 }); }); }
+
+/* Albañilería confinada: la vivienda de 3 pisos de 8 × 15 m que trae el programa y una de 2 pisos en lote de 6 × 20 m (6 × 14 m construidos) */
+function exampleAlb(pisos) { const P = defaultProject(); P.sistema = 'ALB';
+  if (pisos !== 2) { Object.assign(P.proy, { nombre: 'Vivienda de albañilería confinada de 3 pisos · 8 × 15 m', ubic: 'Zona 2, suelo S2 (datos típicos)', prop: '' }); return P; }
+  Object.assign(P.proy, { nombre: 'Vivienda de albañilería confinada de 2 pisos · lote 6 × 20 m', ubic: 'Piura · zona 4, suelo S2 (datos típicos)', prop: '' });
+  Object.assign(P.alb, { Lx: 6, Ly: 14, np: 2, h: 2.5, tlosa: 0.2, unidad: 'kkInd', fm: 65, vm: 8.1, tipoU: 'arcilla', fcConf: 175, wLosa: 300, acab: 100, tab: 0, cv: 200, cvt: 100,
+    muros: [{ id: 'X1', d: 'X', x: 0, y: 0, L: 1.6, t: 23 }, { id: 'X2', d: 'X', x: 4.4, y: 0, L: 1.6, t: 23 }, { id: 'X3', d: 'X', x: 0, y: 3.6, L: 3.2, t: 23 }, { id: 'X4', d: 'X', x: 2.8, y: 7.2, L: 3.2, t: 23 }, { id: 'X5', d: 'X', x: 0, y: 10.6, L: 3.2, t: 23 }, { id: 'X6', d: 'X', x: 0, y: 14, L: 2.2, t: 23 }, { id: 'X7', d: 'X', x: 3.8, y: 14, L: 2.2, t: 23 },
+      { id: 'Y1', d: 'Y', x: 0, y: 0, L: 14, t: 13 }, { id: 'Y2', d: 'Y', x: 6, y: 0, L: 14, t: 13 }, { id: 'Y3', d: 'Y', x: 3.2, y: 3.6, L: 3.6, t: 13 }, { id: 'Y4', d: 'Y', x: 2.8, y: 10.6, L: 3.4, t: 13 }] });
+  Object.assign(P.sismo, { zona: 4, perfil: 'S2', cat: 'C' }); Object.assign(P.suelo, { qadm: 1.5, df: 1.0 }); return P; }
+
+/* est: 'ok' cumple todo · 'irr' cumple, con irregularidad en planta permitida por la E.030 (R reducido) · 'no' no cumple, se deja para comparar */
+const EJEMPLOS = [
+  { id: 'casa', g: 'Viviendas', n: 'Vivienda de 3 pisos · lote 8 × 15 m', d: 'Entre medianeras, con dos placas en los linderos · zona 2, S2 · zapatas conectadas', est: 'ok', f: () => exampleCasa(false) },
+  { id: 'casaA', g: 'Viviendas', n: 'Vivienda de 3 pisos · pórticos y albañilería', d: 'La misma casa con muros de ladrillo confinados en los linderos · zona 2, S2', est: 'ok', f: () => exampleCasa('alb') },
+  { id: 'res', g: 'Viviendas', n: 'Vivienda de 3 pisos con doble altura · lote 11 × 16 m', d: 'Placas en C, sala a doble altura, tercer piso parcial y volados · zona 2, S2 · platea', est: 'ok', f: () => exampleResidencia() },
+  { id: 'edif', g: 'Edificios de vivienda', n: 'Edificio multifamiliar de 5 pisos', d: 'Planta rectangular de 20 × 14 m · sistema dual · zona 2, S2 · zapatas', est: 'ok', f: () => defaultProject() },
+  { id: 'esq', g: 'Edificios de vivienda', n: 'Multifamiliar en esquina · 5 pisos y azotea', d: 'Lote angosto de 5.875 × 14.20 m con volados, piscina y casetón · zona 2, S1 · platea', est: 'ok', f: () => exampleEsquina() },
+  { id: 'ret', g: 'Edificios de vivienda', n: 'Edificio de 7 pisos con retiro en los dos últimos', d: '24 × 15 m que se reduce a 20 × 15 m · muros de 30 cm · zona 4, S2 · platea', est: 'ok', f: exampleRetiro },
+  { id: 'plat', g: 'Edificios de vivienda', n: 'Edificio de 5 pisos sobre suelo blando', d: '18 × 12.5 m · muros · zona 4, S3, 1.2 kg/cm² · platea con volado de 1.50 m', est: 'ok', f: exampleBlando },
+  { id: 'trap', g: 'Edificios de vivienda', n: 'Edificio de 4 pisos en lote trapezoidal', d: 'Frente de 20 m, fondo de 14 m, con un lado inclinado · zona 3, S2 · zapatas', est: 'ok', f: exampleTrapecio },
+  { id: 'ele', g: 'Edificios de vivienda', n: 'Edificio en L de 4 pisos', d: '18 × 18 m con esquina entrante de 9 × 9 m: irregular en planta (Ip = 0.90) · zona 3, S2', est: 'irr', f: exampleEle },
+  { id: 'ofi', g: 'Otros usos', n: 'Edificio de oficinas de 8 pisos con sótano', d: '24 × 15 m · muros de 30 cm, concreto de 280 · zona 4, S1, 4 kg/cm² · platea', est: 'ok', f: exampleOficinas },
+  { id: 'col', g: 'Otros usos', n: 'Pabellón de aulas de 2 pisos', d: 'Tres aulas de 7.80 × 7.20 m por piso y corredor · categoría A2 · zona 3, S2', est: 'ok', f: exampleAulas },
+  { id: 'patio', g: 'Otros usos', n: 'Hostal de 4 pisos con patio interior', d: '20 × 13 m con un paño central abierto · zona 2, S2 · zapatas', est: 'ok', f: examplePatio },
+  { id: 'local', g: 'Otros usos', n: 'Local comunal de un piso', d: '20 × 8 m · pórticos y techo a dos aguas al 25 % · categoría B · zona 3, S2', est: 'ok', f: exampleLocal },
+  { id: 'circ', g: 'Otros usos', n: 'Centro cultural de planta circular, 3 pisos', d: 'Radio de 8 m, pórticos radiales: sistemas no paralelos (Ip = 0.90) · zona 2, S2', est: 'irr', f: exampleCircular },
+  { id: 'alb3', g: 'Albañilería confinada', n: 'Vivienda de 3 pisos · 8 × 15 m', d: 'Muros portantes de ladrillo King Kong industrial · zona 2, S2', est: 'ok', sis: 'ALB', f: () => exampleAlb(3) },
+  { id: 'alb2', g: 'Albañilería confinada', n: 'Vivienda de 2 pisos · lote 6 × 20 m', d: '6 × 14 m construidos, muros de cabeza en X y de soga en Y · zona 4, S2', est: 'ok', sis: 'ALB', f: () => exampleAlb(2) },
+  { id: 'casa0', g: 'Para comparar', n: 'Vivienda de 3 pisos tal como está en el plano', d: 'Solo las 12 columnas de 40 × 25, sin placas: la deriva en Y no cumple', est: 'no', f: () => exampleCasa(true) }
+];
+const ejemploP = id => { const e = EJEMPLOS.find(q => q.id === id); return e ? e.f() : null; };
 
 /* ===== Pórtico plano: método de rigidez directa =====
    Elemento viga-columna con deformación por corte (Timoshenko) y brazos rígidos en los extremos.
@@ -5916,7 +6020,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '5.9', dlg: null, del: null, dp: null, sw: false,
+  ver: '6.0', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -6102,8 +6206,12 @@ DLG.terminos = () => ['Términos de uso', `<div class="term"><h4>Qué es este pr
 function backupNag() { try { const n = libGet().length; if (!n) return; const now = Date.now(), t = +localStorage.getItem(KEY + '-bk') || +localStorage.getItem(KEY + '-bk0'); if (!t) { localStorage.setItem(KEY + '-bk0', String(now)); return; } if (now - t > 7 * 864e5) setTimeout(() => toast('Hace más de una semana que no guarda una copia de seguridad: Menú › Mis proyectos'), 2600); } catch (e) { } }
 /* solo en la versión completa (no en la de clientes) y una sola vez por dispositivo; si el almacenamiento falla, se muestra igual */
 function firstCasa(force) { if (LIC.on || (navigator.webdriver && !force)) return 0; let seen = false; try { seen = !!localStorage.getItem(KEY + '-casa'); if (!seen) localStorage.setItem(KEY + '-casa', '1'); } catch (e) { } if (seen) return 0; let kept = false; try { kept = !!keepCurrent(); } catch (e) { } ST.P = exampleCasa(true); return kept ? 2 : 1; }
-const EJ_BTNS = '<button type="button" class="btn" data-act="ejload" data-v="res">Vivienda de 3 pisos con doble altura · lote 11 × 16 m</button><button type="button" class="btn" data-act="ejload" data-v="esq">Multifamiliar en esquina · 5 pisos y azotea</button><button type="button" class="btn" data-act="ejload" data-v="casa0">Vivienda de 3 pisos · como está en el plano</button><button type="button" class="btn" data-act="ejload" data-v="casa">Vivienda de 3 pisos · con placas (cumple)</button><button type="button" class="btn" data-act="ejload" data-v="casaA">Vivienda de 3 pisos · con muros de albañilería</button><button type="button" class="btn" data-act="ejload" data-v="edif">Edificio multifamiliar de 5 pisos</button>';
-ACT.ejload = d => { const kept = keepCurrent(), casa = d.v === 'casa' || d.v === 'casa0' || d.v === 'casaA'; ST.P = d.v === 'res' ? exampleResidencia() : d.v === 'esq' ? exampleEsquina() : casa ? exampleCasa(d.v === 'casaA' ? 'alb' : d.v === 'casa0') : defaultProject(); recalc(); closeDlg(); goTab(d.v === 'casa0' || d.v === 'esq' || d.v === 'res' ? 'estructura' : 'proyecto'); toast((d.v === 'casa0' ? 'Se cargó la vivienda tal como está en el plano' : d.v === 'casaA' ? 'Se cargó la vivienda con pórticos y muros de albañilería' : d.v === 'esq' ? 'Se cargó la vivienda multifamiliar en esquina' : d.v === 'res' ? 'Se cargó la vivienda de 3 pisos con doble altura' : casa ? 'Se cargó la vivienda de 3 pisos con placas' : 'Se cargó el edificio de 5 pisos') + (kept ? '; el proyecto anterior quedó en «Mis proyectos»' : '')); };
+/* v6.0 · biblioteca de ejemplos: un botón que abre la lista completa, agrupada y con el estado de cada caso */
+const EJ_TAG = { ok: 'Cumple', irr: 'Cumple · irregular', no: 'No cumple' };
+const EJ_BTNS = `<button type="button" class="btn" data-act="dlg" data-v="ej">Abrir la biblioteca de ejemplos (${EJEMPLOS.length})</button>`;
+const ejList = () => { let h = '', g = ''; for (const e of EJEMPLOS) { if (e.g !== g) { g = e.g; h += `<h4 class="ejg">${esc(g)}</h4>`; } h += `<button type="button" class="eji" data-act="ejload" data-v="${e.id}"><span><b>${esc(e.n)}</b><small>${esc(e.d)}</small></span><em class="ejt ${e.est}">${EJ_TAG[e.est]}</em></button>`; } return h; };
+DLG.ej = () => { const n = EJEMPLOS.filter(e => e.est === 'ok').length, ni = EJEMPLOS.filter(e => e.est === 'irr').length; return ['Ejemplos', `<p class="hint">${n} casos completos que cumplen todas sus verificaciones, ${ni} con una irregularidad en planta que la E.030 permite y uno que no cumple, para comparar. Cambian la forma de la planta, el uso, la zona sísmica, el suelo y la cimentación. Los datos de los casos típicos son supuestos razonables, no un expediente real. Al abrir uno, su proyecto actual se conserva en «Mis proyectos».</p>` + ejList()]; };
+ACT.ejload = d => { const e = EJEMPLOS.find(q => q.id === d.v); if (!e) return; const kept = keepCurrent(); ST.P = e.f(); recalc(); closeDlg(); goTab('estructura'); toast(`Se cargó «${e.n}»` + (kept ? '; el proyecto anterior quedó en «Mis proyectos»' : '')); };
 { const base = DLG.proy; DLG.proy = () => { const r = base(); return [r[0], r[1] + `<div class="bkp"><b>Proyectos de ejemplo</b><p class="hint">Ábralos para ver el programa con un caso completo. Su proyecto actual se conserva.</p><div class="mb">${EJ_BTNS}</div></div><div class="bkp"><b>Copia de seguridad</b><p class="hint">Un solo archivo con todos sus proyectos, para guardarlo en la nube o pasarlo a otro equipo.</p><div class="mb"><button type="button" class="btn" data-act="libexp">Descargar todos los proyectos</button><button type="button" class="btn" data-act="libimp">Restaurar desde un archivo</button></div></div>`]; }; }
 /* ---------- actualización visible: versión en la cabecera, aviso de versión nueva y novedades ---------- */
 APP.newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
@@ -6111,6 +6219,7 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['6.0', 'Biblioteca de ejemplos', [['Menú › Ejemplos: 17 casos completos. 14 cumplen todas sus verificaciones, 2 son irregulares en planta (permitido por la E.030) y 1 no cumple, para comparar.', ''], ['Casos nuevos: oficinas de 8 pisos con sótano, pabellón de aulas, hostal con patio, edificio con retiro, suelo blando con platea, lote trapezoidal, planta en L, planta circular, local con techo a dos aguas y vivienda de albañilería de 2 pisos.', ''], ['El multifamiliar en esquina ahora cumple: se supone suelo rígido (S1, 3 kg/cm²) y platea en todo el lote.', '']]],
   ['5.9', 'Doble altura y vivienda de 11 × 16 m', [['Estructura › Vacíos de doble altura: un rectángulo sin losa en los techos que usted indique (sala a doble altura). Sale del metrado, del peso sísmico y de las cargas de las vigas, cuenta como abertura del diafragma y se dibuja en planta y en 3D.', 'estructura'], ['Ejemplo nuevo en Menú › Ejemplos: vivienda de 3 pisos con doble altura en un lote de 11 × 16 m, según sus planos de arquitectura.', ''], ['Los volados definidos con el contorno de la losa ya cuentan completos cuando el último piso es parcial.', '']]],
   ['5.8', 'Cargas especiales y vivienda en esquina más fiel', [['Cargas › Cargas especiales por zona: piscina, tanque elevado, casetón o equipos sobre un rectángulo de la losa de cualquier nivel. Se reparten a las vigas y suman al peso sísmico en su propia posición; salen en una planta numerada y en la memoria.', 'cargas'], ['Ejemplo de multifamiliar en esquina más fiel a los planos: placas en C con sus alas en los ejes B y C, placas X en los ejes C y D, contorno real de los volados, y piscina y casetón de la azotea como cargas especiales.', 'estructura']]],
   ['5.7', 'Volados y multifamiliar en esquina', [['Volados de la losa por cada lado, con su carga, su peso sísmico y su acero.', 'estructura'], ['Ejemplo nuevo en Menú › Ejemplos: multifamiliar en esquina de 5 pisos, según sus planos.', '']]],
@@ -6121,7 +6230,7 @@ const NOVEDADES = [
   ['5.2', 'Terreno y fachada a plomo', [['Proyecto › Terreno: frente, fondo y retiros. Las zapatas quedan dentro del límite de propiedad.', 'proyecto'], ['Las columnas ya no sobresalen: fachada con una sola cara exterior.', 'estructura']]],
   ['5.1', 'Sótanos', [['Estructura › Sótanos: muro de sótano, columnas con su carga mayor y cimentación al fondo.', 'estructura']]]];
 DLG.nov = () => ['Novedades', `<div class="ab"><img src="${LOGO_EMB}" alt="" width="49" height="56"><div><strong>Versión ${APP.ver}</strong><span>${APP.remote ? `Hay una versión más nueva: ${APP.remote}` : 'Es la que tiene instalada'}</span></div></div>${APP.pwa ? '<p><button type="button" class="btn" data-act="updnow">Buscar una versión más nueva</button></p>' : ''}${NOVEDADES.map(([v, t, its]) => `<h4>Versión ${v} · ${t}</h4><ul class="nov">${its.map(([tx_, tab]) => { const [tb, sb] = String(tab || '').split(':'); return `<li><span>${tx_}</span>${tb && TABS[ST.P.sistema].some(q => q[0] === tb) ? `<button type="button" class="btn sm" data-act="tab" data-tab="${tb}"${sb ? ` data-sub="${sb}"` : ''} data-close="1">Ver</button>` : ''}</li>`; }).join('')}</ul>`).join('')}`];
-{ const base = DLG.menu, mit = (act, ic, t, sub, x = '') => `<button type="button" class="mi" data-act="${act}"${x}><i>${ICO[ic]}</i><span><b>${t}</b><small>${sub}</small></span></button>`; DLG.menu = () => { const r = base(), extra = `<div class="mg">${ST.P.sistema === 'CA' ? mit('optcost', 'app', 'Optimizar secciones', 'Cumplir todo al menor costo', ' data-close="1"') : ''}${mit('revdocx', 'xls', 'Informe de revisión', 'Observaciones y dictamen, en Word', ' data-close="1"')}${mit('dlg', 'app', 'Proyecto nuevo con asistente', 'Responda unas preguntas y el programa arma el modelo', ' data-v="nuevo"') + mit('dlg', 'info', 'Novedades', `Qué cambió · versión ${APP.ver}`, ' data-v="nov"')}${mit('dlg', 'info', 'Guía de uso', 'Los pasos del cálculo, de principio a fin', ' data-v="guia"') + mit('dlg', 'info', 'Términos de uso', 'Alcance, responsabilidad y licencia', ' data-v="terminos"')}${LIC.on ? mit('dlg', 'app', 'Licencia', licOK() ? 'Activa en este equipo' : 'Versión de demostración: active su clave', ' data-v="lic"') : ''}</div>`; return [r[0], r[1] + extra]; }; }
+{ const base = DLG.menu, mit = (act, ic, t, sub, x = '') => `<button type="button" class="mi" data-act="${act}"${x}><i>${ICO[ic]}</i><span><b>${t}</b><small>${sub}</small></span></button>`; DLG.menu = () => { const r = base(), extra = `<div class="mg">${ST.P.sistema === 'CA' ? mit('optcost', 'app', 'Optimizar secciones', 'Cumplir todo al menor costo', ' data-close="1"') : ''}${mit('revdocx', 'xls', 'Informe de revisión', 'Observaciones y dictamen, en Word', ' data-close="1"')}${mit('dlg', 'ej', 'Ejemplos', `${EJEMPLOS.length} casos completos para abrir y estudiar`, ' data-v="ej"') + mit('dlg', 'app', 'Proyecto nuevo con asistente', 'Responda unas preguntas y el programa arma el modelo', ' data-v="nuevo"') + mit('dlg', 'info', 'Novedades', `Qué cambió · versión ${APP.ver}`, ' data-v="nov"')}${mit('dlg', 'info', 'Guía de uso', 'Los pasos del cálculo, de principio a fin', ' data-v="guia"') + mit('dlg', 'info', 'Términos de uso', 'Alcance, responsabilidad y licencia', ' data-v="terminos"')}${LIC.on ? mit('dlg', 'app', 'Licencia', licOK() ? 'Activa en este equipo' : 'Versión de demostración: active su clave', ' data-v="lic"') : ''}</div>`; return [r[0], r[1] + extra]; }; }
 Object.assign(ACT, {
   licset: async () => { const k = ($('lic-k').value || '').replace(/\s+/g, ''), r = await licCheck(k); if (!r.ok) return toast(r.msg || 'Pegue la clave de licencia'); try { localStorage.setItem(LIC.KEY, k); } catch (e) { } LIC.st = r; licSync(); renderAll(); renderDlg(); toast('Licencia activada. Gracias, ' + r.n); },
   licdel: () => { try { localStorage.removeItem(LIC.KEY); } catch (e) { } LIC.st = { ok: false, msg: 'Se quitó la licencia de este equipo' }; licSync(); renderAll(); renderDlg(); },

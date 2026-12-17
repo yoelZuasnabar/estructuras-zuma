@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.9
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.0
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,18 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.0
+- Menú > Ejemplos: biblioteca de 17 casos completos, agrupados y con su estado. 14 cumplen todas
+  sus verificaciones, 2 tienen una irregularidad en planta que la E.030 permite (planta en L y
+  planta circular) y 1 no cumple, para comparar (la vivienda tal como está en el plano).
+- Casos nuevos, con datos típicos del Perú: oficinas de 8 pisos con sótano (zona 4, S1),
+  pabellón de aulas de 2 pisos (categoría A2), hostal de 4 pisos con patio interior, edificio de
+  7 pisos con retiro, edificio de 5 pisos sobre suelo blando con platea (S3), edificio en lote
+  trapezoidal, edificio en L, centro cultural circular, local comunal con techo a dos aguas y
+  vivienda de albañilería confinada de 2 pisos en lote de 6 × 20 m.
+- El multifamiliar en esquina ahora cumple: se supone suelo rígido (S1, 3 kg/cm²) y platea.
+- Cada ejemplo se comprueba en las pruebas del programa antes de cada versión.
 
 NOVEDADES DE LA VERSIÓN 5.9
 - Estructura > Vacíos de doble altura: un rectángulo sin losa en los techos que usted indique
