@@ -635,6 +635,9 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
 .dw .aroof{fill:#b5653a;fill-opacity:.9;stroke:var(--ink,#17202a);stroke-width:.8;stroke-linejoin:round}
 .dw .aroofl{fill:none;stroke:#b5653a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 
+/* v5.8 · zonas de cargas especiales */
+.dw .espz{fill:#0ea5e9;fill-opacity:.18;stroke:#0369a1;stroke-width:1.4;stroke-dasharray:6 3}.dw .espt{fill:#075985;font-size:12px;font-weight:700}
+
 /* ===== v5.2 · terreno, fachada a plomo y planos a color tipo AutoCAD ===== */
 .dw .lot{stroke:#e85d04;stroke-width:1.3;stroke-dasharray:14 4 2 4 2 4;fill:none}.dw .lotf{fill:none;stroke:#e85d04;stroke-width:1.3;stroke-dasharray:14 4 2 4 2 4}.dw .lott{fill:#c2410c;font-size:8.6px;font-weight:600;letter-spacing:.06em}
 .selw{display:inline-flex;align-items:center;gap:7px;font:500 12px/1 var(--f-b);color:var(--ink-2)}.selw select{min-height:38px}
@@ -732,7 +735,7 @@ html{scroll-padding-top:54px}#form,#out{scroll-margin-top:54px}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.7 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v5.8 · Ingeniería sólida, obras que perduran.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -866,7 +869,7 @@ function defaultProject() {
     cargas: { uso: 'Viviendas', acab: 100, tab: 150, acabT: 100, cv: 200, cvt: 100, perim: 0, parapeto: 0 },
     sismo: { zona: 2, perfil: 'S2', vs30: 0, Sman: 1.2, Ts: 0, cat: 'C', sisX: 'dual', sisY: 'dual', ctX: 0, ctY: 0, metodo: 'modal', Tsel: 'ct', t085: false, auto: true, irrA: {}, irrP: {} },
     suelo: { qadm: 2.5, df: 1.5, gm: 1.8, sc: 200, hzmin: 60, lind: { izq: false, der: false, fre: false, fon: false, dist: 0 }, phi: 30, tipoCim: 'zap', platea: { h: 0, vol: 0.5 } },
-    arq: { tabs: [] }, paneles: [], terreno: { on: false, frente: 0, fondo: 0, retIzq: 0, retFre: 0 }, planos: { estilo: 'cadw' },
+    arq: { tabs: [] }, paneles: [], cargasEsp: [], terreno: { on: false, frente: 0, fondo: 0, retIzq: 0, retFre: 0 }, planos: { estilo: 'cadw' },
     esc: { on: true, ancho: 1.2, paso: 25, cp: 17.5, desc: 1.2, t: 17, cv: 0, acab: 100, apoyo: 'ss', pisos: 0, pano: '', sent: '', lleg: 0 },
     etabs: { Tx: 0, Ty: 0, P: 0, Vx: 0, Vy: 0, Vdx: 0, Vdy: 0, drx: 0, dry: 0 },
     costo: { gg: 10, util: 10, igv: 18, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5 } },
@@ -905,20 +908,25 @@ function exampleCasa(comoPlano) { const P = defaultProject(); P.sistema = 'CA';
   if (comoPlano === 'alb') { P.placas = []; P.paneles = ['1A-1B', '1B-1C', '1C-1D', '3A-3B', '3B-3C', '3C-3D'].map(tramo => ({ tramo, t: 23, desde: 1, hasta: 99 })); P.sismo.sisY = 'alba'; P.proy.nombre = 'Vivienda de 3 pisos · pórticos y albañilería confinada'; }   // muros de ladrillo entre las columnas de los dos linderos
   else if (comoPlano) { P.placas = []; P.sismo.sisY = 'porticos'; P.proy.nombre = 'Vivienda de 3 pisos · lote 8 × 15 m (como está en arquitectura)'; }   // tal como está en la imagen: solo las 12 columnas de 40 × 25
   return P; }
-/* Vivienda multifamiliar en esquina, de 5 pisos y azotea, según los planos de estructuración del usuario (5.875 × 14.20 m).
-   Ejes en el centro de las columnas de 40 × 25; las dos placas en C de 2.50 m (dirección Y) van en un nudo a la mitad de su largo;
-   las placas de 1.25 m (dirección X) en el eje central. Volados de 0.95 m a la calle lateral y 0.70 m al frente. */
-function exampleEsquina() { const P = defaultProject(); P.sistema = 'CA'; const xL = 0.20, xM = 2.12, xR = 4.725, yA = 0.125, yW = 4.70, yD = 9.225, yE = 13.375;
-  Object.assign(P.proy, { nombre: 'Vivienda multifamiliar en esquina · 5 pisos', ubic: '', prop: '' });
-  P.geo.np = 5; P.geo.h1 = 3.35; P.geo.ht = 2.8; P.geo.forma = 'libre'; P.geo.vol = { izq: 0, der: 0.95, fre: 0.70, fon: 0 };
-  P.geo.nodes = [[xL, yA], [xR, yA], [xL, yW], [xM, yW], [xR, yW], [xL, yD], [xM, yD], [xR, yD], [xL, yE], [xR, yE]].map(q => ({ x: q[0], y: q[1], top: 0 }));
-  P.geo.beams = [[1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [9, 10], [1, 3], [3, 6], [6, 9], [2, 5], [5, 8], [8, 10]]; P.geo.outline = [[xL, yA], [xR, yA], [xR, yE], [xL, yE]]; P.geo.holes = [];
+/* v5.8 · Vivienda multifamiliar en esquina, 5 pisos y azotea, según los planos de estructuración del usuario (lote de 5.875 × 14.20 m con volados de 0.95 m al costado y 0.70 m al frente).
+   Planta libre con dos ejes en X (1 en el lindero izquierdo y 2 hacia la calle lateral) y cinco en Y (A en el frente, E en el fondo). Columnas de 40 × 25
+   (40 en X); dos placas de 1.25 m en X (ejes C y D) y, en cada costado entre los ejes B y C, una placa en C: su alma de 2.50 m es una placa en Y
+   y sus alas son las columnas de esos ejes. La piscina y el casetón de la azotea van como cargas especiales. Zona, suelo y cargas son supuestos. */
+function exampleEsquina() { const P = defaultProject(); P.sistema = 'CA';
+  Object.assign(P.proy, { nombre: 'Vivienda multifamiliar en esquina · 5 pisos y azotea', ubic: '', prop: '' });
+  const g = P.geo; g.np = 5; g.h1 = 3.35; g.ht = 2.80; g.forma = 'libre'; g.alin = 'plomo';
+  const X1 = 0.20, X2 = 4.725, XP = 2.125, YA = 0.125, YB = 3.575, YW = 4.70, YC = 5.825, YD = 9.225, YE = 13.375;
+  g.nodes = [[X1, YA], [X1, YB], [X1, YW], [X1, YC], [X1, YD], [X1, YE], [X2, YA], [X2, YB], [X2, YW], [X2, YC], [X2, YD], [X2, YE], [XP, YC], [XP, YD]].map(([x, y]) => ({ x, y, top: 0 }));
+  g.beams = [[1, 7], [2, 8], [4, 13], [13, 10], [5, 14], [14, 11], [6, 12], [1, 2], [2, 4], [4, 5], [5, 6], [7, 8], [8, 10], [10, 11], [11, 12]];
+  /* contorno de la losa por los ejes y por el borde de los volados (la fachada a plomo lo lleva a la cara exterior) */
+  g.outline = [[X1, YA], [1.475, YA], [1.475, -0.325], [3.125, -0.325], [3.125, -0.575], [5.75, -0.575], [5.75, YB], [X2, YB], [X2, YC], [5.75, YC], [5.75, YE], [X1, YE]]; g.holes = [];
   P.sec.colE = { b: 40, h: 25 }; P.sec.colB = { b: 40, h: 25 }; P.sec.colI = { b: 40, h: 25 }; P.sec.vx = { b: 25, h: 45 }; P.sec.vy = { b: 25, h: 40 }; Object.assign(P.sec.losa, { tipo: 'alig', h: 20, dir: 'Y' });
-  P.placas = [{ nudo: '1B', ang: 90, L: 2.5, t: 25, desde: 1, hasta: 99 }, { nudo: '2B', ang: 90, L: 2.5, t: 25, desde: 1, hasta: 99 }, { nudo: 'N4', ang: 0, L: 1.25, t: 25, desde: 1, hasta: 99 }, { nudo: 'N7', ang: 0, L: 1.25, t: 25, desde: 1, hasta: 99 }];
-  Object.assign(P.cargas, { uso: 'Viviendas', cv: 200, cvt: 200, acab: 100, acabT: 230, tab: 150, perim: 560, parapeto: 285 });   // azotea con terraza (200 kg/m²) y piscina repartida en el techo (130 kg/m²)
-  Object.assign(P.sismo, { zona: 2, perfil: 'S2', cat: 'C', sisX: 'muros', sisY: 'muros' }); Object.assign(P.suelo, { qadm: 1.5, df: 1.2, tipoCim: 'platea' }); P.suelo.platea = { h: 0, vol: 0.95 };   // lote angosto de 5 pisos: platea en todo el terreno
-  P.terreno = { on: true, frente: 5.875, fondo: 14.2, retIzq: 0, retFre: 0.70 };                                              // esquina: medianeras a la izquierda y al fondo; calles al frente y a la derecha
-  P.esc = Object.assign(P.esc || {}, { on: false }); return P; }
+  P.placas = [{ nudo: 'N3', ang: 90, L: 2.5, t: 25, desde: 1, hasta: 99 }, { nudo: 'N9', ang: 90, L: 2.5, t: 25, desde: 1, hasta: 99 }, { nudo: 'N13', ang: 0, L: 1.25, t: 25, desde: 1, hasta: 99 }, { nudo: 'N14', ang: 0, L: 1.25, t: 25, desde: 1, hasta: 99 }];
+  Object.assign(P.cargas, { uso: 'Viviendas', cv: 200, cvt: 200, acab: 100, acabT: 100, tab: 250, perim: 650, parapeto: 285 });   // tabiquería 150 + muros de fachada sobre los volados ≈ 100 kg/m²; azotea con terrazas y parrilla
+  P.cargasEsp = [{ n: 'Piscina (agua 1.20 m y vaso)', piso: 5, x0: 0.20, y0: 5.95, x1: 2.60, y1: 8.30, cm: 2200, cv: 0 }, { n: 'Casetón de escalera y lavandería', piso: 5, x0: 0.20, y0: 9.35, x1: 5.75, y1: 13.375, cm: 1000, cv: 100 }];
+  Object.assign(P.sismo, { zona: 2, perfil: 'S2', cat: 'C', sisX: 'dual', sisY: 'muros', metodo: 'modal' }); Object.assign(P.suelo, { qadm: 2.0, df: 1.5 }); Object.assign(P.suelo.lind, { izq: true, der: false, fre: false, fon: true });   // vecinos a la izquierda y al fondo; calles al frente y al costado derecho
+  Object.assign(P.esc, { on: true, ancho: 1.0, paso: 25, cp: 17.5, desc: 1.0, t: 17, apoyo: 'ss' });
+  return P; }
 function migrate(o) {
   if (o && !o.esc) o.esc = { on: false };                                             // proyectos anteriores a la v3.8: la escalera no se agrega sola
   if (o && o.geo && Array.isArray(o.geo.lx)) { const g = o.geo; o.geo = { np: g.np, h1: g.h1, ht: g.ht, forma: 'rect', par: { ...defaultProject().geo.par, lx: g.lx, ly: g.ly, off: [], ret: { desde: 0, off: [] } }, nodes: [], beams: [], outline: [], holes: [] }; o.v = 2; }
@@ -1410,13 +1418,14 @@ const GEO = (() => {
   }
 
   /* --- Reparto de la losa a las vigas, área, centroide e inercia polar del nivel k (por muestreo) --- */
-  function slab(G, k, dir, tl) {
+  function slab(G, k, dir, tl, reg) {                // reg = { x0, y0, x1, y1 }: solo los puntos de ese rectángulo (cargas especiales)
     const bm = G.beams.filter(b => b.top > k), nd = G.nodes, trib = new Float64Array(G.beams.length);
     const st0 = Math.max(0.08, Math.min(0.25, Math.sqrt(G.Lx * G.Ly / 9000))), stx = G.Lx / Math.max(1, Math.round(G.Lx / st0)), sty = G.Ly / Math.max(1, Math.round(G.Ly / st0)), dA = stx * sty, isX = dir === 'X', strip = 4 * tl;
     const seg = bm.map(b => { const p = nd[b.i], e = nd[b.j], dx = e.x - p.x, dy = e.y - p.y; return { q: b.q, x1: p.x, y1: p.y, x2: e.x, y2: e.y, dx, dy, L: b.L, par: Math.abs(isX ? dy : dx) < 0.26 * b.L }; });
     let A = 0, sx = 0, sy = 0, sxx = 0, syy = 0;
     for (let x = G.x0 + stx / 2; x < G.x1; x += stx) for (let y = G.y0 + sty / 2; y < G.y1; y += sty) {
       if (!G.insideAt(x, y, k) || (G.voidAt && G.voidAt(x, y, k))) continue;
+      if (reg && (x < reg.x0 || x > reg.x1 || y < reg.y0 || y > reg.y1)) continue;
       A += dA; sx += x * dA; sy += y * dA; sxx += x * x * dA; syy += y * y * dA;
       let qp = -1, dp = Infinity, qm = -1, dm = Infinity, qn = -1, dn = Infinity, qs = -1, ds = strip, qt = -1;
       for (const s of seg) {
@@ -1545,13 +1554,20 @@ function analyzeCA(P) {
   /* --- Cargas de losa (E.020) y reparto a las vigas por nivel --- */
   const wDs = roof => (roof && RF ? RF.f : 1) * (wl + (roof ? Q.acabT : Q.acab + Q.tab) / 1000), wLs = roof => (roof ? Q.cvt : Q.cv) / 1000;
   const slabC = {}, slabOf = k => { const key = geo.full ? 'f' : nodes.map(p => p.top > k ? 1 : 0).join(''); return slabC[key] || (slabC[key] = GEO.slab(geo, k, dir, tl)); };
+  /* --- v5.8 · cargas especiales por zona (piscina, tanque elevado, casetón, equipos): carga repartida sobre un rectángulo de la losa de un nivel.
+         Se reparte a las vigas con el mismo criterio de ancho tributario que la losa y entra al peso sísmico con su propio centro de masas --- */
+  const espL = (P.cargasEsp || []).map((c, i) => ({ n: String(c.n || '').trim() || `Carga especial ${i + 1}`, i, k: Math.round(+c.piso || n) - 1, x0: Math.min(+c.x0, +c.x1), x1: Math.max(+c.x0, +c.x1), y0: Math.min(+c.y0, +c.y1), y1: Math.max(+c.y0, +c.y1), D: Math.max(0, +c.cm || 0) / 1000, L: Math.max(0, +c.cv || 0) / 1000, A: 0 }))
+    .filter(c => c.k >= 0 && c.k < n && isFinite(c.x0 + c.x1 + c.y0 + c.y1) && c.x1 - c.x0 > 0.05 && c.y1 - c.y0 > 0.05 && (c.D > 0 || c.L > 0));
+  const espK = {}; for (const c of espL) { const s_ = GEO.slab(geo, c.k, dir, tl, c); if (!(s_.A > 0.01)) { warn.push(`Carga especial «${c.n}»: su zona no cae sobre la losa del piso ${c.k + 1}; no se aplicó`); continue; }
+    Object.assign(c, { A: s_.A, cx: s_.cx, cy: s_.cy, Jp: s_.Jp }); const o = espK[c.k] || (espK[c.k] = { D: new Float64Array(geo.beams.length), L: new Float64Array(geo.beams.length) }); s_.trib.forEach((a, q) => { if (a > 0) { o.D[q] += a * c.D; o.L[q] += a * c.L; } }); }
   const perAt = (b, k) => { if (geo.full) return b.per; const p = nodes[b.i], e = nodes[b.j]; return GEO.ringDist(geo.ringsAt(k), (p.x + e.x) / 2, (p.y + e.y) / 2) < 0.03; };
   const bsec = (b, k) => {
     const p = nodes[b.i], e = nodes[b.j], isX = Math.abs(e.x - p.x) >= Math.abs(e.y - p.y), s = secAt(S, isX ? 'vx' : 'vy', k), roof = k === n - 1, bb = s.b / 100, h = s.h / 100, A = bb * h, trib = slabOf(k).trib[b.q] / b.L, per = perAt(b, k), wper = per && !(k + 1 < n && panOn(b, k + 1)) ? (roof ? (RF ? 0 : Q.parapeto) : Q.perim) / 1000 : 0;
     /* escalera: la viga de llegada del nivel k+1 recibe la mitad del tramo que sube a ese nivel y, si la escalera sigue, la mitad del tramo que arranca */
     let eD = 0, eL = 0; if (stairC && stairC.bA === b && k < stairC.top) { const up = k + 1 < stairC.top ? stairC.st[k + 1] : null; eD = (stairC.st[k].D + (up ? up.D : 0)) / 4 / b.L; eL = (stairC.st[k].L + (up ? up.L : 0)) / 4 / b.L; }
     const vo = volOf(b, k), vw = vo ? vo.w : 0;                                // volado: su franja de losa carga esta viga de borde
-    return { b: bb, h, A, I: bb * h ** 3 / 12, As: A * 5 / 6, trib, per, vol: vw, wpp: A * gc, wper, wEsc: eD, wD: (trib + vw) * wDs(roof) + A * gc + wper + eD, wL: (trib + vw) * wLs(roof) + eL };
+    const ek = espK[k], wE = ek ? ek.D[b.q] / b.L : 0, wEL = ek ? ek.L[b.q] / b.L : 0;   // cargas especiales que recibe esta viga
+    return { b: bb, h, A, I: bb * h ** 3 / 12, As: A * 5 / 6, trib, per, vol: vw, wpp: A * gc, wper, wEsc: eD, wEsp: wE, wEspL: wEL, wD: (trib + vw) * wDs(roof) + A * gc + wper + eD + wE, wL: (trib + vw) * wLs(roof) + eL + wEL };
   };
 
   /* --- Peso sísmico, centro de masas e inercia rotacional por nivel (Art. 31) --- */
@@ -1560,6 +1576,7 @@ function analyzeCA(P) {
     const roof = k === n - 1, sl = slabOf(k), pct = roof ? 0.25 : alpha, it = [];
     let PD = wDs(roof) * sl.A, PL = wLs(roof) * sl.A;
     it.push([wDs(roof) * sl.A + pct * wLs(roof) * sl.A, sl.cx, sl.cy, sl.Jp]);
+    for (const c of espL) if (c.k === k && c.A > 0) { PD += c.D * c.A; PL += c.L * c.A; it.push([(c.D + pct * c.L) * c.A, c.cx, c.cy, c.Jp]); }
     let aVol = 0; for (const b of geo.beams) if (b.top > k) { const sc = bsec(b, k), p = nodes[b.i], e = nodes[b.j], w = (sc.wpp + sc.wper) * b.L; PD += w; it.push([w, (p.x + e.x) / 2, (p.y + e.y) / 2, b.L ** 2 / 12]); bdef.push({ b, k, sc });
       if (sc.vol > 0) { const vo = volOf(b, k), av = sc.vol * b.L, wd = wDs(roof) * av, wl_ = wLs(roof) * av; aVol += av; PD += wd; PL += wl_; it.push([wd + pct * wl_, (p.x + e.x) / 2 + vo.nx * sc.vol / 2, (p.y + e.y) / 2 + vo.ny * sc.vol / 2, (b.L ** 2 + sc.vol ** 2) / 12]); } }
     for (const p of nodes) if (p.top > k) { const v = vk[p.a][k], ht = hs[k] / 2 + (k + 1 < p.top ? hs[k + 1] / 2 : 0), w = v.wt * ht; PD += w; it.push([w, p.x + (v.ex || 0), p.y + (v.ey || 0), (v.bx ** 2 + v.by ** 2) / 12]); }
@@ -1573,7 +1590,7 @@ function analyzeCA(P) {
   const Ptot = levels.reduce((s, l) => s + l.P, 0);
   /* --- Sótanos: cada nivel agrega a cada nudo la mitad de la carga de las vigas que llegan a él y el peso de su columna --- */
   let sot = null; { const q = P.geo.sot || {}, ns = Math.max(0, Math.min(4, Math.round(+q.n) || 0)), hS = Math.max(2.2, Math.min(6, +q.h || 3));
-    if (ns > 0) { const dD = nodes.map(() => 0), dL = nodes.map(() => 0); for (let i = 0; i < ns; i++) { for (const b of geo.beams) if (b.top > 0) { const sc = bsec(b, 0), wd = (sc.wD - (i > 0 ? sc.wper : 0)) * b.L / 2, wl_ = sc.wL * b.L / 2; dD[b.i] += wd; dD[b.j] += wd; dL[b.i] += wl_; dL[b.j] += wl_; } for (const p of nodes) dD[p.a] += vk[p.a][0].wt * hS; }
+    if (ns > 0) { const dD = nodes.map(() => 0), dL = nodes.map(() => 0); for (let i = 0; i < ns; i++) { for (const b of geo.beams) if (b.top > 0) { const sc = bsec(b, 0), wd = (sc.wD - sc.wEsp - (i > 0 ? sc.wper : 0)) * b.L / 2, wl_ = (sc.wL - sc.wEspL) * b.L / 2; dD[b.i] += wd; dD[b.j] += wd; dL[b.i] += wl_; dL[b.j] += wl_; } for (const p of nodes) dD[p.a] += vk[p.a][0].wt * hS; }
       sot = { n: ns, h: hS, H: ns * hS, dD, dL, PD: dD.reduce((a, b) => a + b, 0), PL: dL.reduce((a, b) => a + b, 0) }; } }
 
   /* --- Modelo espacial --- */
@@ -1805,7 +1822,7 @@ function analyzeCA(P) {
   const Jt = levels.reduce((s, l) => s + l.J, 0), Mt = Ptot / GRAV; let cx = 0, cy = 0, cz = 0;
   const modes = nominal.phi.map((ph, m) => { let gx = 0, gy = 0, gz = 0; for (let k = 0; k < n; k++) { gx += levels[k].m * ph[k]; gy += levels[k].m * ph[n + k]; gz += levels[k].J * ph[2 * n + k]; } const mx = gx * gx / Mt, my = gy * gy / Mt, mz = gz * gz / Jt; cx += mx; cy += my; cz += mz; return { m, T: 2 * Math.PI / nominal.w[m], w: nominal.w[m], mx, my, mz, cx, cy, cz, ph, dom: mx >= my && mx >= mz ? 'X' : my >= mz ? 'Y' : 'θ' }; });
   const junta = Math.max(0.02 * Z * Ss * hn, 0.03);
-  return { ok: true, warn, pans, panOn, two, stairC, roof: RF, sot, lot, lind, extB, alin, boff, ringsOut, vol: hasVol ? VOL : null, volOf, wDs0: wDs(false), wLs0: wLs(false), secAt: (key, k) => secAt(S, key, k), secR: secRanges(S, n), P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
+  return { ok: true, warn, esp: espL, pans, panOn, two, stairC, roof: RF, sot, lot, lind, extB, alin, boff, ringsOut, vol: hasVol ? VOL : null, volOf, wDs0: wDs(false), wLs0: wLs(false), secAt: (key, k) => secAt(S, key, k), secR: secRanges(S, n), P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
 }
 
 /* ===== NTE E.060 Concreto Armado (D.S. N.° 010-2009-VIVIENDA) — diseño por resistencia =====
@@ -3050,6 +3067,7 @@ function drawPlan(R, o = {}) {
   g += S.scaleBar(xa + 62, yf + 2, s);
   const hasM = R.vert.some(q => q.mat === 'alb') || (R.pans || []).length > 0, hasP = R.vert.some(q => q.kind === 'W' && q.mat !== 'alb') || !hasM, wl = [...(hasP ? [['wallp', 'Placa']] : []), ...(hasM ? [['wallp wallm', 'Albañilería']] : [])], items = o.foots ? [['foot', o.mat ? 'Platea' : 'Zapata'], ...(o.ties ? [['tie', 'Viga de cimentación']] : []), ['col', 'Columna'], ...wl] : [['col', 'Columna'], ...wl, ['beam', 'Viga']]; let lx_ = W - 16;
   for (const [c, t] of items.slice().reverse()) { const w = t.length * 5.8; lx_ -= w; g += S.text(lx_, yf + 9, t, 'tk', 'start'); lx_ -= 16; g += S.rect(lx_, yf, 11, 11, c + ' lgsw'); lx_ -= 14; }
+  if (o.over) g += o.over(X, Y, s);   // v5.8: capa adicional (zonas de cargas especiales)
   return S.svg(W, H, g, o.label || 'Planta estructural', 'plan').replace(' role="img"', ` data-ppm="${r1(s)}" role="img"`);
 }
 
@@ -4158,6 +4176,7 @@ function sanitize(P) {
     rng(P.sec.losa.h, 10, 40, 'Espesor de losa (cm)'); if (P.sec.losa.tipo === 'alig' && !LOSA_W[P.sec.losa.h]) P.sec.losa.h = 20;
     const names = new Set(GEO.build(P).nodes.map(q => q.name));
     P.placas = (P.placas || []).filter((p, k, arr) => names.has(p.nudo) && arr.findIndex(q => q.nudo === p.nudo) === k);
+    if (!Array.isArray(P.cargasEsp)) P.cargasEsp = []; for (const c of P.cargasEsp) { c.n = String(c.n ?? '').slice(0, 60); c.piso = Math.max(1, Math.min(g.np, Math.round(+c.piso) || g.np)); for (const k of ['x0', 'y0', 'x1', 'y1']) { c[k] = +c[k]; if (!isFinite(c[k])) c[k] = 0; } rng(+c.cm || 0, 0, 20000, 'Carga especial: carga muerta (kg/m²)'); rng(+c.cv || 0, 0, 5000, 'Carga especial: carga viva (kg/m²)'); c.cm = +c.cm || 0; c.cv = +c.cv || 0; }
     if (!Array.isArray(P.paneles)) P.paneles = []; for (const q of P.paneles) { rng(q.t, 13, 30, 'Espesor del muro entre ejes (cm)'); q.desde = Math.max(1, Math.round(+q.desde) || 1); q.hasta = Math.max(q.desde, Math.round(+q.hasta) || 99); }
     for (const p of P.placas) { rng(p.L, 0.6, 12, 'Longitud de placa (m)'); p.off = Math.max(-p.L / 2, Math.min(p.L / 2, Math.round((+p.off || 0) * 1000) / 1000)); if (p.mat === 'alb') rng(p.t, 13, 30, 'Espesor del muro de albañilería (cm)'); else rng(p.t, 15, 80, 'Espesor de placa (cm)'); p.ang = +p.ang || 0; rng(p.ang, -180, 180, 'Ángulo de la placa (°)'); p.desde = Math.max(1, Math.round(+p.desde) || 1); p.hasta = Math.max(p.desde, Math.round(+p.hasta) || 99); }
     if (P.esc && P.esc.on) { rng(P.esc.ancho, 0.6, 3, 'Ancho de la escalera (m)'); rng(P.esc.paso, 22, 35, 'Paso de la escalera (cm)'); rng(P.esc.cp, 14, 20, 'Contrapaso de la escalera (cm)'); rng(P.esc.desc, 0, 3, 'Descanso de la escalera (m)'); rng(P.esc.t, 10, 40, 'Garganta de la escalera (cm)'); }
@@ -4198,6 +4217,19 @@ async function saveFile(name, data) {
 }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200); }
 const slug = s => (s || 'proyecto').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'proyecto';
+
+/* ---------- v5.8 · cargas especiales por zona (piscina, tanque elevado, casetón, equipos) ---------- */
+function espForm() {
+  const P = ST.P, L = Array.isArray(P.cargasEsp) ? P.cargasEsp : [], np = Math.max(1, +P.geo.np || 1), pisoO = Array.from({ length: np }, (_, k) => [k + 1, k + 1 === np ? `Azotea (techo ${k + 1})` : `Techo del piso ${k + 1}`]);
+  return `<fieldset class="grp"><legend>Cargas especiales por zona</legend><p class="hint">Piscina, tanque elevado, casetón de escalera, equipos o depósitos: una carga repartida sobre un rectángulo de la losa de un nivel, con las coordenadas de la planta (m). Se reparte a las vigas por ancho tributario y suma al peso sísmico de ese nivel en su propia posición.</p>${L.length ? `<div class="scroll"><table class="t edit"><thead><tr><th>Descripción</th><th>Nivel</th><th>x₀</th><th>y₀</th><th>x₁</th><th>y₁</th><th>CM (kg/m²)</th><th>CV (kg/m²)</th><th></th></tr></thead><tbody>${L.map((c, k) => `<tr><td>${cell(`cargasEsp.${k}.n`, { text: true, al: 'Descripción' })}</td><td>${cell(`cargasEsp.${k}.piso`, { opts: pisoO, num: true, al: 'Nivel' })}</td><td>${cell(`cargasEsp.${k}.x0`, { al: 'x inicial' })}</td><td>${cell(`cargasEsp.${k}.y0`, { al: 'y inicial' })}</td><td>${cell(`cargasEsp.${k}.x1`, { al: 'x final' })}</td><td>${cell(`cargasEsp.${k}.y1`, { al: 'y final' })}</td><td>${cell(`cargasEsp.${k}.cm`, { al: 'Carga muerta' })}</td><td>${cell(`cargasEsp.${k}.cv`, { al: 'Carga viva' })}</td><td><button type="button" class="ic" data-act="delesp" data-idx="${k}" aria-label="Quitar carga especial">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}<button type="button" class="btn sm" data-act="addesp">+ Agregar carga especial</button></fieldset>`;
+}
+function espCard(R) {
+  const L = (R.esp || []).filter(c => c.A > 0); if (!L.length) return '';
+  const nivel = c => c.k + 1 === R.n ? 'Azotea' : `Techo del piso ${c.k + 1}`;
+  const over = (X, Y) => L.map((c, i) => { const x = X(c.x0), y = Y(c.y1), w = X(c.x1) - x, h = Y(c.y0) - y; return `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" class="espz"/>` + S.text(x + w / 2, y + h / 2 + 4, String(i + 1), 'espt', 'middle'); }).join('');
+  return card('Cargas especiales por zona', fig(drawPlan(R, { noSlabDir: true, over, label: 'Zonas de cargas especiales' }), 'Zonas numeradas como en el cuadro; la planta es la del piso típico.') + tbl(['Carga', 'Nivel', 'Zona x · y (m)', 'Área (m²)', 'CM · CV (kg/m²)', 'CM · CV total (t)'], [...L.map((c, i) => [`${i + 1} · ${esc(c.n)}`, nivel(c), `${nf(c.x0, 2)}–${nf(c.x1, 2)} · ${nf(c.y0, 2)}–${nf(c.y1, 2)}`, nf(c.A, 2), `${nf(c.D * 1000, 0)} · ${nf(c.L * 1000, 0)}`, `${nf(c.D * c.A, 1)} · ${nf(c.L * c.A, 1)}`]), { c: ['<b>Total</b>', '', '', nf(L.reduce((s, c) => s + c.A, 0), 2), '', `<b>${nf(L.reduce((s, c) => s + c.D * c.A, 0), 1)} · ${nf(L.reduce((s, c) => s + c.L * c.A, 0), 1)}</b>`], cls: 'tot' }], 'num')
+    + '<p class="hint">Están incluidas en el metrado por nivel, en el peso sísmico (con su propio centro de masas) y en las cargas de las vigas que las reciben. La losa bajo una piscina o un tanque se diseña aparte para esa carga.</p>', { ref: 'E.020' });
+}
 
 /* ---------- render ---------- */
 function renderHeader() {
@@ -4254,6 +4286,8 @@ function applyField(el) {
 }
 const ACT = {
   tab: d => { if (d.sub) ST.sub = d.sub; goTab(d.tab); },
+  addesp: () => { const P = ST.P, R = ST.R; if (!Array.isArray(P.cargasEsp)) P.cargasEsp = []; const xs = R ? R.nodes.map(p => p.x) : [0, 4], ys = R ? R.nodes.map(p => p.y) : [0, 4], x0 = Math.min(...xs), y0 = Math.min(...ys); P.cargasEsp.push({ n: 'Tanque elevado', piso: P.geo.np, x0: +x0.toFixed(2), y0: +y0.toFixed(2), x1: +(x0 + 2).toFixed(2), y1: +(y0 + 2).toFixed(2), cm: 1500, cv: 0 }); recalc(); renderAll(); },
+  delesp: d => { ST.P.cargasEsp.splice(+d.idx, 1); recalc(); renderAll(); },
   sistema: d => { if (ST.P.sistema === d.v) return; ST.P.sistema = d.v; ST.P.sismo.sisX = ST.P.sismo.sisX || 'dual'; recalc(); goTab(TABS[d.v].some(x => x[0] === ST.tab) ? ST.tab : 'estructura'); },
   sub: d => { ST.sub = d.v; renderOut(); },
   alc: d => { const a = ST.P.alc, k = d.v; if (k === 'conZap') a.zap = true; else if (k === 'sinZap') a.zap = false; else if (k in a) a[k] = !a[k]; recalc(); renderAll(); toast(k === 'conZap' ? 'Cimentación incluida: zapatas' + (a.vcim ? ' y vigas de cimentación' : '') : k === 'sinZap' ? 'Sin cimentación: el modelo queda con la base empotrada' : `${(ALC.find(q => q[0] === k) || [0, k])[1]}: ${a[k] ? 'se diseña y se dibuja' : 'fuera del alcance'}`); },
@@ -4729,12 +4763,13 @@ const VIEWS_CA = {
     }
   },
   cargas: {
-    form: () => grp('Cargas de gravedad', fld('Uso de la edificación', 'cargas.uso', { wide: true, re: true, opts: USOS.map(u => [u[0], `${u[0]} · ${u[1]} kg/m²`]) }) + fld('Carga viva de piso', 'cargas.cv', { unit: 'kg/m²' }) + fld('Carga viva de azotea', 'cargas.cvt', { unit: 'kg/m²' }) + fld('Acabados de piso', 'cargas.acab', { unit: 'kg/m²' }) + fld('Acabados de azotea', 'cargas.acabT', { unit: 'kg/m²' }) + fld('Tabiquería repartida', 'cargas.tab', { unit: 'kg/m²' }) + fld('Muro sobre vigas perimetrales', 'cargas.perim', { unit: 'kg/m' }) + fld('Parapeto de azotea', 'cargas.parapeto', { unit: 'kg/m' }), 'E.020, Tabla 1 y Anexo 1. El peso propio de losa, vigas, columnas y placas se calcula solo.'),
+    form: () => grp('Cargas de gravedad', fld('Uso de la edificación', 'cargas.uso', { wide: true, re: true, opts: USOS.map(u => [u[0], `${u[0]} · ${u[1]} kg/m²`]) }) + fld('Carga viva de piso', 'cargas.cv', { unit: 'kg/m²' }) + fld('Carga viva de azotea', 'cargas.cvt', { unit: 'kg/m²' }) + fld('Acabados de piso', 'cargas.acab', { unit: 'kg/m²' }) + fld('Acabados de azotea', 'cargas.acabT', { unit: 'kg/m²' }) + fld('Tabiquería repartida', 'cargas.tab', { unit: 'kg/m²' }) + fld('Muro sobre vigas perimetrales', 'cargas.perim', { unit: 'kg/m' }) + fld('Parapeto de azotea', 'cargas.parapeto', { unit: 'kg/m' }), 'E.020, Tabla 1 y Anexo 1. El peso propio de losa, vigas, columnas y placas se calcula solo.') + espForm(),
     out() {
       const R = ST.R, Q = ST.P.cargas, n = R.n;
       return `<div class="g2">${card('Cargas unitarias de losa', tbl(['Concepto', 'Piso típico', 'Azotea'], [['Peso propio de la losa', nf(R.wl * 1000, 0), nf(R.wl * 1000, 0)], ['Acabados', nf(Q.acab, 0), nf(Q.acabT, 0)], ['Tabiquería', nf(Q.tab, 0), '—'], { c: ['<b>Carga muerta</b>', `<b>${nf(R.wDs(false) * 1000, 0)}</b>`, `<b>${nf(R.wDs(true) * 1000, 0)}</b>`], cls: 'tot' }, { c: ['<b>Carga viva</b>', `<b>${nf(Q.cv, 0)}</b>`, `<b>${nf(Q.cvt, 0)}</b>`], cls: 'tot' }], 'num') + '<p class="hint">Valores en kg/m².</p>', { ref: 'E.020' })
         + card('Peso sísmico por nivel', fig(chartStories({ n, title: 'Peso sísmico de cada piso', sub: 'carga muerta más la parte de la carga viva que indica la E.030', tipo: 'bar', series: [{ name: 'Peso', cls: 'sx', vals: R.levels.map(l => l.P) }], xlab: 'Peso sísmico P (t)', unit: 't', label: 'Peso sísmico por nivel', tipDec: 1 }), ''), { ref: 'E.030 Art. 31' })}</div>`
         + card('Metrado por nivel', tbl(['Nivel', 'Altura (m)', 'CM (t)', 'CV (t)', '% de CV', 'P = CM + %CV (t)', 'Masa (t·s²/m)', 'Centro de masas (m)'], [...R.levels.map(l => [`Piso ${l.k + 1}`, '+' + nf(l.z, 2), nf(l.PD, 1), nf(l.PL, 1), nf(l.pct * 100, 0), nf(l.P, 1), nf(l.m, 2), `${nf(l.xcm, 2)} ; ${nf(l.ycm, 2)}`]).reverse(), { c: ['<b>Total</b>', '', `<b>${nf(R.levels.reduce((s, l) => s + l.PD, 0), 1)}</b>`, `<b>${nf(R.levels.reduce((s, l) => s + l.PL, 0), 1)}</b>`, '', `<b>${nf(R.Ptot, 1)}</b>`, '', ''], cls: 'tot' }], 'num'))
+        + espCard(R)
         + card('Cargas repartidas en vigas del piso típico', fig(drawPlan(R, { noSlabDir: true, beamText: (fr, a) => { const e = fr.beamAt(0, a); return e ? `${nf(e.wD, 2)} | ${nf(e.wL, 2)}` : ''; } }), 'Sobre cada viga: carga muerta | carga viva, en t/m. Incluye el peso propio de la viga y el ancho tributario de la losa.'));
     }
   },
@@ -5832,7 +5867,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '5.7', dlg: null, del: null, dp: null, sw: false,
+  ver: '5.8', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -6018,8 +6053,8 @@ DLG.terminos = () => ['Términos de uso', `<div class="term"><h4>Qué es este pr
 function backupNag() { try { const n = libGet().length; if (!n) return; const now = Date.now(), t = +localStorage.getItem(KEY + '-bk') || +localStorage.getItem(KEY + '-bk0'); if (!t) { localStorage.setItem(KEY + '-bk0', String(now)); return; } if (now - t > 7 * 864e5) setTimeout(() => toast('Hace más de una semana que no guarda una copia de seguridad: Menú › Mis proyectos'), 2600); } catch (e) { } }
 /* solo en la versión completa (no en la de clientes) y una sola vez por dispositivo; si el almacenamiento falla, se muestra igual */
 function firstCasa(force) { if (LIC.on || (navigator.webdriver && !force)) return 0; let seen = false; try { seen = !!localStorage.getItem(KEY + '-casa'); if (!seen) localStorage.setItem(KEY + '-casa', '1'); } catch (e) { } if (seen) return 0; let kept = false; try { kept = !!keepCurrent(); } catch (e) { } ST.P = exampleCasa(true); return kept ? 2 : 1; }
-const EJ_BTNS = '<button type="button" class="btn" data-act="ejload" data-v="esq">Multifamiliar en esquina · 5 pisos</button><button type="button" class="btn" data-act="ejload" data-v="casa0">Vivienda de 3 pisos · como está en el plano</button><button type="button" class="btn" data-act="ejload" data-v="casa">Vivienda de 3 pisos · con placas (cumple)</button><button type="button" class="btn" data-act="ejload" data-v="casaA">Vivienda de 3 pisos · con muros de albañilería</button><button type="button" class="btn" data-act="ejload" data-v="edif">Edificio multifamiliar de 5 pisos</button>';
-ACT.ejload = d => { const kept = keepCurrent(), casa = d.v === 'casa' || d.v === 'casa0' || d.v === 'casaA'; ST.P = d.v === 'esq' ? exampleEsquina() : casa ? exampleCasa(d.v === 'casaA' ? 'alb' : d.v === 'casa0') : defaultProject(); recalc(); closeDlg(); goTab(d.v === 'casa0' ? 'estructura' : 'proyecto'); toast((d.v === 'casa0' ? 'Se cargó la vivienda tal como está en el plano' : d.v === 'casaA' ? 'Se cargó la vivienda con pórticos y muros de albañilería' : d.v === 'esq' ? 'Se cargó la vivienda multifamiliar en esquina' : casa ? 'Se cargó la vivienda de 3 pisos con placas' : 'Se cargó el edificio de 5 pisos') + (kept ? '; el proyecto anterior quedó en «Mis proyectos»' : '')); };
+const EJ_BTNS = '<button type="button" class="btn" data-act="ejload" data-v="esq">Multifamiliar en esquina · 5 pisos y azotea</button><button type="button" class="btn" data-act="ejload" data-v="casa0">Vivienda de 3 pisos · como está en el plano</button><button type="button" class="btn" data-act="ejload" data-v="casa">Vivienda de 3 pisos · con placas (cumple)</button><button type="button" class="btn" data-act="ejload" data-v="casaA">Vivienda de 3 pisos · con muros de albañilería</button><button type="button" class="btn" data-act="ejload" data-v="edif">Edificio multifamiliar de 5 pisos</button>';
+ACT.ejload = d => { const kept = keepCurrent(), casa = d.v === 'casa' || d.v === 'casa0' || d.v === 'casaA'; ST.P = d.v === 'esq' ? exampleEsquina() : casa ? exampleCasa(d.v === 'casaA' ? 'alb' : d.v === 'casa0') : defaultProject(); recalc(); closeDlg(); goTab(d.v === 'casa0' || d.v === 'esq' ? 'estructura' : 'proyecto'); toast((d.v === 'casa0' ? 'Se cargó la vivienda tal como está en el plano' : d.v === 'casaA' ? 'Se cargó la vivienda con pórticos y muros de albañilería' : d.v === 'esq' ? 'Se cargó la vivienda multifamiliar en esquina' : casa ? 'Se cargó la vivienda de 3 pisos con placas' : 'Se cargó el edificio de 5 pisos') + (kept ? '; el proyecto anterior quedó en «Mis proyectos»' : '')); };
 { const base = DLG.proy; DLG.proy = () => { const r = base(); return [r[0], r[1] + `<div class="bkp"><b>Proyectos de ejemplo</b><p class="hint">Ábralos para ver el programa con un caso completo. Su proyecto actual se conserva.</p><div class="mb">${EJ_BTNS}</div></div><div class="bkp"><b>Copia de seguridad</b><p class="hint">Un solo archivo con todos sus proyectos, para guardarlo en la nube o pasarlo a otro equipo.</p><div class="mb"><button type="button" class="btn" data-act="libexp">Descargar todos los proyectos</button><button type="button" class="btn" data-act="libimp">Restaurar desde un archivo</button></div></div>`]; }; }
 /* ---------- actualización visible: versión en la cabecera, aviso de versión nueva y novedades ---------- */
 APP.newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
@@ -6027,6 +6062,7 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['5.8', 'Cargas especiales y vivienda en esquina más fiel', [['Cargas › Cargas especiales por zona: piscina, tanque elevado, casetón o equipos sobre un rectángulo de la losa de cualquier nivel. Se reparten a las vigas y suman al peso sísmico en su propia posición; salen en una planta numerada y en la memoria.', 'cargas'], ['Ejemplo de multifamiliar en esquina más fiel a los planos: placas en C con sus alas en los ejes B y C, placas X en los ejes C y D, contorno real de los volados, y piscina y casetón de la azotea como cargas especiales.', 'estructura']]],
   ['5.7', 'Volados y multifamiliar en esquina', [['Volados de la losa por cada lado, con su carga, su peso sísmico y su acero.', 'estructura'], ['Ejemplo nuevo en Menú › Ejemplos: multifamiliar en esquina de 5 pisos, según sus planos.', '']]],
   ['5.6', 'Desfase de placas', [['Estructura › Placas: nueva columna «Desfase». Corre la placa a lo largo de su eje: con L/2 empieza en el nudo y con −L/2 termina en él. Una placa que arranca en una esquina o junto a una columna ya no necesita nudos auxiliares.', 'estructura'], ['La placa se une a su nudo con un brazo rígido: las vigas que llegan a ella toman su luz libre real y su peso va en su centro. Comprobado contra un modelo equivalente con el nudo en el centro de la placa: la rigidez lateral difiere menos de 0.2 %.', 'analisis'], ['La revisión «Muros dentro de la planta» considera el desfase y lo propone para corregir una placa que sale de la planta.', 'estructura']]],
   ['5.5', 'Memoria de zapatas paso a paso', [['Cada zapata aislada se calcula paso a paso, como en una hoja de cálculo: datos, presión sobre el suelo, presión última, flexión, cortante, punzonamiento, aplastamiento, anclaje, resumen y esquema final, con figuras a color.', 'diseno:zapatas'], ['Nueva verificación de aplastamiento en la unión columna–zapata (E.060 10.17) y anclaje con el mínimo de 20 cm.', 'diseno:zapatas'], ['El número de varillas de cada zapata respeta la separación indicada (antes podía faltar una).', 'planos'], ['La memoria en PDF y Word incluye el cálculo completo de la zapata seleccionada.', 'memoria']]],

@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.7
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.8
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,16 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.8
+- Cargas > Cargas especiales por zona: piscina, tanque elevado, casetón de escalera, equipos o
+  depósitos como una carga repartida sobre un rectángulo de la losa de cualquier nivel. Se
+  reparten a las vigas por ancho tributario, suman al metrado y al peso sísmico de ese nivel
+  con su propio centro de masas, y salen en una planta numerada y en la memoria.
+- El ejemplo de multifamiliar en esquina sigue más de cerca los planos: placas en C con sus
+  alas (columnas de 40 × 25) en los ejes B y C, placas en X en los ejes C y D, contorno real de
+  los volados (retranqueo lateral y escalón del frente), y la piscina y el casetón de la
+  azotea como cargas especiales en su sitio.
 
 NOVEDADES DE LA VERSIÓN 5.7
 - Volados de losa: en Estructura > Planta y alturas indique cuánto sale la losa en cada lado,
