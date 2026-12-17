@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.6
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 5.7
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ ES ESTA CARPETA
@@ -21,6 +21,14 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 5.7
+- Volados de losa: en Estructura > Planta y alturas indique cuánto sale la losa en cada lado,
+  medido desde la cara exterior. Su carga va a la viga de borde, su peso entra en el sismo,
+  se dibuja en la planta y en el 3D, y una verificación da el acero superior del volado.
+- Ejemplo nuevo: «Multifamiliar en esquina · 5 pisos» (Menú > Ejemplos), armado con los
+  planos de estructuración: columnas de 40 × 25, dos placas de 2.50 m en Y, dos de 1.25 m en
+  X, volados de 0.95 y 0.70 m y platea dentro del terreno de 5.875 × 14.20 m.
 
 NOVEDADES DE LA VERSIÓN 5.6
 - Desfase de placas: en Estructura > Placas, la nueva columna «Desfase» corre la placa a lo largo
