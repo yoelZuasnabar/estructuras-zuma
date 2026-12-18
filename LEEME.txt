@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.2
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.3
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,30 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.3
+- La cimentación no sale del terreno, tampoco hacia la calle. Si el terreno no está
+  definido, el límite es la cara exterior del edificio en cada lado que tiene una fila de
+  columnas: las zapatas del borde se hacen excéntricas y llevan su viga de conexión, y la
+  platea no vuela. Con el terreno definido (Proyecto > Terreno), el límite es el lote y las
+  zapatas pueden crecer hacia los retiros. Un proyecto guardado sin terreno cambia sus
+  zapatas del borde al abrirlo; para volver al comportamiento anterior, desmarque la
+  casilla «No sale de la cara exterior del edificio» en Proyecto > Suelo.
+- Azotea: las columnas y placas del borde suben hasta la altura del parapeto para
+  confinarlo (1.00 m por defecto; dato nuevo en Estructura > Planta y alturas). También
+  las que terminan en la terraza de un piso inferior. Se dibujan en el 3D, su peso entra
+  en el nivel donde terminan y su concreto, encofrado y acero, en el metrado. Rige cuando
+  la azotea tiene carga de parapeto (Cargas) y el techo es plano.
+- Memoria de cálculo en formato de expediente técnico (por defecto): carátula, contenido
+  con el número de página de cada capítulo y subcapítulo, numeración formal (1, 1.1,
+  1.2...), capítulo 1 con objeto, descripción, normas, materiales, cargas, suelo,
+  combinaciones, hipótesis, programa y símbolos; capítulo final de conclusiones y
+  recomendaciones, y bloque de firma y sello. Cada capítulo empieza en página nueva. Sale
+  igual en PDF y en Word (en Word el contenido es un campo que se actualiza). El formato
+  didáctico anterior sigue disponible con el selector Expediente / Didáctica.
+- Proyecto: dato opcional «Código del expediente», para la carátula.
+- Corregido en la memoria: las hipótesis del modelo describían columnas sin amplificación
+  por esbeltez y zapatas aisladas aunque el proyecto usara platea.
 
 NOVEDADES DE LA VERSIÓN 6.2
 - La escalera se modela en la vista 3D: los peldaños de sus dos tramos y el descanso a media
