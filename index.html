@@ -783,6 +783,10 @@ select:disabled{opacity:.55}
 .dw .tiet{fill:var(--el-foot,var(--ink-2));font:600 7.6px var(--f-m);paint-order:stroke;stroke:var(--paper);stroke-width:2.2px}
 .dw .cutm{stroke:var(--ink);stroke-width:2.6;stroke-linecap:butt}.dw .cuta{stroke:var(--ink);stroke-width:1.1;fill:var(--ink)}.dw .cutt{fill:var(--ink);font:700 11px var(--f-d);paint-order:stroke;stroke:var(--paper);stroke-width:2.4px}
 
+/* v6.5 · marca de cada franja de cálculo de la losa en la planta */
+.dw .frb{fill:var(--paper);stroke:var(--bar);stroke-width:1}
+.dw .frt{font:700 7px var(--f-m);fill:var(--bar);text-anchor:middle}
+
 </style>
 </head>
 <body>
@@ -800,7 +804,7 @@ select:disabled{opacity:.55}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v6.4 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v6.6 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -931,13 +935,13 @@ function defaultProject() {
       { nudo: '2A', ang: 0, L: 2.0, t: 25, desde: 1, hasta: 99 }, { nudo: '3D', ang: 0, L: 2.0, t: 25, desde: 1, hasta: 99 }
     ],
     alc: { losa: true, vigas: true, cols: true, placas: true, zap: true, vcim: true },
-    cargas: { uso: 'Viviendas', acab: 100, tab: 150, acabT: 100, cv: 200, cvt: 100, perim: 0, parapeto: 0 },
+    cargas: { uso: 'Viviendas', acab: 100, tab: 150, acabT: 100, cv: 200, cvt: 100, perim: 0, parapeto: 285 },
     sismo: { zona: 2, perfil: 'S2', vs30: 0, Sman: 1.2, Ts: 0, cat: 'C', sisX: 'dual', sisY: 'dual', ctX: 0, ctY: 0, metodo: 'modal', Tsel: 'ct', t085: false, auto: true, irrA: {}, irrP: {} },
     suelo: { qadm: 2.5, df: 1.5, gm: 1.8, sc: 200, hzmin: 60, lind: { izq: false, der: false, fre: false, fon: false, dist: 0 }, phi: 30, dentro: true, tipoCim: 'zap', platea: { h: 0, vol: 0.5 } },
     arq: { tabs: [], amb: [] }, paneles: [], cargasEsp: [], terreno: { on: false, frente: 0, fondo: 0, retIzq: 0, retFre: 0 }, planos: { estilo: 'cadw' },
     esc: { on: true, ancho: 1.2, paso: 25, cp: 17.5, desc: 1.2, t: 17, cv: 0, acab: 100, apoyo: 'ss', pisos: 0, pano: '', sent: '', lleg: 0 },
     etabs: { Tx: 0, Ty: 0, P: 0, Vx: 0, Vy: 0, Vdx: 0, Vdy: 0, drx: 0, dry: 0 },
-    costo: { gg: 10, util: 10, igv: 18, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5 } },
+    costo: { gg: 10, util: 10, igv: 18, arq: true, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5, TAB_CANTO: 60.22, TARR_INT: 33.48, TARR_EXT: 39.37, CIELO: 47.59, CONTRAPISO: 18.04, PISO_PORC: 83.01, PISO_CER: 60.95, PISO_CEM: 17.57, ZOC_CER: 84.09, CONTRAZ: 14.45, PUERTA_ING: 1703.5, PUERTA_INT: 596.75, VENTANA: 230, PINT_INT: 15.38, PINT_CIELO: 17.42, PINT_EXT: 17.9 } },
     alb: defaultAlb()
   };
 }
@@ -1006,7 +1010,7 @@ function exampleResidencia() { const P = defaultProject(); P.sistema = 'CA';
   g.nodes = [[A, Y4, 2], [B, Y4, 2], [C, Y4R, 2], [A, Y3, 2], [B, Y3, 0], [C, Y3, 0], [A, Y2, 2], [B, Y2, 0], [C, Y2, 0], [A, Y1, 2], [B, Y1, 0], [C, Y1, 0]].map(([x, y, top]) => ({ x, y, top }));   // top 2: llega al techo del 2.° piso (terraza y lavandería sin techo)
   g.beams = [[1, 2], [2, 3], [4, 5], [5, 6], [7, 8], [8, 9], [10, 11], [11, 12], [1, 4], [4, 7], [2, 5], [5, 8], [8, 11], [3, 6], [6, 9]];   // entre los ejes 1 y 2 de los costados no hay viga: ahí está la placa
   g.outline = [[A, Y4], [C, Y4], [C, Y1], [A, Y1]]; g.holes = []; g.vacios = [{ n: 'Doble altura de la sala', desde: 1, hasta: 1, x0: 5.07, y0: 4.30, x1: 10.80, y1: 7.65 }];
-  P.sec.colE = { b: 40, h: 25 }; P.sec.colB = { b: 40, h: 25 }; P.sec.colI = { b: 40, h: 25 }; P.sec.vx = { b: 25, h: 60 }; P.sec.vy = { b: 25, h: 40 }; Object.assign(P.sec.losa, { tipo: 'alig', h: 20, dir: 'Y' });   // vigas en X de 7.05 m de luz
+  P.sec.colE = { b: 40, h: 25 }; P.sec.colB = { b: 40, h: 25 }; P.sec.colI = { b: 40, h: 25 }; P.sec.vx = { b: 25, h: 60 }; P.sec.vy = { b: 25, h: 40 }; Object.assign(P.sec.losa, { tipo: 'alig', h: 25, dir: 'Y' });   // vigas en X de 7.05 m de luz · v6.5: losa de 25 cm, porque junto a la doble altura y la escalera quedan viguetas de un solo tramo de 4.05 m y con 20 cm la deflexión pasa de L/480
   P.placas = [{ nudo: 'N10', ang: 90, L: 3.5, t: 15, off: -1.625, desde: 1, hasta: 99 }, { nudo: 'N12', ang: 90, L: 3.5, t: 15, off: -1.625, desde: 1, hasta: 99 }, { nudo: '2B', ang: 0, L: 2.4, t: 25, off: -1.0, desde: 1, hasta: 99 }, { nudo: '2C', ang: 0, L: 2.4, t: 25, off: -1.0, desde: 1, hasta: 99 }, { nudo: '2A', ang: 90, L: 1.1, t: 25, off: 0.425, desde: 1, hasta: 99 }];
   Object.assign(P.cargas, { uso: 'Viviendas', cv: 200, cvt: 100, acab: 100, acabT: 100, tab: 150, perim: 560, parapeto: 285 });
   P.cargasEsp = [{ n: 'Gimnasio (sobrecarga hasta 400 kg/m²)', piso: 2, x0: 5.07, y0: 4.30, x1: 10.80, y1: 7.65, cm: 0, cv: 200 }];
@@ -2381,30 +2385,46 @@ function contEnvelope(spans, wd, wl) {
   const sols = pats.map(p => contBeam(spans, p.map(a => wd + a * wl)));
   return { sols, Mmax: (i, x) => Math.max(...sols.map(c => c.Mx(i, x))), Mmin: (i, x) => Math.min(...sols.map(c => c.Mx(i, x))), Vabs: (i, x) => Math.max(...sols.map(c => Math.abs(c.Vx(i, x)))) };
 }
-/* franja más exigida en la dirección de armado: se recorre la planta con líneas paralelas y se toman los apoyos (vigas) que corta cada una */
-function slabStrip(R, dir) {
-  const g = R.geo, nd = R.nodes, isX = dir === 'X', lo = isX ? g.y0 : g.x0, hi = isX ? g.y1 : g.x1, a0 = isX ? g.x0 : g.y0, bm = g.beams.filter(b => !(Math.abs(isX ? nd[b.j].y - nd[b.i].y : nd[b.j].x - nd[b.i].x) < 0.26 * b.L));
-  let best = null; const N = 60;
-  for (let q = 0; q < N; q++) {
+/* v6.5 · franjas de cálculo de la losa. Cada techo se recorre con líneas paralelas a la dirección de armado y se toman las vigas que corta cada una.
+   La franja se corta donde no hay losa (escalera, vacío de doble altura, retiro): una vigueta no cruza un hueco, así que los paños vecinos trabajan
+   como tramo extremo o como tramo simple. Las franjas con los mismos apoyos forman un grupo y de cada grupo se diseña la de mayor luz. */
+function slabStrips(R, dir) {
+  const g = R.geo, nd = R.nodes, isX = dir === 'X', lo = isX ? g.y0 : g.x0, hi = isX ? g.y1 : g.x1, nk = Math.max(1, ...nd.map(p => p.top || 0)), N = 60, G = new Map();
+  const bm = g.beams.filter(b => !(Math.abs(isX ? nd[b.j].y - nd[b.i].y : nd[b.j].x - nd[b.i].x) < 0.26 * b.L));
+  const slabAt = (u, c, k) => { const x = isX ? u : c, y = isX ? c : u; return g.insideAt(x, y, k) && !(g.voidAt && g.voidAt(x, y, k)); };
+  for (let k = 0; k < nk; k++) for (let q = 0; q < N; q++) {
     const c = lo + (hi - lo) * (q + 0.5) / N, hits = [];
-    for (const b of bm) { const p = nd[b.i], e = nd[b.j], u1 = isX ? p.y : p.x, u2 = isX ? e.y : e.x; if ((u1 - c) * (u2 - c) > 0 || u1 === u2) continue; const t = (c - u1) / (u2 - u1); hits.push({ s: (isX ? p.x + t * (e.x - p.x) : p.y + t * (e.y - p.y)), name: R.frames[b.al].name }); }
+    for (const b of bm) { if (b.top !== undefined && !(b.top > k)) continue; const p = nd[b.i], e = nd[b.j], u1 = isX ? p.y : p.x, u2 = isX ? e.y : e.x; if ((u1 - c) * (u2 - c) > 0 || u1 === u2) continue; const t = (c - u1) / (u2 - u1); hits.push({ s: (isX ? p.x + t * (e.x - p.x) : p.y + t * (e.y - p.y)), name: R.frames[b.al].name }); }
     hits.sort((x, y) => x.s - y.s); const hs = hits.filter((h, i) => i === 0 || h.s - hits[i - 1].s > 0.3);
     let run = [];
-    const close = () => { if (run.length >= 2) { const spans = run.slice(1).map((h, i) => h.s - run[i].s), mx = Math.max(...spans), sc = mx * 1000 + spans.length; if (!best || sc > best.sc + 1e-6) best = { sc, spans, sup: run.map(h => h.name), at: c, s0: run[0].s }; } run = []; };
-    hs.forEach((h, i) => { if (i > 0) { const m = (h.s + hs[i - 1].s) / 2; if (!g.insideAt(isX ? m : c, isX ? c : m, 0)) close(); } run.push(h); });
+    const close = () => { if (run.length >= 2) { const spans = run.slice(1).map((h, i) => h.s - run[i].s), sup = run.map(h => h.name), key = sup.join('>'), sc = Math.max(...spans) * 1000 + spans.length; let gr = G.get(key);
+        if (!gr) G.set(key, gr = { key, sc: -1, ks: new Set(), lines: [] }); if (sc > gr.sc + 1e-6) Object.assign(gr, { sc, spans, sup, at: c, s0: run[0].s, k0: k }); gr.ks.add(k); gr.lines.push({ k, q, c, s0: run[0].s, spans }); } run = []; };
+    hs.forEach((h, i) => { if (i > 0) { const a = hs[i - 1].s, L = h.s - a; if (![0.1, 0.3, 0.5, 0.7, 0.9].every(f => slabAt(a + f * L, c, k))) close(); } run.push(h); });
     close();
   }
-  if (!best) throw new Error('No se encontró una franja de losa apoyada en dos vigas en la dirección de armado: cambie la dirección de armado');
-  return best;
+  if (!G.size) throw new Error('No se encontró una franja de losa apoyada en dos vigas en la dirección de armado: cambie la dirección de armado');
+  const out = [...G.values()].map(gr => { const ks = [...gr.ks].sort((a, b) => a - b), bands = [];
+    for (const k of ks) { const ln = gr.lines.filter(l => l.k === k).sort((a, b) => a.q - b.q); let i0 = 0; for (let i = 1; i <= ln.length; i++) if (i === ln.length || ln[i].q !== ln[i - 1].q + 1) { const mid = ln[(i0 + i - 1) >> 1], w = (hi - lo) / N; bands.push({ k, c: mid.c, s0: mid.s0, spans: mid.spans, c0: ln[i0].c - w / 2, c1: ln[i - 1].c + w / 2 }); i0 = i; } }
+    return { key: gr.key, sc: gr.sc, spans: gr.spans, sup: gr.sup, at: gr.at, s0: gr.s0, ks, bands, full: nk }; });
+  return out;
 }
+/* se conserva el nombre anterior: la franja de mayor luz */
+function slabStrip(R, dir) { return slabStrips(R, dir).reduce((a, b) => (b.sc > a.sc + 1e-6 ? b : a)); }
+/* v6.5 · franjas que se muestran en tablas: las 6 más exigidas y, además, cualquiera que no cumpla; «techos 1 y 2», «techos 1 a 3», «todos los techos» */
+function slabFrShow(sl, max = 6) { const fr = sl.fr || [], list = fr.filter((f, i) => i < max || !f.ok || (f.def && !f.def.ok)); return { list, rest: fr.length - list.length, many: fr.length > 1 }; }
+function slabKsTxt(ks, full) { const a = ks.map(k => k + 1); if (full > 1 && a.length === full) return 'todos los techos'; if (a.length === 1) return `techo ${a[0]}`; const seg = a.every((v, i) => i === 0 || v === a[i - 1] + 1); return 'techos ' + (seg && a.length > 2 ? `${a[0]} a ${a[a.length - 1]}` : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]); }
+/* por qué una franja es distinta de la corrida: cuántos tramos tiene */
+function slabFrTipo(f) { const m = f.spans.length; return m === 1 ? 'un solo tramo' : `${m} tramos continuos`; }
 function designSlab(R) {
   if (R.two) { const s2 = designSlab2(R); if (s2) return s2; }
-  const P = R.P, fc = P.mat.fc, fy = P.mat.fy, lo = P.sec.losa, alig = lo.tipo === 'alig', h = lo.h, d = h - 3, dir = lo.dir === 'X' ? 'X' : 'Y', strip = slabStrip(R, dir), spans = strip.spans, bs = (dir === 'X' ? P.sec.vy.b : P.sec.vx.b) / 100;
-  const wD = R.wDs(false), wL = R.wLs(false), wu = 1.4 * wD + 1.7 * wL, anc = alig ? 0.4 : 1, w = wu * anc, cb = contEnvelope(spans, 1.4 * wD * anc, 1.7 * wL * anc), m = spans.length;
+  const P = R.P, fc = P.mat.fc, fy = P.mat.fy, lo = P.sec.losa, alig = lo.tipo === 'alig', h = lo.h, d = h - 3, dir = lo.dir === 'X' ? 'X' : 'Y', bs = (dir === 'X' ? P.sec.vy.b : P.sec.vx.b) / 100;
+  const wD = R.wDs(false), wL = R.wLs(false), wu = 1.4 * wD + 1.7 * wL, anc = alig ? 0.4 : 1, w = wu * anc;
   const bw = alig ? 10 : 100, bf = alig ? 40 : 100, Amin = alig ? E060.AsMin(bw, d, fc, fy) : 0.0018 * 100 * h, AmaxN = 0.75 * E060.rhoB(fc, fy) * bw * d;
   const optA = [['1 ø 3/8"', 0.71], ['1 ø 12 mm', 1.13], ['1 ø 1/2"', 1.29], ['2 ø 3/8"', 1.42], ['1 ø 1/2" + 1 ø 3/8"', 2.00], ['2 ø 1/2"', 2.58], ['1 ø 5/8" + 1 ø 1/2"', 3.28], ['2 ø 5/8"', 3.98]];
   const pick = As => { if (alig) { const o = optA.find(x => x[1] >= As - 1e-9) || optA[optA.length - 1]; return { txt: o[0], As: o[1], short: o[1] < As }; } for (const dia of ['3/8"', '1/2"', '5/8"']) { const s = roundS(Math.min(BAR[dia].a * 100 / As, 3 * h, 40), [40, 35, 30, 25, 20, 17.5, 15, 12.5, 10]); if (BAR[dia].a * 100 / s >= As - 1e-9) return { txt: `ø ${dia} @ ${fmtS(s)} m`, As: BAR[dia].a * 100 / s }; } return { txt: 'ø 5/8" @ 0.10 m', As: 19.9, short: As > 19.9 }; };
-  const secs = [], ds = d / 100; let Vu = 0;
+  const ds = d / 100, dbOf = t => (/5\/8/.test(t) ? 1.59 : /1\/2/.test(t) ? 1.27 : /12 mm/.test(t) ? 1.2 : 0.95), up5 = v => Math.ceil(v / 0.05 - 1e-9) * 0.05;
+  const phiVc = 0.85 * (alig ? 1.1 : 1) * 0.53 * Math.sqrt(fc) * bw * d / 1000;                // 8.11.8: +10 % en viguetas
+  const one = strip => { const spans = strip.spans, m = spans.length, cb = contEnvelope(spans, 1.4 * wD * anc, 1.7 * wL * anc), secs = []; let Vu = 0;
   for (let i = 0; i <= m; i++) {                         // apoyos (momento negativo en la cara)
     const ext = i === 0 || i === m; let Mu;
     if (ext) { const ln = spans[i === 0 ? 0 : m - 1] - bs; Mu = -w * ln * ln / 24; }           // 8.3.3: apoyo exterior monolítico con viga
@@ -2421,13 +2441,16 @@ function designSlab(R) {
   }
   /* v6.4 · corte de los bastones superiores, medido desde el eje del apoyo: hasta d, 12 db o ln/16 más allá del punto donde la envolvente deja de dar
      momento negativo (E.060, 12.12.3), y no menos que ln/4 desde la cara en apoyos interiores ni ln/5 en los extremos (práctica usual). Se redondea a 5 cm. */
-  const dbOf = t => (/5\/8/.test(t) ? 1.59 : /1\/2/.test(t) ? 1.27 : /12 mm/.test(t) ? 1.2 : 0.95), up5 = v => Math.ceil(v / 0.05 - 1e-9) * 0.05;
   const cutN = (i, side) => { const k = side < 0 ? i - 1 : i; if (k < 0 || k >= m) return null; const L = spans[k], ln = L - bs, ext = i === 0 || i === m, sc = secs.find(q => q.tipo === 'apoyo' && q.i === i); let x0 = 0;
     if (!ext) for (let q = 1; q <= 100; q++) { x0 = L * q / 200; if (cb.Mmin(k, side > 0 ? x0 : L - x0) >= -1e-6) break; }
     const mas = Math.max(d, 12 * dbOf(sc.txt), ln * 100 / 16) / 100, minL = bs / 2 + (ext ? ln / 5 : ln / 4); return { L: +up5(Math.max(x0 + mas, minL)).toFixed(2), x0, mas, minL, gob: x0 + mas >= minL ? 'inflexión' : 'mínimo' }; };
   const bast = secs.filter(q => q.tipo === 'apoyo').map(q => { const a = cutN(q.i, -1), b = cutN(q.i, 1); return { i: q.i, name: strip.sup[q.i], txt: q.txt, izq: a ? a.L : 0, der: b ? b.L : 0, a, b }; });
-  const phiVc = 0.85 * (alig ? 1.1 : 1) * 0.53 * Math.sqrt(fc) * bw * d / 1000;                // 8.11.8: +10 % en viguetas
-  return { alig, h, d, dir, strip, spans, bs, wD, wL, wu, w, anc, cb, secs, bast, Vu, phiVc, okV: Vu <= phiVc, Amin, temp: alig ? 'ø 6 mm @ 0.25 m en la losa superior de 5 cm' : `ø 3/8" @ ${fmtS(roundS(Math.min(0.71 * 100 / (0.0018 * 100 * h), 3 * h, 40), [40, 35, 30, 25, 20, 15]))} m (retracción y temperatura)`, ok: secs.every(s => s.ok) && Vu <= phiVc, okH: secs.filter(s => s.tipo === 'tramo').every(s => s.okH), okH25: h >= Math.max(...spans) * 100 / 25 - 1e-6, h25: Math.max(...spans) * 100 / 25 };
+  const tr = secs.filter(q => q.tipo === 'tramo'), ap = secs.filter(q => q.tipo === 'apoyo');
+  return { strip, spans, cb, secs, bast, Vu, okV: Vu <= phiVc, ok: secs.every(q => q.ok) && Vu <= phiVc, okH: tr.every(q => q.okH), reqT: Math.max(...tr.map(q => q.req)), reqA: Math.max(...ap.map(q => q.req)) }; };
+  /* todas las franjas distintas; manda la que pide más acero inferior (a igualdad, más acero superior y luego más luz) */
+  const fr = slabStrips(R, dir).map(one).sort((a, b) => (b.reqT - a.reqT) || (b.reqA - a.reqA) || (b.strip.sc - a.strip.sc)); fr.forEach((f, i) => { f.id = 'F' + (i + 1); f.strip.id = f.id; });
+  const gv = fr[0], strip = gv.strip, spans = gv.spans, cb = gv.cb, secs = gv.secs, bast = gv.bast, Vu = Math.max(...fr.map(f => f.Vu)), Lmx = Math.max(...fr.map(f => Math.max(...f.spans)));
+  return { alig, h, d, dir, strip, spans, bs, wD, wL, wu, w, anc, cb, secs, bast, Vu, phiVc, okV: Vu <= phiVc, Amin, temp: alig ? 'ø 6 mm @ 0.25 m en la losa superior de 5 cm' : `ø 3/8" @ ${fmtS(roundS(Math.min(0.71 * 100 / (0.0018 * 100 * h), 3 * h, 40), [40, 35, 30, 25, 20, 15]))} m (retracción y temperatura)`, ok: fr.every(f => f.ok), okH: fr.every(f => f.okH), okH25: h >= Lmx * 100 / 25 - 1e-6, h25: Lmx * 100 / 25, fr };
 }
 
 /* ---------- Zapata aislada: acero de una dirección y verificación completa (base de la memoria paso a paso) ---------- */
@@ -2601,14 +2624,16 @@ function deflex(L, sec, As, cont, M, fc, opt = {}) {
   return { Ig, Ie: IeT, Mcr: McrP, dD, dL, dT, dS, lam, xi0, limL, limT, rL: dL > 1e-9 ? L * 100 / dL : Infinity, rT: dT > 1e-9 ? L * 100 / dT : Infinity, nT: opt.frag === false ? 240 : 480, ok: dL <= limL + 1e-9 && dT <= limT + 1e-9 };
 }
 
-/* Losa: deflexiones de cada tramo de la franja crítica, con la carga viva en tramos alternados */
+/* Losa: deflexiones de cada tramo, con la carga viva en tramos alternados. v6.5: se calculan en todas las franjas de cálculo (sl.fr), no solo en la que manda */
 function slabDeflection(R, sl) {
   if (sl.two) return sl.def2;
-  const P = R.P, fc = P.mat.fc, sp = sl.spans, m = sp.length, anc = sl.anc, sec = sl.alig ? { bf: 40, hf: 5, bw: 10, h: sl.h, d: sl.d } : { bf: 100, hf: sl.h, bw: 100, h: sl.h, d: sl.d };
-  const sD = contBeam(sp, sl.wD * anc), pat = [0, 1].map(q => contBeam(sp, sp.map((_, i) => i % 2 === q ? sl.wL * anc : 0))), frag = (P.cargas.tab || 0) > 0;
-  const ap = sl.secs.filter(s => s.tipo === 'apoyo'), tr = sl.secs.filter(s => s.tipo === 'tramo'), mom = (s, i) => ({ m: s.Mx(i, sp[i] / 2), a: Math.min(0, s.M[i]), b: Math.min(0, s.M[i + 1]) });
-  const rows = sp.map((L, i) => { const r = deflex(L, sec, { m: tr[i].As, a: ap[i].As, b: ap[i + 1].As }, [i > 0, i < m - 1], { D: mom(sD, i), L: mom(pat[i % 2], i) }, fc, { frag, mes: mesTab(P) }); return { name: tr[i].name, L, ...r }; });
-  return { rows, frag, mes: mesTab(P), ok: rows.every(r => r.ok), worst: rows.reduce((a, b) => (b.dT / b.limT > a.dT / a.limT ? b : a)) };
+  const P = R.P, fc = P.mat.fc, anc = sl.anc, sec = sl.alig ? { bf: 40, hf: 5, bw: 10, h: sl.h, d: sl.d } : { bf: 100, hf: sl.h, bw: 100, h: sl.h, d: sl.d }, frag = (P.cargas.tab || 0) > 0, frs = sl.fr || [sl], many = frs.length > 1;
+  const of = f => { const sp = f.spans, m = sp.length, sD = contBeam(sp, sl.wD * anc), pat = [0, 1].map(q => contBeam(sp, sp.map((_, i) => i % 2 === q ? sl.wL * anc : 0)));
+    const ap = f.secs.filter(s => s.tipo === 'apoyo'), tr = f.secs.filter(s => s.tipo === 'tramo'), mom = (s, i) => ({ m: s.Mx(i, sp[i] / 2), a: Math.min(0, s.M[i]), b: Math.min(0, s.M[i + 1]) });
+    return sp.map((L, i) => { const r = deflex(L, sec, { m: tr[i].As, a: ap[i].As, b: ap[i + 1].As }, [i > 0, i < m - 1], { D: mom(sD, i), L: mom(pat[i % 2], i) }, fc, { frag, mes: mesTab(P) }); return { name: tr[i].name, fr: f.id || '', nom: many && f.id ? `${f.id} · ${tr[i].name.replace(/^Tramo /, '')}` : tr[i].name, L, ...r }; }); };
+  const peor = rw => rw.reduce((a, b) => (b.dT / b.limT > a.dT / a.limT ? b : a)), all = [];
+  for (const f of frs) { const rw = of(f); if (sl.fr) f.def = { rows: rw, ok: rw.every(r => r.ok), worst: peor(rw) }; all.push(...rw); }
+  return { rows: all, frag, mes: mesTab(P), ok: all.every(r => r.ok), worst: peor(all) };
 }
 
 /* Viga: deflexión con los momentos de servicio del análisis (sección rectangular, sin contar el ala de la losa) */
@@ -3297,23 +3322,43 @@ function planJoists(R, X, Y, isX, E) {
   for (let a = a0 + 0.25; a < a1 - 0.05; a += 0.4) { let run = null; for (let b = b0; b <= b1 + 1e-9; b += st) { const on = b < b1 - 1e-9 && ins(isX ? b + st / 2 : a, isX ? a : b + st / 2); if (on && run === null) run = b; if (!on && run !== null) { d += `M${P2(run, a)}L${P2(b, a)}`; run = null; } } if (run !== null) d += `M${P2(run, a)}L${P2(b1, a)}`; }   // el último tramo se cierra en el borde aunque el paso no caiga justo en él
   return d ? S.path(d, 'vig') : '';
 }
-/* v6.4 · armado típico de la losa en una dirección, dibujado sobre la franja de cálculo: acero inferior corrido en cada tramo y bastones superiores con su longitud a cada lado del eje del apoyo */
+/* v6.4 · armado de la losa en una dirección, dibujado sobre la franja de cálculo: acero inferior corrido en cada tramo y bastones superiores con su longitud a cada lado del eje del apoyo.
+   v6.5 · se dibuja en cada banda del primer techo que tiene una franja de cálculo distinta (junto a la escalera o a un vacío el armado cambia); hasta 8 bandas, las más exigidas primero */
+/* bandas del primer techo que se dibujan: las de 1.2 m de ancho o más, hasta 8, las más exigidas primero; la franja que manda se dibuja siempre */
+function slabBandsDrawn(sl) {
+  const all = []; for (const f of sl.fr || []) for (const b of f.strip.bands) if (b.k === 0) all.push({ f, b, w: b.c1 - b.c0 });
+  const out = all.filter(q => q.w >= 1.2).slice(0, 8), f1 = sl.fr && sl.fr[0];
+  if (f1 && !out.some(q => q.f === f1)) { const q = all.filter(x => x.f === f1).sort((x, y) => y.w - x.w)[0]; if (q) out.unshift({ f: q.f, w: 1.6, b: { ...q.b, c0: q.b.c - 0.8, c1: q.b.c + 0.8 } }); }
+  return { list: out, total: all.length, zonas: new Set(all.map(q => q.f.id)).size, dib: new Set(out.map(q => q.f.id)).size };
+}
 function planSlabRef(sl, X, Y, isX, R, s) {
-  const st = sl.strip, m = sl.spans.length, sup = [st.s0], off = 0.25, cw = 5.3 / s; for (const L of sl.spans) sup.push(sup[sup.length - 1] + L);
+  if (!sl.fr) return planSlabRef1(sl, X, Y, isX, R, s, null);
+  const bd = slabBandsDrawn(sl).list; if (!bd.length) return planSlabRef1(sl, X, Y, isX, R, s, null);
+  const tag = sl.fr.length > 1; return bd.map(q => planSlabRef1({ strip: { at: q.b.c, s0: q.b.s0 }, spans: q.b.spans, secs: q.f.secs, bast: q.f.bast, bs: sl.bs }, X, Y, isX, R, s, { c0: q.b.c0, c1: q.b.c1, id: tag ? q.f.id : '' })).join('');
+}
+function planSlabRef1(sl, X, Y, isX, R, s, band) {
+  const st = sl.strip, m = sl.spans.length, sup = [st.s0], wB = band ? band.c1 - band.c0 : 9, off = Math.min(0.25, wB * 0.14), tras = (sl.bast || []).some((b, i, l) => l[i + 1] && b.i < m && b.der + l[i + 1].izq > sl.spans[b.i] - 0.25), stg = !band ? 0.5 : !tras ? 0 : wB < 2.4 ? Math.min(0.5, wB * 0.3) : wB < 4.2 ? 0.36 : 0.5, cw = 5.3 / s; for (const L of sl.spans) sup.push(sup[sup.length - 1] + L);   /* v6.5: en bandas angostas todo se aprieta para no salir de la banda */
   /* se dibuja dentro del paño que contiene la franja de cálculo, a un lado de su centro, para no pisar las vigas ni las flechas */
   const ts = [...new Set(R.nodes.map(p => +(isX ? p.y : p.x).toFixed(2)))].sort((a, b) => a - b); let c = st.at;
   for (let i = 0; i + 1 < ts.length; i++) if (st.at >= ts[i] - 0.31 && st.at <= ts[i + 1] - 0.31 && ts[i + 1] - ts[i] > 1.6) { c = ts[i] + (ts[i + 1] - ts[i]) * 0.7; break; }
+  if (band) {   /* v6.5 · dentro de su banda, se busca el sitio que menos pisa las flechas de la dirección de armado (cuadrícula de unos 5 m, con el rótulo de la losa
+       del lado bajo) y los rótulos de las vigas (lado bajo si la losa se arma en X, lado alto si se arma en Y); a igualdad, hacia el 70 % del ancho */
+    const G0 = R.geo, aL = isX ? G0.Ly : G0.Lx, a0 = isX ? G0.y0 : G0.x0, nA = Math.max(1, Math.round(aL / 5)), arr = Array.from({ length: nA }, (_, i) => a0 + aL * (i + 0.5) / nA).filter(a => a > band.c0 && a < band.c1);
+    const tx = 12 / s, ov = (p, q) => Math.max(0, Math.min(p[1], q[1]) - Math.max(p[0], q[0])), zA = arr.map(a => [a - 16 / s, a + 3 / s]), zV = isX ? [band.c0, band.c0 + 16 / s] : [band.c1 - 16 / s, band.c1], pref = band.c0 + wB * 0.7;
+    const sc = cc => { const Pz = [cc - off - tx, cc - off + 2 / s], Bz = [cc + off - tx, cc + off + stg + tx + 1 / s], F = [Pz[0], Bz[1]]; let t = 0.05 * Math.abs(cc - pref) + 10 * (Math.max(0, band.c0 + 0.2 - F[0]) + Math.max(0, F[1] - band.c1 + 0.2))   /* 0.2 m: media viga de borde */ + 4 * ov(F, zV); for (const z of zA) t += 3 * ov(Pz, z) + ov(Bz, z); return t; };
+    let best = Infinity; for (let cc = band.c0 + 0.1; cc <= band.c1 - 0.1 + 1e-9; cc += 0.05) { const t = sc(cc); if (t < best - 1e-9) { best = t; c = cc; } } }
   const P2 = (u, v) => (isX ? [X(u), Y(v)] : [X(v), Y(u)]), seg = (u1, v1, u2, v2, cls) => { const a = P2(u1, v1), b = P2(u2, v2); return S.line(a[0], a[1], b[0], b[1], cls); };
   /* rótulo centrado en u junto a la línea v; far = del lado de abajo (o de la izquierda, si la losa se arma en Y) */
   const lab = (u, v, t, cls, far) => { const p = P2(u, v); return isX ? S.text(p[0], p[1] + (far ? 11 : -4), t, cls) : `<text x="${r1(p[0] + (far ? -4 : 11))}" y="${r1(p[1])}" text-anchor="middle" class="${cls}" transform="rotate(-90 ${r1(p[0] + (far ? -4 : 11))} ${r1(p[1])})">${esc(t)}</text>`; };
   /* solo se dibuja donde hay losa: en el paño de la escalera o de un vacío no va acero, y el bastón de ese lado termina en la viga */
   const g0 = R.geo, sc = R.stairC, vs = (R.vac || []).filter(q => q.A > 0 && q.k0 === 0), onS = (u, v) => { const x = isX ? u : v, y = isX ? v : u; return g0.insideAt(x, y, 0) && !(sc && x > sc.xa && x < sc.xb && y > sc.ya && y < sc.yb) && !vs.some(q => x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1); };
-  { const ok = cc => sl.spans.every((L, k) => onS(sup[k] + L / 2, cc)), bay = ts.findIndex((t, i) => i + 1 < ts.length && c > t && c < ts[i + 1]); if (bay >= 0 && !ok(c)) for (const f of [0.5, 0.3, 0.85, 0.15]) { const cc = ts[bay] + (ts[bay + 1] - ts[bay]) * f; if (ok(cc)) { c = cc; break; } } }
-  let g = '';
+  { const ok = cc => (!band || (cc > band.c0 + 0.2 && cc < band.c1 - 0.2)) && sl.spans.every((L, k) => onS(sup[k] + L / 2, cc)), bay = ts.findIndex((t, i) => i + 1 < ts.length && c > t && c < ts[i + 1]); if (!band && bay >= 0 && !ok(c)) for (const f of [0.5, 0.3, 0.85, 0.15]) { const cc = ts[bay] + (ts[bay + 1] - ts[bay]) * f; if (ok(cc)) { c = cc; break; } } }
+  let g = '', mk = 0;
   for (let k = 0; k < m; k++) { const t = sl.secs.find(q => q.tipo === 'tramo' && q.i === k); if (!t || !onS(sup[k] + sl.spans[k] / 2, c)) continue; const u1 = sup[k] + 0.1, u2 = sup[k + 1] - 0.1, v = c - off;
-    g += seg(u1, v, u2, v, 'rpos') + seg(u1, v, u1, v + 0.13, 'rpos') + seg(u2, v, u2, v + 0.13, 'rpos') + lab((u1 + u2) / 2, v, `${t.txt} inf.`, 'rtx rp', true); }
+    g += seg(u1, v, u2, v, 'rpos') + seg(u1, v, u1, v + 0.13, 'rpos') + seg(u2, v, u2, v + 0.13, 'rpos') + lab((u1 + u2) / 2, v, `${t.txt} inf.`, 'rtx rp', true);
+    if (band && band.id && !mk) { mk = 1; const q = P2(u1 + Math.min(0.55, (u2 - u1) * 0.16), v); g += `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="6.5" class="frb"/>` + S.text(q[0], q[1] + 2.6, band.id, 'frt'); } }   /* marca de la franja, sobre su acero inferior */
   for (const b of sl.bast) { const u = sup[b.i], odd = b.i % 2 === 1, hasL = b.i > 0 && onS(u - sl.spans[b.i - 1] / 2, c), hasR = b.i < m && onS(u + sl.spans[b.i] / 2, c); if (!hasL && !hasR) continue;
-    const ext = !hasL || !hasR, u1 = hasL ? u - b.izq : u - sl.bs / 2 + 0.05, u2 = hasR ? u + b.der : u + sl.bs / 2 - 0.05, v = c + off + (odd ? 0.5 : 0);   // alternados: dos bastones que se traslapan no se confunden
+    const ext = !hasL || !hasR, u1 = hasL ? u - b.izq : u - sl.bs / 2 + 0.05, u2 = hasR ? u + b.der : u + sl.bs / 2 - 0.05, v = c + off + (odd ? stg : 0);   // alternados: dos bastones que se traslapan no se confunden
     g += seg(u1, v, u2, v, 'rneg') + seg(u1, v, u1, v - 0.13, 'rneg') + seg(u2, v, u2, v - 0.13, 'rneg');
     if (ext) { const t = `${b.txt} · ${nf(hasR ? b.der : b.izq, 2)}`, hw = t.length * cw / 2 + 0.08; g += lab(hasR ? u + hw : u - hw, v, t, 'rtx rn', !odd); }   // en el extremo, el rótulo arranca en el borde y va hacia dentro
     else { const hm = b.txt.length * cw / 2, hn = 4 * cw / 2, gap = hm + hn + 4 / s; g += lab(u, v, b.txt, 'rtx rn', !odd) + lab(u - Math.max(b.izq / 2, gap), v, nf(b.izq, 2), 'rtx rn', !odd) + lab(u + Math.max(b.der / 2, gap), v, nf(b.der, 2), 'rtx rn', !odd); } }
@@ -3352,7 +3397,7 @@ function drawPlan(R, o = {}) {
         const cx = isX ? x + (dp - dm) / 2 : x, cy = isX ? y : y + (dp - dm) / 2, key = Math.round(cx * 2) + '|' + Math.round(cy * 2); if (done.has(key)) continue; done.add(key);
         const L = (dp + dm) * 0.3 * s, px_ = X(cx), py = Y(cy);
         g += isX ? S.arrow(px_, py, px_ + L, py, 'sdir') + S.arrow(px_, py, px_ - L, py, 'sdir') : S.arrow(px_, py, px_, py + L, 'sdir') + S.arrow(px_, py, px_, py - L, 'sdir');
-        if (first) { first = false; const t = `${P.sec.losa.tipo === 'alig' ? 'Aligerado' : 'Losa maciza'} h = ${nf(P.sec.losa.h / 100, 2)}`; g += isX ? S.text(px_, py - 6, t, 'bt') : rtext(px_ - 6, py, t, -90); }
+        if (first) { first = false; const t = `${P.sec.losa.tipo === 'alig' ? 'Aligerado' : 'Losa maciza'} h = ${nf(P.sec.losa.h / 100, 2)}`; g += isX ? S.text(px_, o.losaRef && o.losaRef.bast ? py + 12 : py - 6, t, 'bt') : rtext(px_ - 6, py, t, -90); }   /* v6.5: con el armado dibujado, el rótulo va debajo de la flecha y el acero encima */
       }
     }
   }
@@ -4312,8 +4357,8 @@ function checksCA(R, Dg) {
   if (on('placas') && Dg.walls.length) { const wb = Dg.walls.filter(w => !w.ok || !w.okV), wm = Dg.walls.reduce((a, b) => (b.dc > a.dc ? b : a)); add('E.060', 'Placas: flexocompresión y cortante', wb.length ? `${wb.length} de ${Dg.walls.length} no cumplen (p. ej. ${wb[0].id})` : `${Dg.walls.length} placas cumplen · D/C máx ${nf(wm.dc)} en ${wm.id}`, wb.length ? 'bad' : 'ok', '21.9'); const be = Dg.walls.filter(w => w.borde); if (be.length) add('E.060', 'Placas: elementos de borde', `${be.length} placa(s) requieren elementos de borde confinados (c ≥ c límite)`, 'info', '21.9.7.4'); }
   if (on('losa')) {
     const sl = Dg.slab, df = sl.def, w = df.worst;
-    add('E.060', 'Losa: flexión y cortante', sl.ok ? 'cumple en todos los tramos y apoyos' : (sl.okV ? 'acero insuficiente con las barras previstas' : `Vu = ${nf(sl.Vu)} t > φVc = ${nf(sl.phiVc)} t: use ensanches o más peralte`), sl.ok ? 'ok' : 'bad', 'Cap. 8 a 11');
-    add('E.060', 'Losa: deflexiones', `calculadas con la sección fisurada, ${mesT(df.mes)}: en el tramo ${w.name.replace(/^Tramo /, '')}, diferida + viva = ${nf(w.dT, 2)} cm = ${Ln(w.rT)} ${w.dT <= w.limT + 1e-9 ? '≤' : '>'} L/${w.nT} y viva = ${nf(w.dL, 2)} cm = ${Ln(w.rL)} ${w.dL <= w.limL + 1e-9 ? '≤' : '>'} L/360`, df.ok ? 'ok' : 'bad', '9.6.2 · Tabla 9.2');
+    add('E.060', 'Losa: flexión y cortante', sl.ok ? (sl.fr && sl.fr.length > 1 ? `cumple en los tramos y apoyos de las ${sl.fr.length} franjas de cálculo (la losa se corta en ${R.stairC ? 'la escalera' : 'los vacíos'}${R.stairC && (R.vac || []).some(v => v.A > 0) ? ' y en los vacíos' : ''}${!R.stairC && !(R.vac || []).some(v => v.A > 0) ? ' y retiros' : ''}); manda ${sl.fr[0].id}, de ${slabFrTipo(sl.fr[0])}` : 'cumple en todos los tramos y apoyos') : (sl.okV ? 'acero insuficiente con las barras previstas' : `Vu = ${nf(sl.Vu)} t > φVc = ${nf(sl.phiVc)} t: use ensanches o más peralte`), sl.ok ? 'ok' : 'bad', 'Cap. 8 a 11');
+    add('E.060', 'Losa: deflexiones', `calculadas con la sección fisurada, ${mesT(df.mes)}: en el tramo ${w.name.replace(/^Tramo /, '')}${w.fr && sl.fr && sl.fr.length > 1 ? ` de la franja ${w.fr}` : ''}, diferida + viva = ${nf(w.dT, 2)} cm = ${Ln(w.rT)} ${w.dT <= w.limT + 1e-9 ? '≤' : '>'} L/${w.nT} y viva = ${nf(w.dL, 2)} cm = ${Ln(w.rL)} ${w.dL <= w.limL + 1e-9 ? '≤' : '>'} L/360`, df.ok ? 'ok' : 'bad', '9.6.2 · Tabla 9.2');
   }
   if (on('zap')) {
     const F = Dg.foots, WF = Dg.wfoots || [], T = Dg.ties, fb = F.filter(f => !f.ok);
@@ -4425,7 +4470,7 @@ function adviseCA(R, Dg, C) {
   const row = o => { rows.push(o); return o; }, alc = Dg.alc || {}, on = k => alc[k] !== false, Ln = v => !isFinite(v) || v > 9999 ? 'menos de L/9999' : 'L/' + nf(v, 0);
   /* --- losa --- */
   if (on('losa')) {
-    const sl = Dg.slab, df = sl.def, Lm = Math.max(...sl.spans), hreq = Lm * 100 / 25, alig = S.losa.tipo === 'alig', why = [];
+    const sl = Dg.slab, df = sl.def, Lm = sl.fr ? Math.max(...sl.fr.map(f => Math.max(...f.spans))) : Math.max(...sl.spans), hreq = Lm * 100 / 25, alig = S.losa.tipo === 'alig', why = [];
     if (!sl.ok) why.push(sl.okV ? 'el acero previsto no alcanza' : `cortante Vu = ${nf(sl.Vu, 2)} t > φVc = ${nf(sl.phiVc, 2)} t`);
     if (!df.ok) { const w = df.worst; why.push(w.dT > w.limT ? `deflexión diferida + viva = ${Ln(w.rT)} > L/${w.nT} en el ${w.name.toLowerCase()}` : `deflexión por carga viva = ${Ln(w.rL)} > L/360 en el ${w.name.toLowerCase()}`); }
     let hs = null; if (why.length) { const need = S.losa.h + 1; hs = alig ? [17, 20, 25, 30].find(o => o >= need - 1e-9) || null : Math.min(40, up5(need)); if (hs === S.losa.h) hs = null; }
@@ -5010,8 +5055,59 @@ const KGM = { '6 mm': 0.222, '8 mm': 0.395, '3/8"': 0.56, '12 mm': 0.888, '1/2"'
 const nfm = (v, d = 2) => (+v || 0).toLocaleString('es-PE', { minimumFractionDigits: d, maximumFractionDigits: d });
 const kgm = d => KGM[d] || (BAR[d] ? BAR[d].a * 0.785 : 0.56);
 const ldm = d => Math.max(0.3, 0.4 * (BAR[d] ? BAR[d].d : 1.59));                 // empalme o anclaje ≈ 40 db (m)
-const PU_REF = { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5 };
+const PU_REF = { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5, TAB_CANTO: 60.22, TARR_INT: 33.48, TARR_EXT: 39.37, CIELO: 47.59, CONTRAPISO: 18.04, PISO_PORC: 83.01, PISO_CER: 60.95, PISO_CEM: 17.57, ZOC_CER: 84.09, CONTRAZ: 14.45, PUERTA_ING: 1703.5, PUERTA_INT: 596.75, VENTANA: 230, PINT_INT: 15.38, PINT_CIELO: 17.42, PINT_EXT: 17.9 };
 const PU_LAB = [['EXC_ZAP', 'Excavación', 'm3'], ['EXC_MAS', 'Excavación masiva', 'm3'], ['REL_PROP', 'Relleno compactado', 'm3'], ['ELIM', 'Eliminación de excedente', 'm3'], ['SOLADO', 'Solado e = 4"', 'm2'], ['CONC', 'Concreto', 'm3'], ['ACERO', 'Acero de refuerzo', 'kg'], ['ENC_VCIM', 'Encofrado de vigas de cimentación', 'm2'], ['ENC_COL', 'Encofrado de columnas', 'm2'], ['ENC_PLACA', 'Encofrado de placas', 'm2'], ['ENC_VIGA', 'Encofrado de vigas', 'm2'], ['ENC_LOSA', 'Encofrado de losa', 'm2'], ['ENC_ESC', 'Encofrado de escaleras', 'm2'], ['MURO_SOGA', 'Muro de ladrillo de soga', 'm2'], ['MURO_CAB', 'Muro de ladrillo de cabeza', 'm2'], ['LADR_TECHO', 'Ladrillo de techo', 'und']];
+/* v6.5 · metrado de arquitectura, para presupuestar la obra completa en Presupuestos ZUMA.
+   Fachadas y medianeras: un muro por vano perimetral, entre columnas y bajo la viga, con la ventana o la puerta de ingreso que dibuja la arquitectura
+   (los vanos con muro de albañilería confinada ya están en su partida). Parapetos de la azotea con su altura. Tabiques hasta el fondo de la losa,
+   con su puerta de 2.10 m. Ambientes: contrapiso, piso según el uso, zócalos y contrazócalos. Cielorraso del área de cada techo. */
+const PU_LAB_ARQ = [['TAB_CANTO', 'Tabique de ladrillo de canto', 'm2'], ['TARR_INT', 'Tarrajeo de muros interiores', 'm2'], ['TARR_EXT', 'Tarrajeo de muros exteriores', 'm2'], ['CIELO', 'Tarrajeo de cielorraso', 'm2'], ['CONTRAPISO', 'Contrapiso e = 4 cm', 'm2'], ['PISO_PORC', 'Piso de porcelanato', 'm2'], ['PISO_CER', 'Piso de cerámico', 'm2'], ['PISO_CEM', 'Piso de cemento pulido', 'm2'], ['ZOC_CER', 'Zócalo de cerámico', 'm2'], ['CONTRAZ', 'Contrazócalo', 'm'], ['PUERTA_ING', 'Puerta principal', 'und'], ['PUERTA_INT', 'Puerta interior', 'und'], ['VENTANA', 'Ventana de aluminio', 'm2'], ['PINT_INT', 'Pintura de muros interiores', 'm2'], ['PINT_CIELO', 'Pintura de cielorraso', 'm2'], ['PINT_EXT', 'Pintura de muros exteriores', 'm2']];
+function metradoArq(R, hl) {
+  const P = R.P, A = {}, add = (k, v) => { A[k] = (A[k] || 0) + Math.max(0, v); }, v = k => A[k] || 0, DH = 2.1, pisos = [];
+  const panOn = (e, k) => (R.pans || []).some(w => w.k === k && ((w.i === e.i && w.j === e.j) || (w.i === e.j && w.j === e.i)));
+  for (let k = 0; k < R.n; k++) {
+    let fm = 0, fv = 0, tm = 0, nd = 0, pa = 0;
+    for (const w of arqBays(R, k)) {
+      if (panOn(w.e, k)) continue;
+      const op = w.blind ? 0 : w.ww * (w.head - w.sill), net = Math.max(0, w.L * w.hh - op);
+      add('MF', net); add('TI', net); if (!w.lind) add('TE', net); fm += net;
+      if (!w.blind) { if (w.door) add('PING', 1); else { add('VEN', op); fv += op; } }
+    }
+    if (R.par && R.par.hay && R.par.h > 0 && !(R.roof && k === R.n - 1)) for (const w of arqBays(R, k, true)) { const a = Math.max(0, w.e.L - w.e.halfL - w.e.halfR) * R.par.h; add('MP', a); add('TE', 2 * a); fm += a; }
+    const ht = Math.max(0.5, R.hs[k] - hl);
+    for (const t of arqTabs(R, k)) { const a = Math.max(0, t.L * ht - (t.door ? t.door * DH : 0)); add(t.t >= 0.14 ? 'TS' : 'TC', a); add('TI', 2 * a); tm += a; if (t.door) { add('PINT', 1); nd++; } }
+    for (const a of ((P.arq || {}).amb || [])) {
+      if (Math.round(+a.piso || 1) !== k + 1 || a.tipo === 'piscina') continue; const w = Math.abs(+a.x1 - +a.x0), h = Math.abs(+a.y1 - +a.y0); if (w < 0.5 || h < 0.5) continue;
+      const ar = w * h, pe = 2 * (w + h), t = a.tipo; add('CP', ar); pa += ar;
+      if (['bano', 'cocina', 'lavanderia', 'terraza'].includes(t)) add('PC', ar); else if (['cochera', 'deposito', 'patio'].includes(t)) add('PCE', ar); else { add('PP', ar); add('CZ', pe); }
+      if (t === 'bano') add('ZC', pe * 1.8); else if (t === 'cocina' || t === 'lavanderia') add('ZC', pe * 0.6);
+    }
+    add('CI', R.levels[k].A);
+    pisos.push(`P${k + 1}: muros ${nf(fm + tm, 1)} m², ventanas ${nf(fv, 1)} m², ${nd} puerta${nd === 1 ? '' : 's'}${pa ? `, pisos ${nf(pa, 1)} m²` : ''}`);
+  }
+  const AR = ['ARQUITECTURA'], r = (sub, clave, desc, und, met, det) => [AR.concat(sub), clave, clave, desc, und, met, det || ''], noAmb = !v('CP');
+  return { resumen: pisos.join(' · '), sinAmb: noAmb, spec: [
+    r('MUROS Y TABIQUES', 'MURO_SOGA', 'Muro de ladrillo King Kong de soga en fachadas y medianeras, mortero 1:4', 'm2', v('MF'), 'Vanos entre columnas, bajo la viga, descontando ventanas y la puerta de ingreso'),
+    r('MUROS Y TABIQUES', 'MURO_SOGA', 'Muro de ladrillo King Kong de soga en parapetos de azotea', 'm2', v('MP'), R.par && R.par.h ? `Parapeto de ${nf(R.par.h, 2)} m` : ''),
+    r('MUROS Y TABIQUES', 'MURO_SOGA', 'Tabique de ladrillo King Kong de soga, mortero 1:4', 'm2', v('TS'), 'Tabiques de 14 cm o más, hasta el fondo de la losa'),
+    r('MUROS Y TABIQUES', 'TAB_CANTO', 'Tabique de ladrillo King Kong de canto, mortero 1:4', 'm2', v('TC'), 'Tabiques de menos de 14 cm, hasta el fondo de la losa'),
+    r('REVOQUES Y ENLUCIDOS', 'TARR_INT', 'Tarrajeo de muros interiores, mortero 1:5, e = 1.5 cm', 'm2', v('TI'), 'Cara interior de fachadas y las dos caras de los tabiques'),
+    r('REVOQUES Y ENLUCIDOS', 'TARR_EXT', 'Tarrajeo de muros exteriores, mortero 1:5, e = 1.5 cm', 'm2', v('TE'), 'Fachadas que no dan a un vecino y las dos caras de los parapetos'),
+    r('REVOQUES Y ENLUCIDOS', 'CIELO', 'Tarrajeo de cielorraso, mortero 1:5', 'm2', v('CI'), 'Área de cada techo'),
+    r('PISOS Y CONTRAPISOS', 'CONTRAPISO', 'Contrapiso e = 4 cm, mortero 1:5', 'm2', v('CP'), 'Ambientes de Estructura › Arquitectura, sin la piscina'),
+    r('PISOS Y CONTRAPISOS', 'PISO_PORC', 'Piso de porcelanato 60 × 60 cm', 'm2', v('PP'), 'Salas, comedores, dormitorios, oficinas y demás ambientes secos'),
+    r('PISOS Y CONTRAPISOS', 'PISO_CER', 'Piso de cerámico antideslizante 45 × 45 cm', 'm2', v('PC'), 'Baños, cocina, lavandería y terrazas'),
+    r('PISOS Y CONTRAPISOS', 'PISO_CEM', 'Piso de cemento pulido y bruñado', 'm2', v('PCE'), 'Cochera, depósitos y patios'),
+    r('ZÓCALOS Y CONTRAZÓCALOS', 'ZOC_CER', 'Zócalo de cerámico 30 × 60 cm', 'm2', v('ZC'), 'Baños a 1.80 m de altura; cocina y lavandería a 0.60 m'),
+    r('ZÓCALOS Y CONTRAZÓCALOS', 'CONTRAZ', 'Contrazócalo de porcelanato h = 10 cm', 'm', v('CZ'), 'Perímetro de los ambientes con porcelanato'),
+    r('CARPINTERÍA', 'PUERTA_ING', 'Puerta principal de madera apanelada, con marco, bisagras y cerradura', 'und', v('PING'), 'Puerta de ingreso en el frente'),
+    r('CARPINTERÍA', 'PUERTA_INT', 'Puerta contraplacada de madera 0.90 × 2.10 m, con marco y accesorios', 'und', v('PINT'), 'Vanos de puerta de los tabiques'),
+    r('CARPINTERÍA', 'VENTANA', 'Ventana de aluminio con vidrio de 6 mm, suministro e instalación', 'm2', v('VEN'), 'Ventanas de las fachadas: alféizar 0.90 m, dintel 2.10 m'),
+    r('PINTURA', 'PINT_INT', 'Pintura látex en muros interiores, imprimante y dos manos', 'm2', Math.max(0, v('TI') - v('ZC')), 'Tarrajeo interior menos zócalos'),
+    r('PINTURA', 'PINT_CIELO', 'Pintura látex en cielorraso, imprimante y dos manos', 'm2', v('CI'), ''),
+    r('PINTURA', 'PINT_EXT', 'Pintura látex en muros exteriores, imprimante y dos manos', 'm2', v('TE'), '')
+  ] };
+}
 function metradoCA(R, Dg) {
   const P = R.P, fc = P.mat.fc, fy = P.mat.fy, df = Math.max(0, +P.suelo.df || 0), alc = Dg.alc || {}, lo = P.sec.losa, alig = lo.tipo === 'alig', hl = lo.h / 100;
   const A = {}, items = [], r2 = x => Math.round(x * 100) / 100;
@@ -5169,11 +5265,13 @@ function metradoCA(R, Dg) {
     [CA.concat('ESCALERAS'), 'ENC_ESC', 'ENC_ESC', 'Encofrado y desencofrado de escaleras', 'm2', v('E_ESC'), 'Fondo de la losa, contrapasos y costados'],
     [CA.concat('ESCALERAS'), 'ACERO', 'ACERO', `Acero de refuerzo ${cy} en escaleras`, 'kg', v('A_ESC'), '']
   ];
+  const arqOn = !P.costo || P.costo.arq !== false, AQ = arqOn ? metradoArq(R, hl) : null; if (AQ) spec.push(...AQ.spec);
+  spec.sort((a, b) => (a[0][0] === 'ARQUITECTURA') - (b[0][0] === 'ARQUITECTURA'));   // la arquitectura va al final del presupuesto
   const pu = Object.assign({}, PU_REF, (P.costo && P.costo.pu) || {}), c = P.costo || { gg: 10, util: 10, igv: 18 };
   const rows = spec.filter(s => s[5] > 0.004).map(([ruta, clave, pk, desc, und, met, det]) => { const m = und === 'und' ? Math.ceil(met) : r2(met), p = +pu[pk] || 0; return { ruta, clave, desc, und, met: m, pu: p, parcial: r2(m * p), det }; });
   const cd = r2(rows.reduce((s, r) => s + r.parcial, 0)), gg = r2(cd * (+c.gg || 0) / 100), ut = r2(cd * (+c.util || 0) / 100), sub = r2(cd + gg + ut), igv = r2(sub * (+c.igv || 0) / 100), total = r2(sub + igv);
   const area = R.levels.reduce((s, l) => s + l.A, 0), conc = rows.filter(r => r.clave.startsWith('CONC')).reduce((s, r) => s + r.met, 0), ace = rows.filter(r => r.clave === 'ACERO').reduce((s, r) => s + r.met, 0), enc = rows.filter(r => r.clave.startsWith('ENC')).reduce((s, r) => s + r.met, 0);
-  return { rows, items, desp, cd, gg, ut, sub, igv, total, area, conc, ace, enc, losaA, c, pie: [['Costo directo', cd], [`Gastos generales (${nf(+c.gg || 0, 1)} %)`, gg], [`Utilidad (${nf(+c.util || 0, 1)} %)`, ut], ['Subtotal', sub], [`IGV (${nf(+c.igv || 0, 0)} %)`, igv], ['Costo total del casco estructural', total]] };
+  return { rows, items, desp, cd, gg, ut, sub, igv, total, area, conc, ace, enc, losaA, c, pie: [['Costo directo', cd], [`Gastos generales (${nf(+c.gg || 0, 1)} %)`, gg], [`Utilidad (${nf(+c.util || 0, 1)} %)`, ut], ['Subtotal', sub], [`IGV (${nf(+c.igv || 0, 0)} %)`, igv], [arqOn ? 'Costo total estimado de la obra' : 'Costo total del casco estructural', total]], arqOn, arq: AQ };
 }
 function metradoJSON(M) {
   const P = ST.P;
@@ -5181,7 +5279,9 @@ function metradoJSON(M) {
     partidas: M.rows.map(r => ({ ruta: r.ruta, clave: r.clave, desc: r.desc, und: r.und, metrado: r.met, detalle: r.det || '' })) }, null, 1);
 }
 function metradoForm() {
-  return grp('Precios unitarios', PU_LAB.map(([k, l, u]) => fld(k === 'CONC' ? `${l} f'c = ${ST.P.mat.fc}` : l, 'costo.pu.' + k, { unit: 'S/ por ' + u, step: 0.01, min: 0 })).join(''), 'Sin IGV. Son referenciales: cámbielos por los de su zona. En Presupuestos ZUMA cada partida toma el precio de su propio análisis.')
+  return grp('Alcance', fld('Incluir arquitectura: muros, revoques, pisos, carpintería y pintura', 'costo.arq', { type: 'chk' }), 'Sin marcar, el metrado y el costo son solo del casco estructural.')
+    + grp('Precios unitarios', PU_LAB.map(([k, l, u]) => fld(k === 'CONC' ? `${l} f'c = ${ST.P.mat.fc}` : l, 'costo.pu.' + k, { unit: 'S/ por ' + u, step: 0.01, min: 0 })).join(''), 'Sin IGV. Son referenciales: cámbielos por los de su zona. En Presupuestos ZUMA cada partida toma el precio de su propio análisis.')
+    + grp('Precios unitarios de arquitectura', PU_LAB_ARQ.map(([k, l, u]) => fld(l, 'costo.pu.' + k, { unit: 'S/ por ' + u, step: 0.01, min: 0 })).join(''))
     + grp('Pie de presupuesto', fld('Gastos generales', 'costo.gg', { unit: '% del CD', step: 0.5, min: 0 }) + fld('Utilidad', 'costo.util', { unit: '% del CD', step: 0.5, min: 0 }) + fld('IGV', 'costo.igv', { unit: '%', step: 1, min: 0 }));
 }
 /* Planilla de acero: resumen por diámetro y posiciones agrupadas cuando se repiten en varios elementos */
@@ -5199,7 +5299,7 @@ Object.assign(ACT, { despcsv: async () => { if (!ST.R || !ST.Dg) return toast('C
 function metradoView() {
   const R = ST.R, Dg = ST.Dg; if (!R || !Dg) return card('Metrado y costo', '<p class="hint">Corrija los datos del proyecto para obtener el metrado.</p>');
   let M; try { M = metradoCA(R, Dg); } catch (e) { return card('Metrado y costo', `<p class="err">No se pudo calcular el metrado: ${esc(e.message || e)}</p>`); }
-  const f2 = x => nfm(x, 2), kgm3 = M.conc ? M.ace / M.conc : 0, comp = [['Concreto', M.rows.filter(r => r.clave.startsWith('CONC')), 'var(--accent)'], ['Acero', M.rows.filter(r => r.clave === 'ACERO'), 'var(--sy)'], ['Encofrado', M.rows.filter(r => r.clave.startsWith('ENC')), 'var(--s3)'], ['Movimiento de tierras y otros', M.rows.filter(r => !/^(CONC|ACERO|ENC)/.test(r.clave)), 'var(--s4)']].map(([l, rs, c]) => [l, rs.reduce((s, r) => s + r.parcial, 0), c]).filter(x => x[1] > 0);
+  const f2 = x => nfm(x, 2), kgm3 = M.conc ? M.ace / M.conc : 0, comp = [['Concreto', M.rows.filter(r => r.clave.startsWith('CONC')), 'var(--accent)'], ['Acero', M.rows.filter(r => r.clave === 'ACERO'), 'var(--sy)'], ['Encofrado', M.rows.filter(r => r.clave.startsWith('ENC')), 'var(--s3)'], ['Movimiento de tierras y otros', M.rows.filter(r => !/^(CONC|ACERO|ENC)/.test(r.clave) && r.ruta[0] !== 'ARQUITECTURA'), 'var(--s4)'], ['Arquitectura', M.rows.filter(r => r.ruta[0] === 'ARQUITECTURA'), 'var(--s5, #8a6d3b)']].map(([l, rs, c]) => [l, rs.reduce((s, r) => s + r.parcial, 0), c]).filter(x => x[1] > 0);
   let g0 = '', body = '';
   for (const r of M.rows) { const g = r.ruta.slice(1).join(' · '); if (g !== g0) { body += `<tr class="mrg"><td colspan="5">${esc(g)}</td></tr>`; g0 = g; } body += `<tr><td>${esc(r.desc)}${r.det ? `<small>${esc(r.det)}</small>` : ''}</td><td>${esc(r.und)}</td><td class="nm">${r.und === 'und' ? nfm(r.met, 0) : f2(r.met)}</td><td class="nm">${f2(r.pu)}</td><td class="nm">${f2(r.parcial)}</td></tr>`; }
   const pie = M.pie.map(([k, x], i) => `<tr class="${i === M.pie.length - 1 ? 'mrt' : 'mrp'}"><td colspan="4">${esc(k)}</td><td class="nm">${f2(x)}</td></tr>`).join('');
@@ -5208,11 +5308,11 @@ function metradoView() {
   return `<style>.mbar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.mbar2 .mb{display:flex;flex-wrap:wrap;gap:8px}.mcomp{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--surface-2);margin:12px 0 6px}.mcomp i{display:block;height:100%}.mleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink-2)}.mleg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--c)}
     table.mt2 td{white-space:nowrap}table.mt2 td:first-child{white-space:normal;min-width:240px;max-width:520px}table.mt2 td small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}table.mt2 tr.mrg td{background:var(--surface-2);font-weight:600;font-size:12px;color:var(--ink-2)}table.mt2 td.nm,table.mt2 th.nm{text-align:right;font-family:var(--f-m);white-space:nowrap}table.mt2 tr.mrp td{border-top:1px solid var(--line-2)}table.mt2 tr.mrt td{font-weight:600;font-size:15px;border-top:2px solid var(--ink)}
     .mdet{border:1px solid var(--line);border-radius:6px;margin-top:8px}.mdet summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:13px}.mdet summary span{font-weight:400;color:var(--muted);margin-left:8px;font-family:var(--f-m);font-size:12px}.mdet .scroll{padding:0 8px 8px}</style>`
-    + card('Metrado y costo del casco estructural', `<div class="mbar2"><p class="hint" style="margin:0;max-width:62ch">Cantidades tomadas del modelo y del diseño de cada elemento. Pásalas a <b>Presupuestos ZUMA</b> para el presupuesto completo con análisis de precios, gastos generales y fórmula polinómica.</p><div class="mb"><button type="button" class="btn pri" data-act="metjson">Exportar a Presupuestos ZUMA</button><button type="button" class="btn" data-act="metcopy">Copiar tabla para Excel</button></div></div>
+    + card(M.arqOn ? 'Metrado y costo: estructuras y arquitectura' : 'Metrado y costo del casco estructural', `<div class="mbar2"><p class="hint" style="margin:0;max-width:62ch">Cantidades tomadas del modelo y del diseño de cada elemento. Pásalas a <b>Presupuestos ZUMA</b> para el presupuesto completo con análisis de precios, gastos generales y fórmula polinómica.</p><div class="mb"><button type="button" class="btn pri" data-act="metjson">Exportar a Presupuestos ZUMA</button><button type="button" class="btn" data-act="metcopy">Copiar tabla para Excel</button></div></div>
       <div class="tiles" style="margin-top:14px">${tile('Costo total estimado', 'S/ ' + nfm(M.total, 0), '', 'con gastos generales, utilidad e IGV')}${tile('Costo por m² techado', 'S/ ' + nfm(M.area ? M.total / M.area : 0, 0), '', `${nf(M.area, 1)} m² techados en ${R.n} pisos`)}${tile('Concreto', f2(M.conc), 'm³', `${nf(M.area ? M.conc / M.area : 0, 3)} m³ por m² techado`)}${tile('Acero de refuerzo', nfm(M.ace, 0), 'kg', `${nf(kgm3, 1)} kg por m³ de concreto`)}${tile('Encofrado', nfm(M.enc, 1), 'm²', '')}</div>
       <div class="mcomp" role="img" aria-label="Composición del costo directo">${comp.map(([l, x, c]) => `<i style="width:${(x / (M.cd || 1) * 100).toFixed(2)}%;background:${c}" title="${esc(l)}"></i>`).join('')}</div>
       <div class="mleg">${comp.map(([l, x, c]) => `<span style="--c:${c}">${esc(l)} ${nf(x / (M.cd || 1) * 100, 1)} %</span>`).join('')}</div>`)
-    + card('Partidas', `<div class="scroll"><table class="t mt2"><thead><tr><th>Partida</th><th>Und.</th><th class="nm">Metrado</th><th class="nm">P. U. S/</th><th class="nm">Parcial S/</th></tr></thead><tbody>${body}${pie}</tbody></table></div><p class="hint">Metrado estimado para presupuesto: columnas y placas de piso a piso (en el primer piso desde la zapata), vigas entre caras de apoyo, losa neta descontando vigas y columnas, acero con empalmes de unos 40 diámetros y estribos según el diseño. Revise y ajuste antes de usarlo en un expediente.</p>`)
+    + card('Partidas', `<div class="scroll"><table class="t mt2"><thead><tr><th>Partida</th><th>Und.</th><th class="nm">Metrado</th><th class="nm">P. U. S/</th><th class="nm">Parcial S/</th></tr></thead><tbody>${body}${pie}</tbody></table></div><p class="hint">Metrado estimado para presupuesto: columnas y placas de piso a piso (en el primer piso desde la zapata), vigas entre caras de apoyo, losa neta descontando vigas y columnas, acero con empalmes de unos 40 diámetros y estribos según el diseño. ${M.arqOn ? `Arquitectura: muros de fachada por vano bajo la viga con sus ventanas, parapetos, tabiques hasta el fondo de la losa, pisos y zócalos según el uso de cada ambiente${M.arq && M.arq.sinAmb ? ' (no hay ambientes definidos: agréguelos en Estructura › Arquitectura para metrar pisos y zócalos)' : ''}. ${esc(M.arq ? M.arq.resumen : '')}. ` : ''}Revise y ajuste antes de usarlo en un expediente.</p>`)
     + card('Planilla de metrado por elemento', plan || '<p class="hint">Sin elementos.</p>')
     + card('Planilla de acero (despiece)', despView(M), { ref: 'de aquí sale el acero del metrado' });
 }
@@ -5364,9 +5464,13 @@ const DSUB = {
         + tbl(['Paño', 'M− en los bordes: izq. · der. · inf. · sup. (t·m/m)', 'Superior izquierdo', 'Superior derecho', 'Superior inferior', 'Superior superior'], sl.types.map(t => { const p = t.ref; return [t.id, p.negD.map((m, q) => nf(m, 2) + (p.bc[q] ? '' : '*')).join(' · '), ...p.top.map(q => cc(q.txt))]; }))
         + `<p class="hint">Cada paño se analiza como una placa elástica apoyada en sus vigas (diferencias finitas, ν = 0.2), empotrada en los bordes donde la losa continúa y simplemente apoyada en los demás. En los momentos positivos, la carga viva se toma con el promedio entre esa continuidad y los bordes articulados, para cubrir la alternancia de cargas. En un borde compartido manda el mayor momento negativo de los dos paños; en los bordes discontinuos (*) se coloca acero superior para un tercio del momento positivo. «Izquierdo» y «derecho» son los bordes hacia el eje menor y mayor en X; «inferior» y «superior», en Y. El acero inferior de la dirección corta va abajo. Las vigas reciben la losa con la regla de los 45°. Deflexiones calculadas con la sección fisurada en la franja corta, ${mt}.</p>`, { ref: 'E.060 Cap. 9, 11 y 13' });
     }
+    const fs = slabFrShow(sl), fsId = new Set(fs.list.map(f => f.id)), dfR = fs.many ? df.rows.filter(r => fsId.has(r.fr)) : df.rows;
     return card(`Losa ${sl.alig ? 'aligerada' : 'maciza'} de ${sl.h} cm, armada en ${sl.dir}`, fig(chartSlab(sl), '') + fig(drawSlabSection(sl), '') + `<div>${kv([['Carga muerta · viva', `${nf(sl.wD * 1000, 0)} · ${nf(sl.wL * 1000, 0)} kg/m²`], ['Carga última 1.4CM + 1.7CV', `${nf(sl.wu * 1000, 0)} kg/m² → ${nf(sl.w * 1000, 0)} kg/m por ${sl.alig ? 'vigueta' : 'metro'}`, '9.2.1'], ['Cortante a d de la cara', `Vu = ${nf(sl.Vu, 2)} t ${sl.okV ? '≤' : '>'} φVc = ${nf(sl.phiVc, 2)} t`, sl.alig ? '8.11.8' : '11.3'], ['Acero de temperatura', esc(sl.temp), '9.7']])}</div>`
-      + tbl(['Sección', 'Mu (t·m)', 'As requerido (cm²)', 'Refuerzo', 'φMn (t·m)', 'Peralte de la Tabla 9.1 (cm)', 'Estado'], sl.secs.map(x => [esc(x.name), nf(x.Mu, 2), nf(x.req, 2), x.txt, nf(x.phiMn, 2), x.hmin ? nf(x.hmin, 1) : '—', pill(x.ok ? 'ok' : 'bad', x.ok ? 'Cumple' : 'No cumple')]), 'num'), { ref: 'E.060 Cap. 8 a 10' })
-      + card('Deflexiones de la losa', tbl(['Tramo', 'Luz (m)', 'Ie / Ig', 'Δ carga muerta (cm)', 'Δ carga viva (cm)', 'Admisible L/360 (cm)', 'Δ diferida + viva (cm)', `Admisible L/${w.nT} (cm)`, 'Estado'], df.rows.map(r => [esc(r.name), nf(r.L, 2), nf(r.Ie / r.Ig, 2), nf(r.dD, 2), `${nf(r.dL, 2)} <span class="mut">${Lr(r.rL)}</span>`, nf(r.limL, 2), `${nf(r.dT, 2)} <span class="mut">${Lr(r.rT)}</span>`, nf(r.limT, 2), pill(r.ok ? 'ok' : 'bad', r.ok ? 'Cumple' : 'No cumple')]), 'num')
+      + (fs.many ? `<p class="hint">El gráfico y esta tabla son de la franja que manda, <b>${sl.fr[0].id}</b> (${esc(sl.fr[0].strip.sup.join(' – '))}, ${slabFrTipo(sl.fr[0])}).</p>` : '')
+      + tbl(['Sección', 'Mu (t·m)', 'As requerido (cm²)', 'Refuerzo', 'φMn (t·m)', 'Peralte de la Tabla 9.1 (cm)', 'Estado'], sl.secs.map(x => [esc(x.name), nf(x.Mu, 2), nf(x.req, 2), x.txt, nf(x.phiMn, 2), x.hmin ? nf(x.hmin, 1) : '—', pill(x.ok ? 'ok' : 'bad', x.ok ? 'Cumple' : 'No cumple')]), 'num')
+      + (fs.many ? `<h4 class="sub">Franjas de cálculo de la losa</h4>` + tbl(['Franja', 'Apoyos (ejes)', 'Luces (m)', 'Dónde', 'Acero inferior, por tramo', 'Acero superior, por apoyo', 'Deflexión / límite', 'Estado'], fs.list.map(f => { const okF = f.ok && (!f.def || f.def.ok); return { c: [`<b>${f.id}</b>`, esc(f.strip.sup.join(' – ')), f.spans.map(v => nf(v, 2)).join(' · '), slabKsTxt(f.strip.ks, f.strip.full), f.secs.filter(q => q.tipo === 'tramo').map(q => q.txt).join(' | '), f.secs.filter(q => q.tipo === 'apoyo').map(q => q.txt).join(' | '), f.def ? util(f.def.worst.dT / f.def.worst.limT) : '—', pill(okF ? 'ok' : 'bad', okF ? 'Cumple' : 'No cumple')], cls: okF ? '' : 'bad' }; }))
+        + `<p class="hint">Una vigueta no cruza un hueco. Por eso la franja se corta donde no hay losa (escalera, vacío de doble altura o retiro de un piso) y los paños vecinos se calculan como tramo extremo o como tramo simple, que piden más acero inferior y se deforman más. Cada franja lleva su propio armado; en la planta de encofrado se marca con su código.${fs.rest > 0 ? ` Hay ${fs.rest} franja${fs.rest > 1 ? 's' : ''} más, con menor exigencia, que también cumple${fs.rest > 1 ? 'n' : ''}.` : ''}</p>` : ''), { ref: 'E.060 Cap. 8 a 10' })
+      + card('Deflexiones de la losa', tbl(['Tramo', 'Luz (m)', 'Ie / Ig', 'Δ carga muerta (cm)', 'Δ carga viva (cm)', 'Admisible L/360 (cm)', 'Δ diferida + viva (cm)', `Admisible L/${w.nT} (cm)`, 'Estado'], dfR.map(r => [esc(r.nom || r.name), nf(r.L, 2), nf(r.Ie / r.Ig, 2), nf(r.dD, 2), `${nf(r.dL, 2)} <span class="mut">${Lr(r.rL)}</span>`, nf(r.limL, 2), `${nf(r.dT, 2)} <span class="mut">${Lr(r.rT)}</span>`, nf(r.limT, 2), pill(r.ok ? 'ok' : 'bad', r.ok ? 'Cumple' : 'No cumple')]), 'num')
         + kv([['Inercia efectiva Ie', 'fórmula de Branson con la sección fisurada, promediada entre el centro del tramo y los apoyos continuos', '9.6.2'], ['Carga sostenida', 'carga muerta + 25 % de la carga viva; la viva se alterna entre tramos'], ['Factor diferido', `λ = (2.0 − ${nf(w.xi0, 1)}) / (1 + 50ρ′) = ${nf(w.lam, 2)} · ${mt}`, '9.6.2'], ['Límite aplicado', df.frag ? `L/480: la losa sostiene tabiques que pueden dañarse` : 'L/240: sin elementos no estructurales que puedan dañarse', 'Tabla 9.2']])
         + (df.ok ? '' : `<p class="hint">El peralte de la Tabla 9.1 solo exime del cálculo; aquí la deflexión se calculó y supera el límite: aumente el espesor (sugerencia en la pestaña Estructura) o coloque la tabiquería más tarde.</p>`), { ref: 'E.060 9.6.2 · Tabla 9.2' });
   },
@@ -5969,10 +6073,10 @@ function planosCA(R, Dg) {
     const c1 = plCol(LX, 1000, [plan, A.losa && !sl.two ? plFig(drawSlabSection(sl), sl.alig ? 'DETALLE DE LA LOSA ALIGERADA' : 'DETALLE DE LA LOSA MACIZA', 'sección transversal · medidas en centímetros', 260) : null]);
     const c2 = plCol(1088, 552, [
       A.losa && sl.two ? plTab('LOSA MACIZA EN DOS DIRECCIONES', [['Paño', 0.1], ['Ejes', 0.2], ['Inf. ∥ X', 0.17], ['Inf. ∥ Y', 0.17], ['Sup. en X: izq. · der.', 0.18], ['Sup. en Y: inf. · sup.', 0.18]], sl.pans.map(p => { const c = t => t.replace(' m', '').replace('ø ', 'ø').replace(' @ ', '@'); return [p.tipo, p.name, c(p.botX.txt), c(p.botY.txt), c(p.top[0].txt) + ' · ' + c(p.top[1].txt), c(p.top[2].txt) + ' · ' + c(p.top[3].txt)]; })) :
-      A.losa ? (sl.bast ? plTab(sl.alig ? 'REFUERZO DE LA LOSA, POR VIGUETA' : 'REFUERZO DE LA LOSA, POR METRO', [['Sección', 0.2], ['Mu (t·m)', 0.13, 'r'], ['As (cm²)', 0.13, 'r'], ['Refuerzo', 0.22], ['Largo desde el eje (m)', 0.32]], sl.secs.map(s => { const b = s.tipo === 'apoyo' ? sl.bast.find(q => q.i === s.i) : null; return [s.name, nf(s.Mu, 2), nf(s.req, 2), s.txt, b ? (b.izq && b.der ? `${nf(b.izq, 2)} + ${nf(b.der, 2)} = ${nf(b.izq + b.der, 2)}` : `${nf(b.izq || b.der, 2)} + gancho en la viga`) : 'corrido de apoyo a apoyo']; })) : plTab(sl.alig ? 'REFUERZO DE LA LOSA, POR VIGUETA' : 'REFUERZO DE LA LOSA, POR METRO', [['Sección', 0.4], ['Mu (t·m)', 0.15, 'r'], ['As (cm²)', 0.15, 'r'], ['Refuerzo', 0.3]], sl.secs.map(s => [s.name, nf(s.Mu, 2), nf(s.req, 2), s.txt]))) : null,
+      A.losa ? (sl.bast ? plTab(sl.alig ? 'REFUERZO DE LA LOSA, POR VIGUETA' : 'REFUERZO DE LA LOSA, POR METRO', [['Sección', 0.2], ['Mu (t·m)', 0.13, 'r'], ['As (cm²)', 0.13, 'r'], ['Refuerzo', 0.22], ['Largo desde el eje (m)', 0.32]], slabFrShow(sl).list.flatMap(f => f.secs.map(s => { const b = s.tipo === 'apoyo' ? f.bast.find(q => q.i === s.i) : null; return [(sl.fr.length > 1 ? f.id + ' · ' : '') + s.name, nf(s.Mu, 2), nf(s.req, 2), s.txt, b ? (b.izq && b.der ? `${nf(b.izq, 2)} + ${nf(b.der, 2)} = ${nf(b.izq + b.der, 2)}` : `${nf(b.izq || b.der, 2)} + gancho en la viga`) : 'corrido de apoyo a apoyo']; }))) : plTab(sl.alig ? 'REFUERZO DE LA LOSA, POR VIGUETA' : 'REFUERZO DE LA LOSA, POR METRO', [['Sección', 0.4], ['Mu (t·m)', 0.15, 'r'], ['As (cm²)', 0.15, 'r'], ['Refuerzo', 0.3]], sl.secs.map(s => [s.name, nf(s.Mu, 2), nf(s.req, 2), s.txt]))) : null,
       plTab('NIVELES', [['Nivel', 0.46], ['Cota (m)', 0.27, 'r'], ['Altura del piso (m)', 0.27, 'r']], lv),
       plTab('SECCIONES', [['Elemento', 0.6], ['Sección (cm)', 0.4, 'c']], [...R.secR.flatMap(r => { const t = R.secR.length > 1 ? ` · pisos ${r.from + 1} a ${r.to + 1}` : '', vx = r.get('vx'), vy = r.get('vy'); return [['Vigas en la dirección X' + t, `${vx.b} × ${vx.h}`], ['Vigas en la dirección Y' + t, `${vy.b} × ${vy.h}`]]; }), [sl.two ? 'Losa maciza en dos direcciones' : `Losa ${sl.alig ? 'aligerada' : 'maciza'} armada en ${sl.dir}`, `h = ${sl.h}`]]),
-      plNote('NOTAS DE ENCOFRADO Y LOSA', [sl.alig ? `Losa aligerada de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta): viguetas de 10 cm cada 40 cm, losa superior de 5 cm y ladrillo hueco de 30 × 30 × ${sl.h - 5} cm.` : sl.two ? `Losa maciza de ${sl.h} cm armada en las dos direcciones: malla inferior corrida y acero superior en los bordes, hasta un cuarto de la luz a cada lado de la viga. El acero inferior de la dirección corta va abajo.` : `Losa maciza de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta).`, `Acero de temperatura: ${sl.temp}.`, sl.bast ? 'El armado dibujado en la planta es el de una franja típica y se repite en todos los paños: acero inferior corrido y bastones superiores sobre cada viga, con el largo a cada lado del eje del apoyo (cuadro). Los bastones pasan d, 12 db o ln/16 del punto de inflexión (E.060, 12.12.3); en el borde terminan con gancho estándar dentro de la viga.' : '', `Sobrecarga de diseño: ${P.cargas.cv} kg/m² en los pisos y ${P.cargas.cvt} kg/m² en la azotea.`, 'Recubrimiento libre: 2 cm en losas y viguetas, 4 cm al estribo en vigas.', A.losa ? `Deflexiones calculadas con la tabiquería colocada ${sl.def.mes === 0 ? 'de inmediato' : sl.def.mes === 1 ? 'al mes' : sl.def.mes === 12 ? 'al año' : 'a los ' + sl.def.mes + ' meses'} de desencofrar.` : '', 'El refuerzo de cada viga está en las láminas de vigas y de desarrollo de vigas; el de las columnas, en la lámina de columnas.'].filter(Boolean))]);
+      plNote('NOTAS DE ENCOFRADO Y LOSA', [sl.alig ? `Losa aligerada de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta): viguetas de 10 cm cada 40 cm, losa superior de 5 cm y ladrillo hueco de 30 × 30 × ${sl.h - 5} cm.` : sl.two ? `Losa maciza de ${sl.h} cm armada en las dos direcciones: malla inferior corrida y acero superior en los bordes, hasta un cuarto de la luz a cada lado de la viga. El acero inferior de la dirección corta va abajo.` : `Losa maciza de ${sl.h} cm armada en la dirección ${sl.dir} (flechas de la planta).`, `Acero de temperatura: ${sl.temp}.`, sl.bast ? (sl.fr && sl.fr.length > 1 ? `La losa tiene ${sl.fr.length} franjas de cálculo distintas, porque las viguetas se cortan donde no hay losa (escalera, vacíos o retiros). Cada una se dibuja en su zona con su código (F1, F2…) y su armado vale para todas las viguetas de esa zona: acero inferior corrido y bastones superiores sobre cada viga, con el largo a cada lado del eje del apoyo (cuadro). Junto a un hueco las viguetas tienen menos tramos y llevan más acero inferior: ahí no se repite el armado de la franja corrida.${(() => { const d = slabBandsDrawn(sl); if (d.dib >= sl.fr.length) return ''; const mx = (t, k) => sl.fr.flatMap(f => f.secs.filter(q => q.tipo === t)).reduce((a, q) => (q.As > a.As ? q : a)), bl = Math.max(...sl.fr.flatMap(f => f.bast.flatMap(q => [q.izq, q.der]))); return ` Las zonas angostas o de menor exigencia no llevan dibujo${slabFrShow(sl).rest > 0 ? ' ni fila en el cuadro' : ''}: en ellas se coloca el mayor acero inferior del cuadro (${mx('tramo').txt}) y el mayor bastón (${mx('apoyo').txt}, ${nf(bl, 2)} m a cada lado del eje).`; })()}` : 'El armado dibujado en la planta es el de una franja típica y se repite en todos los paños: acero inferior corrido y bastones superiores sobre cada viga, con el largo a cada lado del eje del apoyo (cuadro).') + ' Los bastones pasan d, 12 db o ln/16 del punto de inflexión (E.060, 12.12.3); en el borde terminan con gancho estándar dentro de la viga.' : '', `Sobrecarga de diseño: ${P.cargas.cv} kg/m² en los pisos y ${P.cargas.cvt} kg/m² en la azotea.`, 'Recubrimiento libre: 2 cm en losas y viguetas, 4 cm al estribo en vigas.', A.losa ? `Deflexiones calculadas con la tabiquería colocada ${sl.def.mes === 0 ? 'de inmediato' : sl.def.mes === 1 ? 'al mes' : sl.def.mes === 12 ? 'al año' : 'a los ' + sl.def.mes + ' meses'} de desencofrar.` : '', 'El refuerzo de cada viga está en las láminas de vigas y de desarrollo de vigas; el de las columnas, en la lámina de columnas.'].filter(Boolean))]);
     add('E-04', 'Encofrado y losa', c1.g + c2.g, 'Planta de encofrado con ejes, vigas, columnas y placas, dirección de la losa y su detalle de armado.', ['Cada pórtico lleva el nombre de su viga y la sección en centímetros; las columnas, su tipo.', 'Las flechas indican la dirección en que se arma la losa; las viguetas corren en esa dirección.', 'El cuadro de la losa da el acero negativo en cada apoyo y el positivo en cada tramo.']);
   }
 
@@ -6497,7 +6601,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '6.4', dlg: null, del: null, dp: null, sw: false,
+  ver: '6.6', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -6697,6 +6801,8 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['6.6', 'Corrección de la losa junto a escaleras y vacíos', [['Corrección de cálculo: la franja de la losa ya no cruza la escalera, los vacíos de doble altura ni los retiros. Los paños vecinos se calculan como tramo extremo o tramo simple, que piden más acero inferior. Antes se diseñaban como parte de una franja continua y ese acero podía quedar corto.', 'Diseño'], ['Se diseñan todas las franjas distintas, en todos los techos, con flexión, cortante y deflexión en cada una. Diseño › Losa las lista y la planta de encofrado dibuja el armado de cada zona con su código (F1, F2…).', 'Planos'], ['Revise sus proyectos con escalera o vacíos: pueden pedir más acero junto al hueco o una losa más alta. En la vivienda de 11 × 16 m del ejemplo la losa pasa de 20 a 25 cm.', 'Diseño'], ['Los proyectos nuevos nacen con parapeto de azotea (285 kg/m, 1.00 m): las columnas y placas del borde suben solas. Para un techo sin parapeto, ponga 0 en Cargas.', 'Proyecto'], ['Zonas sísmicas: segunda lectura del Anexo II en las 57 provincias con dos zonas (753 distritos). Coincide con la tabla; no hay cambios.', 'Sismo']]],
+  ['6.5', 'Metrado de arquitectura para presupuestar la obra completa', [['La pestaña Metrado y costo agrega la arquitectura: muros de fachada y medianeras con sus ventanas y la puerta de ingreso, parapetos, tabiques con sus puertas, tarrajeos, cielorraso, contrapiso, pisos y zócalos según el uso de cada ambiente, carpintería y pintura. Puede quitarla con la casilla «Incluir arquitectura».', 'metrado'], ['Exportar a Presupuestos ZUMA ahora lleva todas esas partidas, cada una con su clave, para presupuestar la obra completa con análisis de precios.', 'metrado']]],
   ['6.4', 'El sismo se llena solo con el lugar, y planos con más detalle', [['Proyecto › Ubicación y zona sísmica: elija la región, la provincia y el distrito y la zona sísmica y el factor Z se ponen solos, según el Anexo II de la E.030-2026 (1 893 distritos). También reconoce el lugar si lo escribe como «Distrito, Provincia, Región».', 'proyecto'], ['Si después cambia la zona a mano, el programa avisa que no es la del distrito y ofrece volver a ella. El asistente de proyecto nuevo también pide el lugar.', 'sismo'], ['Encofrado: la planta dibuja las viguetas del aligerado y el armado típico de la losa, con el acero inferior y los bastones superiores; el cuadro da el largo de cada bastón desde el eje del apoyo.', 'planos'], ['Lámina nueva «Columnas: detalles de armado»: arranque en la zapata o la platea, empalme por traslape y remate en la azotea (o en el parapeto, cuando la columna sube a confinarlo), con las medidas del proyecto.', 'planos'], ['Cimentación: cada viga lleva su tipo (VC, VCL), la planta marca los cortes 1-1, 2-2 y 3-3 que están en la lámina de detalles, y las zapatas centradas llevan una sola cota.', 'planos'], ['La memoria de expediente trae el cuadro «Ubicación y parámetros de sitio».', 'memoria']]],
   ['6.3', 'Cimentación dentro del terreno, azotea confinada y memoria de expediente', [['La cimentación ya no sale del terreno, tampoco hacia la calle. Sin definir el terreno, el límite es la cara exterior del edificio en sus cuatro lados: las zapatas del borde se hacen excéntricas, con su viga de conexión. Un proyecto guardado sin terreno cambia sus zapatas del borde al abrirlo; para volver a lo de antes, desmarque la casilla en Proyecto › Suelo.', 'proyecto'], ['Azotea: las columnas y placas del borde suben hasta la altura del parapeto para confinarlo (1.00 m, o la que indique en Estructura › Planta y alturas). Se ven en el 3D y su peso y su concreto entran en el cálculo y en el metrado. Rige cuando la azotea tiene carga de parapeto.', 'estructura'], ['Memoria en formato de expediente técnico: carátula, contenido con números de página, capítulos y subcapítulos numerados, materiales, cargas, suelo y combinaciones en el capítulo 1, conclusiones y recomendaciones, y firma y sello del profesional. En PDF y en Word. El formato didáctico sigue disponible con un toque.', 'memoria'], ['Proyecto: nuevo dato opcional «Código del expediente», que sale en la carátula.', 'proyecto'], ['Hipótesis del modelo corregidas en la memoria: ahora describen la amplificación por esbeltez de columnas y la platea, cuando se usa.', 'memoria']]],
   ['6.2', 'Escalera en el 3D y planos de arquitectura con ambientes', [['La escalera ya se ve en el modelo 3D: los peldaños de sus dos tramos y el descanso a media altura, en estructura y en arquitectura.', 'estructura'], ['Estructura › Arquitectura: ambientes. Cada ambiente (sala, dormitorio, cocina, baño, cochera…) sale en el plano con su mobiliario a escala, su nombre, el nivel de piso terminado y su área.', 'estructura'], ['El ejemplo de la vivienda de 11 × 16 m trae sus 20 ambientes y sus tabiques principales, según los planos.', 'planos'], ['Desde el segundo piso, la planta de arquitectura incluye los volados.', '']]],

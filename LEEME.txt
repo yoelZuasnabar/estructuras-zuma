@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.4
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.6
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,34 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.6
+- Corrección de cálculo en la losa aligerada o maciza en una dirección: la franja de cálculo
+  ya no cruza la escalera, los vacíos de doble altura ni los retiros. Una vigueta no pasa por
+  un hueco, así que los paños vecinos se calculan como tramo extremo o como tramo simple, que
+  piden más acero inferior y se deforman más. Antes se diseñaban como parte de una franja
+  continua y el acero inferior de esos paños podía quedar corto.
+- El programa diseña todas las franjas distintas del edificio, en todos los techos, y
+  comprueba flexión, cortante y deflexión en cada una. La que manda es la que pide más
+  acero. Diseño > Losa las lista con su armado, y la planta de encofrado dibuja el armado de
+  cada zona con su código (F1, F2...).
+- REVISE SUS PROYECTOS con escalera o con vacíos: al abrirlos pueden pedir más acero inferior
+  junto al hueco o una losa más alta. En el ejemplo de la vivienda de 11 x 16 m la losa pasa
+  de 20 a 25 cm, porque junto a la doble altura queda un tramo simple de 4.05 m.
+- Los edificios sin huecos ni retiros dan los mismos resultados de losa que en la versión 6.5.
+- El proyecto por defecto y los proyectos nuevos nacen con parapeto de azotea (285 kg/m,
+  1.00 m de alto): las columnas y placas del borde suben solas hasta el parapeto. Para un
+  techo sin parapeto, ponga 0 en Cargas > Parapeto de azotea.
+- Zonas sísmicas: segunda lectura del Anexo II de la E.030-2026 en las 57 provincias que
+  tienen distritos en dos zonas (753 distritos). Las dos lecturas coinciden; la tabla no
+  cambia.
+
+NOVEDADES DE LA VERSIÓN 6.5
+- Metrado de arquitectura para presupuestar la obra completa: la pestaña Metrado y costo
+  agrega muros de fachada y medianeras con sus ventanas y la puerta de ingreso, parapetos,
+  tabiques con sus puertas, tarrajeos, cielorraso, contrapiso, pisos y zócalos según el uso
+  de cada ambiente, carpintería y pintura. Se quita con la casilla «Incluir arquitectura».
+- Exportar a Presupuestos ZUMA lleva todas esas partidas, cada una con su clave.
 
 NOVEDADES DE LA VERSIÓN 6.4
 - El sismo se llena solo con el lugar del proyecto. En Proyecto > Ubicación y zona sísmica
