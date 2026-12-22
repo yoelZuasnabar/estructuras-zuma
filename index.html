@@ -3306,12 +3306,16 @@ function planSlabRef(sl, X, Y, isX, R, s) {
   const P2 = (u, v) => (isX ? [X(u), Y(v)] : [X(v), Y(u)]), seg = (u1, v1, u2, v2, cls) => { const a = P2(u1, v1), b = P2(u2, v2); return S.line(a[0], a[1], b[0], b[1], cls); };
   /* rótulo centrado en u junto a la línea v; far = del lado de abajo (o de la izquierda, si la losa se arma en Y) */
   const lab = (u, v, t, cls, far) => { const p = P2(u, v); return isX ? S.text(p[0], p[1] + (far ? 11 : -4), t, cls) : `<text x="${r1(p[0] + (far ? -4 : 11))}" y="${r1(p[1])}" text-anchor="middle" class="${cls}" transform="rotate(-90 ${r1(p[0] + (far ? -4 : 11))} ${r1(p[1])})">${esc(t)}</text>`; };
+  /* solo se dibuja donde hay losa: en el paño de la escalera o de un vacío no va acero, y el bastón de ese lado termina en la viga */
+  const g0 = R.geo, sc = R.stairC, vs = (R.vac || []).filter(q => q.A > 0 && q.k0 === 0), onS = (u, v) => { const x = isX ? u : v, y = isX ? v : u; return g0.insideAt(x, y, 0) && !(sc && x > sc.xa && x < sc.xb && y > sc.ya && y < sc.yb) && !vs.some(q => x > q.x0 && x < q.x1 && y > q.y0 && y < q.y1); };
+  { const ok = cc => sl.spans.every((L, k) => onS(sup[k] + L / 2, cc)), bay = ts.findIndex((t, i) => i + 1 < ts.length && c > t && c < ts[i + 1]); if (bay >= 0 && !ok(c)) for (const f of [0.5, 0.3, 0.85, 0.15]) { const cc = ts[bay] + (ts[bay + 1] - ts[bay]) * f; if (ok(cc)) { c = cc; break; } } }
   let g = '';
-  for (let k = 0; k < m; k++) { const t = sl.secs.find(q => q.tipo === 'tramo' && q.i === k); if (!t) continue; const u1 = sup[k] + 0.1, u2 = sup[k + 1] - 0.1, v = c - off;
+  for (let k = 0; k < m; k++) { const t = sl.secs.find(q => q.tipo === 'tramo' && q.i === k); if (!t || !onS(sup[k] + sl.spans[k] / 2, c)) continue; const u1 = sup[k] + 0.1, u2 = sup[k + 1] - 0.1, v = c - off;
     g += seg(u1, v, u2, v, 'rpos') + seg(u1, v, u1, v + 0.13, 'rpos') + seg(u2, v, u2, v + 0.13, 'rpos') + lab((u1 + u2) / 2, v, `${t.txt} inf.`, 'rtx rp', true); }
-  for (const b of sl.bast) { const u = sup[b.i], ext = b.i === 0 || b.i === m, odd = b.i % 2 === 1, u1 = b.i === 0 ? u - sl.bs / 2 + 0.05 : u - b.izq, u2 = b.i === m ? u + sl.bs / 2 - 0.05 : u + b.der, v = c + off + (odd ? 0.5 : 0);   // alternados: dos bastones que se traslapan no se confunden
+  for (const b of sl.bast) { const u = sup[b.i], odd = b.i % 2 === 1, hasL = b.i > 0 && onS(u - sl.spans[b.i - 1] / 2, c), hasR = b.i < m && onS(u + sl.spans[b.i] / 2, c); if (!hasL && !hasR) continue;
+    const ext = !hasL || !hasR, u1 = hasL ? u - b.izq : u - sl.bs / 2 + 0.05, u2 = hasR ? u + b.der : u + sl.bs / 2 - 0.05, v = c + off + (odd ? 0.5 : 0);   // alternados: dos bastones que se traslapan no se confunden
     g += seg(u1, v, u2, v, 'rneg') + seg(u1, v, u1, v - 0.13, 'rneg') + seg(u2, v, u2, v - 0.13, 'rneg');
-    if (ext) { const t = `${b.txt} · ${nf(b.i === 0 ? b.der : b.izq, 2)}`, hw = t.length * cw / 2 + 0.08; g += lab(b.i === 0 ? u + hw : u - hw, v, t, 'rtx rn', !odd); }   // en el extremo, el rótulo arranca en el borde y va hacia dentro
+    if (ext) { const t = `${b.txt} · ${nf(hasR ? b.der : b.izq, 2)}`, hw = t.length * cw / 2 + 0.08; g += lab(hasR ? u + hw : u - hw, v, t, 'rtx rn', !odd); }   // en el extremo, el rótulo arranca en el borde y va hacia dentro
     else { const hm = b.txt.length * cw / 2, hn = 4 * cw / 2, gap = hm + hn + 4 / s; g += lab(u, v, b.txt, 'rtx rn', !odd) + lab(u - Math.max(b.izq / 2, gap), v, nf(b.izq, 2), 'rtx rn', !odd) + lab(u + Math.max(b.der / 2, gap), v, nf(b.der, 2), 'rtx rn', !odd); } }
   return g;
 }
