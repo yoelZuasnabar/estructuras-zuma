@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.3
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.4
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,33 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.4
+- El sismo se llena solo con el lugar del proyecto. En Proyecto > Ubicación y zona sísmica
+  se elige la región, la provincia y el distrito, y el programa pone la zona sísmica y el
+  factor Z del Anexo II de la Norma E.030-2026 (1 893 distritos de las 196 provincias).
+  Si la provincia tiene distritos en dos zonas, pide el distrito. También reconoce el lugar
+  cuando se escribe en «Ubicación» como «Distrito, Provincia, Región», con o sin dirección.
+  El perfil de suelo (S, TP, TL) sigue saliendo del estudio de suelos y el factor U, del uso.
+- Si la zona se cambia a mano y no es la del distrito, sale una advertencia en las
+  verificaciones y un botón para volver a la zona del lugar. A un proyecto guardado se le
+  reconoce el lugar por su texto, pero no se le cambia la zona.
+- El asistente de proyecto nuevo pide el lugar y fija la zona con él.
+- Planos, encofrado: la planta dibuja las viguetas del aligerado (una cada 40 cm) y el
+  armado típico de la losa en una dirección: acero inferior corrido y bastones superiores
+  sobre cada viga. El largo de cada bastón se calcula: pasa d, 12 db o ln/16 del punto
+  donde la envolvente deja de dar momento negativo (E.060, 12.12.3) y no es menor que ln/4
+  (ln/5 en el borde). El cuadro de la losa da ese largo a cada lado del eje.
+- Planos, lámina nueva «Columnas: detalles de armado»: arranque de la columna en la zapata
+  o la platea (gancho, estribos de montaje, solado), empalme por traslape en la mitad
+  central y remate en la azotea, o en el parapeto cuando la columna sube a confinarlo; con
+  el cuadro de anclajes y empalmes y sus notas.
+- Planos, cimentación: cada viga de cimentación lleva su tipo (VC, VCL-1, VCL-2), la planta
+  marca los cortes 1-1 (zapata), 2-2 (viga) y 3-3 (zapata de placa) dibujados en la lámina
+  de detalles, se indican los niveles NPT y NFZ, y las zapatas centradas llevan una sola
+  cota en vez de dos mitades.
+- Memoria en formato de expediente: cuadro «Ubicación y parámetros de sitio» en el
+  capítulo 1 (región, provincia, distrito, zona y Z, perfil de suelo y factor de uso).
 
 NOVEDADES DE LA VERSIÓN 6.3
 - La cimentación no sale del terreno, tampoco hacia la calle. Si el terreno no está
