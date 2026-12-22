@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.6
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.7
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,31 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.7
+Primera etapa de las observaciones del 22 de diciembre de 2026.
+- «Sin zapatas»: ya no se dibuja nada de cimentación en las elevaciones de pórticos, en
+  el modelo, en los planos ni en los detalles de columnas. La base queda empotrada.
+- Parapeto de azotea: la altura manda. Con 0 no hay parapeto: no se dibuja, no se carga
+  ni se analiza. Con una altura, su peso entra al análisis y las columnas del borde suben.
+  El peso se ajusta solo al cambiar la altura (285 kg/m por metro).
+- Archivo para ETABS: reescrito con la misma forma de los .e2k que guarda ETABS (línea
+  «$ File», pisos con MASTERSTORY y SIMILARTO, ejes, casos de carga). Se declara como
+  versión 16, que aceptan ETABS 2016 y posteriores. El ZIP trae además un modelo básico
+  (solo geometría, secciones, apoyos y diafragmas) y la tabla de cargas por viga, por si
+  una versión rechaza el archivo completo. No se pudo abrir en ETABS desde aquí.
+- Estructura: menos botones. Queda a la vista «Con zapatas / Sin zapatas»; la elección
+  elemento por elemento está en un desplegable.
+- Pantalla ancha sin espacios vacíos: el panel de datos queda fijo al costado con su
+  propio desplazamiento, como el de verificaciones.
+- Planos: las láminas se llenan. Las figuras crecen hasta ocupar el espacio libre y las
+  plantas suben a la escala normalizada siguiente cuando caben; cuadros y notas con letra
+  más grande y en negro; si la planta es angosta, la lámina pasa a tres columnas. Las
+  zapatas por tipo se reparten para que ninguna lámina quede medio vacía.
+- Estribos como se arman en obra: ganchos a 135° junto a la barra de esquina; las barras
+  intermedias de las columnas se amarran con estribo interior, rombo o grapas con sus
+  ganchos, ya no con líneas en cruz.
+- El rótulo de la viga de cimentación ya no queda tachado por la línea del terreno.
 
 NOVEDADES DE LA VERSIÓN 6.6
 - Corrección de cálculo en la losa aligerada o maciza en una dirección: la franja de cálculo
