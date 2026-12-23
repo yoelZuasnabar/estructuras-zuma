@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.2
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.3
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,22 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.3
+Vigas por eje, economía de secciones y metrado detallado.
+- Tipos de viga: cada dirección admite hasta tres tipos con nombre (VP-1, VP-2, VP-3; VS-1…).
+  Se asignan desde la planta: toque una viga y elija su tipo para todo el eje o solo para ese
+  tramo. El análisis, el diseño, los planos, el metrado y el archivo de ETABS usan el tipo de
+  cada tramo. Los tipos 2 y 3 salen de otro color en la planta.
+- «Economizar vigas por eje»: ordena los ejes del más holgado al más exigido, prueba darles
+  una viga menor y propone el grupo que más ahorra sin que ninguna verificación empeore.
+- Metrado: resumen por nivel (concreto de cada tipo de elemento, encofrado y acero) y acero
+  por diámetro en cada tipo de elemento. El cimiento del muro de sótano ya figura en la
+  planilla por elemento.
+- ETABS: los números del archivo .e2k van sin separador decimal (2.8 se escribe 28E-01),
+  porque ETABS los lee con el símbolo decimal de Windows y con el contrario rechaza el
+  archivo. El ZIP trae además las versiones con punto y con coma. El archivo completo
+  define el acero de refuerzo y dice qué sección es viga y cuál columna.
 
 NOVEDADES DE LA VERSIÓN 7.2
 Observaciones del 23 de diciembre de 2026, segunda parte: propiedades al tocar, colores y arquitectura.
