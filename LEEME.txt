@@ -25,6 +25,8 @@ icons/  fonts/  screenshots/
 
 NOVEDADES DE LA VERSIÓN 7.1
 - Memorias, planos y hojas de cálculo con el nombre «ZUMA Ingenieros» y el logo actualizado.
+- Términos de uso corregidos: describen los límites de plateas, sótanos y losas en dos
+  direcciones, que el programa sí calcula.
 
 NOVEDADES DE LA VERSIÓN 7.0
 Cuarta etapa de las observaciones del 22 de diciembre de 2026: gráficos de Cargas y Pórticos.
