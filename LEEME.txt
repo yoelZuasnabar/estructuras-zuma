@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.8
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.9
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,23 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.9
+Tercera etapa de las observaciones del 22 de diciembre de 2026: la memoria de cálculo.
+- Desarrollo del cálculo: cada verificación principal muestra la fórmula de la norma, los
+  números del proyecto y el resultado, con su artículo y la marca de cumple o no cumple.
+  Sale en Sismo (peso, periodo, factor C, R, C/R, cortante en la base, fuerza por piso,
+  cortante mínima modal, deriva, junta y volteo) y en Diseño (viga, columna, losa y zapata).
+- Las fórmulas van compuestas, con fracciones, raíces y subíndices: en pantalla, en el PDF
+  y, en Word, como ecuaciones que se pueden editar. En Excel van en una línea.
+- El resultado que se muestra es siempre el del motor de cálculo; si la fórmula básica no lo
+  reproduce, el paso se muestra sin la sustitución numérica.
+- Columnas de pórticos (E.060 21.6.4): el armado se elige con barras suficientes en la cara
+  larga para enganchar las ramas de estribo que pide el confinamiento, y los estribos se
+  juntan hasta 5 cm antes de pedir ramas que no caben. Si la sección no lo admite, queda
+  una advertencia.
+- En las láminas, los tipos de columna llevan el mismo nombre que en la planta de
+  Estructura (C-1, C-2, C-3; con una letra si la misma sección tiene armados distintos).
 
 NOVEDADES DE LA VERSIÓN 6.8
 Segunda etapa de las observaciones del 22 de diciembre de 2026.
