@@ -24,6 +24,7 @@ sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
 
 NOVEDADES DE LA VERSIÓN 7.6
+- El manual de uso se entrega en PDF junto con la licencia; ya no está en línea.
 - El programa solo abre con una clave de licencia, hecha para los equipos del comprador. Al
   abrirlo sin clave muestra el código del equipo para solicitarla. Ya no hay demostración.
 - El nombre y documento del comprador salen en el programa y al pie de los planos y memorias.
@@ -31,8 +32,6 @@ NOVEDADES DE LA VERSIÓN 7.6
   descargar aunque la licencia haya vencido.
 
 NOVEDADES DE LA VERSIÓN 7.5
-- Manual de uso en línea, con capturas de cada paso: menú › Manual de uso, o directamente en
-  https://yoelzuasnabar.github.io/estructuras-zuma/manual/
 - La copia sin conexión de la aplicación ya no se ve afectada al abrir otras páginas del sitio.
 
 NOVEDADES DE LA VERSIÓN 7.4
