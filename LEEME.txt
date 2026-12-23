@@ -1,5 +1,5 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.5
-CORPORACIÓN ZUMA INGENIEROS S.A.C.
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.6
+ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
 QUÉ ES ESTA CARPETA
@@ -22,6 +22,13 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.6
+- El programa solo abre con una clave de licencia, hecha para los equipos del comprador. Al
+  abrirlo sin clave muestra el código del equipo para solicitarla. Ya no hay demostración.
+- El nombre y documento del comprador salen en el programa y al pie de los planos y memorias.
+- Las claves anteriores siguen sirviendo. Los proyectos guardados no se tocan y se pueden
+  descargar aunque la licencia haya vencido.
 
 NOVEDADES DE LA VERSIÓN 7.5
 - Manual de uso en línea, con capturas de cada paso: menú › Manual de uso, o directamente en
@@ -473,6 +480,6 @@ Tipografías Sora e IBM Plex, con licencia SIL Open Font License (ver la carpeta
 Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.
 
 LICENCIA
-Esta copia funciona como demostración hasta activar una clave: Menú > Licencia > Activar licencia.
+El programa se abre con una clave de licencia: al iniciarlo muestra el código del equipo y dónde pegarla.
 Sin clave se puede calcular y revisar todo en pantalla; los planos y la memoria en PDF salen con
 marca de agua y quedan reservadas las descargas de Word, Excel, DXF, planilla, metrado y ETABS.
