@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.4
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.5
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,11 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.5
+- Manual de uso en línea, con capturas de cada paso: menú › Manual de uso, o directamente en
+  https://yoelzuasnabar.github.io/estructuras-zuma/manual/
+- La copia sin conexión de la aplicación ya no se ve afectada al abrir otras páginas del sitio.
 
 NOVEDADES DE LA VERSIÓN 7.4
 Observaciones de AutoCAD del 23 de diciembre de 2026 y puertas enrollables.
