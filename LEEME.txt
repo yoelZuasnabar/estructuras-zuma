@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.1
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.2
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,20 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.2
+Observaciones del 23 de diciembre de 2026, segunda parte: propiedades al tocar, colores y arquitectura.
+- Estructura: al tocar una columna, una placa o una viga de la planta se abre su ficha, con
+  dónde está, su sección, sus cargas y cómo quedó en el diseño. Desde la ficha se cambian las
+  medidas o el tipo de columna y el cálculo se rehace al momento.
+- Colores de los elementos como los habituales de ETABS: columnas verdes, vigas amarillas,
+  muros rojos y losa gris. En el menú se puede volver a los colores de ZUMA.
+- Arquitectura más real: muros con aparejo de ladrillo, ventanas con marco, hojas y alféizar,
+  y puerta con marco, tableros y manija, en la vista 3D y en las elevaciones.
+- Lámina de arquitectura: las dos elevaciones se acomodan para salir a la mayor escala, y las
+  placas se dibujan donde están de verdad.
+- Memoria del expediente: redacción de memoria (impersonal, en pasado), sin indicaciones de
+  pantalla, con las figuras numeradas por capítulo y las conclusiones en prosa.
 
 NOVEDADES DE LA VERSIÓN 7.1
 Observaciones del 23 de diciembre de 2026, primera parte: ETABS, estribos y colores del DXF.
