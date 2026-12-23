@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.6
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.7
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,13 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.7
+- Exportación a ETABS rehecha con el formato que escribe ETABS 22.0.0: mismas unidades (N, mm, C), mismos
+  materiales, tablas y preferencias de diseño que ETABS crea por defecto, las secciones en su mismo orden
+  (también las vacías), registro y cierre. Solo cambia el edificio.
+- El ZIP trae dos respaldos (sin diafragmas de nudo y básico) y los mismos archivos con coma decimal.
+- Combinaciones con nombres COMB-01 a COMB-05 y su ENVOLVENTE. El periodo que se da para comparar es el modal.
 
 NOVEDADES DE LA VERSIÓN 7.6
 - El manual de uso se entrega en PDF junto con la licencia; ya no está en línea.
@@ -480,5 +487,3 @@ Herramienta de apoyo al diseño: los resultados deben ser validados por el ingen
 
 LICENCIA
 El programa se abre con una clave de licencia: al iniciarlo muestra el código del equipo y dónde pegarla.
-Sin clave se puede calcular y revisar todo en pantalla; los planos y la memoria en PDF salen con
-marca de agua y quedan reservadas las descargas de Word, Excel, DXF, planilla, metrado y ETABS.
