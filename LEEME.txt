@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.3
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.4
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,22 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.4
+Observaciones de AutoCAD del 23 de diciembre de 2026 y puertas enrollables.
+- DXF: cada barra en sección es el bloque BARRA, un círculo con el diámetro de la barra; cada
+  estribo, con su lazo y sus ganchos, es un solo bloque. Los dobleces salen redondos con
+  cualquier acercamiento.
+- DXF: el texto de las cotas verticales ya no cae sobre su línea.
+- Sección de placas: el estribo del núcleo rodea las barras, con sus dobleces y ganchos; las
+  barras van de recubrimiento a recubrimiento y ninguna pisa a otra.
+- Sección de losa aligerada: la malla de temperatura va arriba y el acero negativo debajo,
+  sin encimarse; la cota de 5 cm pasó a la izquierda, lejos de las llamadas.
+- Plantas: los rótulos de vigas, columnas y zapatas esquivan el acero de la losa y las marcas
+  de corte; la cota del patio esquiva los ambientes. En las láminas de tres edificios de
+  prueba no queda ningún texto encimado.
+- Arquitectura: puertas enrollables en el frente del primer piso (cochera o tienda), en planta,
+  elevación, vista 3D y metrado.
 
 NOVEDADES DE LA VERSIÓN 7.3
 Vigas por eje, economía de secciones y metrado detallado.
