@@ -1,5 +1,5 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.0
-CORPORACIÓN ZUMA INGENIEROS S.A.C.
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.1
+ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
 QUÉ ES ESTA CARPETA
@@ -22,6 +22,9 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.1
+- Memorias, planos y hojas de cálculo con el nombre «ZUMA Ingenieros» y el logo actualizado.
 
 NOVEDADES DE LA VERSIÓN 7.0
 Cuarta etapa de las observaciones del 22 de diciembre de 2026: gráficos de Cargas y Pórticos.
