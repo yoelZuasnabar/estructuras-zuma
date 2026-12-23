@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.7
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.8
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,25 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 6.8
+Segunda etapa de las observaciones del 22 de diciembre de 2026.
+- Planos en DXF como los ordena un dibujante: una capa por tipo de elemento, con su color
+  (EST-EJES, EST-COTAS, EST-COLUMNAS, EST-PLACAS, EST-VIGAS, EST-LOSA, EST-ZAPATAS,
+  EST-VIGAS-CIM, EST-CONCRETO, EST-ACERO, EST-BASTONES, EST-ESTRIBOS, EST-TEXTO,
+  EST-TITULOS, EST-CUADROS, EST-ROTULO... y ARQ- para arquitectura). Antes casi todo iba
+  en una sola capa de un color.
+- En el DXF: ejes con línea de centro; acero longitudinal y estribos con grosor; barras en
+  corte como círculos llenos; relleno de columnas y placas en su propia capa; dos estilos
+  de texto. El LEEME del ZIP lista las capas con su color.
+- Secciones con nombre: C-1 (esquina), C-2 (borde) y C-3 (interior) para las columnas; VP
+  para las vigas que cargan la losa y VS para las otras. Cada columna y cada viga lleva su
+  nombre en la planta de la pestaña Estructura.
+- Tipo de sección por columna: toque una columna en la planta para pasarla a otro tipo
+  (C-1, C-2, C-3). La tabla de predimensionado dice qué columnas usa cada tipo y qué
+  sección se recomienda. «Volver a la asignación automática» deshace los cambios.
+- Pendiente de esta parte: tipos adicionales (C-4, VP-2...) y sección distinta por eje de
+  viga.
 
 NOVEDADES DE LA VERSIÓN 6.7
 Primera etapa de las observaciones del 22 de diciembre de 2026.
