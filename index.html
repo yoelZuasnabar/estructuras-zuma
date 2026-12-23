@@ -840,6 +840,21 @@ select:disabled{opacity:.55}
 @media (max-width:560px){.fxm{font-size:15.5px;line-height:2.05}.fxe,.fxp{margin-left:0}.fxh em{display:none}}
 @media print{.fxr{break-inside:avoid}.fxm b{background:none;padding:0}}
 
+/* ===== v7.0 · gráficos de Pórticos y Cargas ===== */
+.dw .dl.dlc{fill:var(--ink-2)}
+.dw .sct{fill:var(--ink);font-size:9px;font-weight:600;font-family:var(--f-m)}
+.dw .tb{stroke:none;opacity:.9}.dw .tb0{fill:#b9d5f4}.dw .tb1{fill:#fbd3a0}.dw .tb2{fill:#c1e6ba}.dw .tb3{fill:#dccaf2}.dw .tb4{fill:#aee3dc}.dw .tb5{fill:#f6c1ce}
+.dw .btw{font-size:9.6px;font-weight:700}
+.dw .lyb{fill:#e9b48a;stroke:#b0703f;stroke-width:.8}.dw .lyh{stroke:#b0703f;stroke-width:.6;opacity:.7}.dw .lyr{fill:#b23a2a}
+.dw .lyf{fill:#d8c9a6;stroke:#9a8a63;stroke-width:.8}.dw .lyw{fill:#d98b6a;stroke:#8f4a30;stroke-width:.8}.dw .lyz{fill:none;stroke:#8f4a30;stroke-width:.8}
+.dw .lya{stroke:#1f6fb5;fill:#1f6fb5;stroke-width:1.5}.dw rect.lya{stroke:none}
+.dw .lyl{fill:none;stroke:var(--muted);stroke-width:.7;stroke-dasharray:2 2}
+.dw .lyt{fill:var(--ink);font-size:10.5px;font-family:var(--f-b);font-weight:500}.dw .lyv{fill:var(--ink);font-size:11px;font-family:var(--f-m);font-weight:600}.dw .lyvb{font-size:12.5px;font-weight:700;fill:var(--accent-2)}
+.dw .lyu{fill:var(--accent-bg);stroke:none;rx:5px}
+.dw .pwd{fill:#1c4a6e}.dw .pwl{fill:#e0a030}.dw .cgrid{stroke:var(--line);stroke-width:.7}
+:root[data-theme="dark"] .dw .tb{opacity:.42}:root[data-theme="dark"] .dw .pwd{fill:#5b9bd0}:root[data-theme="dark"] .dw .lyvb{fill:#bcd9ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dw .tb{opacity:.42}:root:not([data-theme="light"]) .dw .pwd{fill:#5b9bd0}:root:not([data-theme="light"]) .dw .lyvb{fill:#bcd9ee}}
+
 </style>
 </head>
 <body>
@@ -857,7 +872,7 @@ select:disabled{opacity:.55}
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v6.9 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span>CORPORACIÓN ZUMA INGENIEROS S.A.C. · Estructuras v7.0 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -1745,7 +1760,7 @@ const GEO = (() => {
   }
 
   /* --- Reparto de la losa a las vigas, área, centroide e inercia polar del nivel k (por muestreo) --- */
-  function slab(G, k, dir, tl, reg) {                // reg = { x0, y0, x1, y1 }: solo los puntos de ese rectángulo (cargas especiales)
+  function slab(G, k, dir, tl, reg, cb) {             // cb(x, y, viga, paso x, paso y): v7.0, para dibujar las áreas tributarias                // reg = { x0, y0, x1, y1 }: solo los puntos de ese rectángulo (cargas especiales)
     const bm = G.beams.filter(b => b.top > k), nd = G.nodes, trib = new Float64Array(G.beams.length);
     const st0 = Math.max(0.08, Math.min(0.25, Math.sqrt(G.Lx * G.Ly / 9000))), stx = G.Lx / Math.max(1, Math.round(G.Lx / st0)), sty = G.Ly / Math.max(1, Math.round(G.Ly / st0)), dA = stx * sty, isX = dir === 'X', strip = 4 * tl;
     const seg = bm.map(b => { const p = nd[b.i], e = nd[b.j], dx = e.x - p.x, dy = e.y - p.y; return { q: b.q, x1: p.x, y1: p.y, x2: e.x, y2: e.y, dx, dy, L: b.L, par: Math.abs(isX ? dy : dx) < 0.26 * b.L }; });
@@ -1765,6 +1780,7 @@ const GEO = (() => {
       }
       const okRay = (d, sg) => d < 12 && G.insideAt(isX ? x + sg * d / 2 : x, isX ? y : y + sg * d / 2, k);
       if (qp >= 0 && !okRay(dp, 1)) qp = -1; if (qm >= 0 && !okRay(dm, -1)) qm = -1;
+      if (cb) cb(x, y, dir === '2' ? qn : qs >= 0 ? qs : qp >= 0 && qm >= 0 ? (dp <= dm ? qp : qm) : qp >= 0 ? qp : qm >= 0 ? qm : qn, stx, sty);
       if (dir === '2') { if (qn >= 0) { if (qt >= 0) { trib[qn] += dA / 2; trib[qt] += dA / 2; } else trib[qn] += dA; } }
       else if (qs >= 0) trib[qs] += dA;
       else if (qp >= 0 && qm >= 0) { const t = dp + dm || 1; trib[qp] += dA * dm / t; trib[qm] += dA * dp / t; }
@@ -2167,7 +2183,7 @@ function analyzeCA(P) {
   const Jt = levels.reduce((s, l) => s + l.J, 0), Mt = Ptot / GRAV; let cx = 0, cy = 0, cz = 0;
   const modes = nominal.phi.map((ph, m) => { let gx = 0, gy = 0, gz = 0; for (let k = 0; k < n; k++) { gx += levels[k].m * ph[k]; gy += levels[k].m * ph[n + k]; gz += levels[k].J * ph[2 * n + k]; } const mx = gx * gx / Mt, my = gy * gy / Mt, mz = gz * gz / Jt; cx += mx; cy += my; cz += mz; return { m, T: 2 * Math.PI / nominal.w[m], w: nominal.w[m], mx, my, mz, cx, cy, cz, ph, dom: mx >= my && mx >= mz ? 'X' : my >= mz ? 'Y' : 'θ' }; });
   const junta = Math.max(0.02 * Z * Ss * hn, 0.03);
-  return { ok: true, warn, esp: espL, vac: vacL, par: { h: hPar, nodes: [...parSet].sort((a, b) => a - b), W: [...parSet].reduce((t, a) => t + vk[a][nodes[a].top - 1].wt * hPar, 0), hay: QparW > 0 && (!RF || parSet.size > 0), w: QparW }, pans, panOn, two, stairC, roof: RF, sot, lot, lind, extB, alin, boff, ringsOut, vol: hasVol ? VOL : null, volOf, wDs0: wDs(false), wLs0: wLs(false), secAt: (key, k) => secAt(S, key, k), secR: secRanges(S, n), P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
+  return { ok: true, warn, esp: espL, vac: vacL, par: { h: hPar, nodes: [...parSet].sort((a, b) => a - b), W: [...parSet].reduce((t, a) => t + vk[a][nodes[a].top - 1].wt * hPar, 0), hay: QparW > 0 && (!RF || parSet.size > 0), w: QparW }, pans, panOn, two, stairC, roof: RF, sot, lot, lind, extB, alin, boff, ringsOut, vol: hasVol ? VOL : null, volOf, wDs0: wDs(false), wLs0: wLs(false), secAt: (key, k) => secAt(S, key, k), secR: secRanges(S, n), P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, ldir: dir, tribMap: (k, cb) => GEO.slab(geo, k, dir, tl, null, cb), restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
 }
 
 /* ===== NTE E.060 Concreto Armado (D.S. N.° 010-2009-VIVIENDA) — diseño por resistencia =====
@@ -3432,6 +3448,25 @@ function planSlabRef1(sl, X, Y, isX, R, s, band) {
     else { const hm = b.txt.length * cw / 2, hn = 4 * cw / 2, gap = hm + hn + 4 / s; g += lab(u, v, b.txt, 'rtx rn', !odd) + lab(u - Math.max(b.izq / 2, gap), v, nf(b.izq, 2), 'rtx rn', !odd) + lab(u + Math.max(b.der / 2, gap), v, nf(b.der, 2), 'rtx rn', !odd); } }
   return g;
 }
+/* v7.0 · Áreas tributarias: cada punto de la losa se pinta con el color de la viga que lo carga (el mismo reparto que usa el cálculo).
+   Las muestras se juntan en rectángulos y los colores se asignan para que dos áreas vecinas nunca lleven el mismo. */
+function planTrib(R, X, Y, s, k) {
+  const cols = new Map(), sm = []; let sx = 0, sy = 0, xm = Infinity, ym = Infinity;
+  R.tribMap(k, (x, y, q, stx, sty) => { if (q < 0) return; sx = stx; sy = sty; xm = Math.min(xm, x); ym = Math.min(ym, y); sm.push([x, y, q]); });
+  if (!sx) return '';
+  for (const [x, y, q] of sm) { const ix = Math.round((x - xm) / sx); (cols.get(ix) || cols.set(ix, []).get(ix)).push([Math.round((y - ym) / sy), q, x, y]); }   // índices desde la primera muestra: el redondeo es estable
+  const cell = new Map(), key = (i, j) => i * 100003 + j; for (const [ix, a] of cols) for (const c of a) cell.set(key(ix, c[0]), c[1]);
+  const adj = new Map(), link = (a, b) => { if (a === b || a === undefined || b === undefined) return; (adj.get(a) || adj.set(a, new Set()).get(a)).add(b); (adj.get(b) || adj.set(b, new Set()).get(b)).add(a); };
+  for (const [ix, a] of cols) for (const c of a) { link(c[1], cell.get(key(ix + 1, c[0]))); link(c[1], cell.get(key(ix, c[0] + 1))); }
+  const colr = new Map(); for (const q of [...new Set(cell.values())].sort((a, b) => a - b)) { const used = new Set([...(adj.get(q) || [])].map(n => colr.get(n))); let c = 0; while (used.has(c) && c < 5) c++; colr.set(q, c); }
+  /* tramos verticales de igual viga en cada columna de muestras; los tramos iguales de columnas contiguas se funden en un rectángulo */
+  const runsOf = a => { a.sort((u, v) => u[0] - v[0]); const r = []; let c = null; for (const q of a) { if (c && q[1] === c.q && q[0] === c.j1 + 1) c.j1 = q[0]; else { c = { q: q[1], j0: q[0], j1: q[0], y0: q[3] }; r.push(c); } } return r; };
+  const out = [], open = new Map(); let prevIx = null;
+  for (const ix of [...cols.keys()].sort((a, b) => a - b)) { const x = cols.get(ix)[0][2], rs = runsOf(cols.get(ix)), now = new Map();
+    for (const r of rs) { const kk = r.q + '|' + r.j0 + '|' + r.j1, o_ = prevIx === ix - 1 && open.get(kk); if (o_) { o_.x1 = x; now.set(kk, o_); } else { const n = { q: r.q, x0: x, x1: x, y0: r.y0, n: r.j1 - r.j0 + 1 }; out.push(n); now.set(kk, n); } }
+    open.clear(); for (const [a, b] of now) open.set(a, b); prevIx = ix; }
+  return '<g class="tribs">' + out.map(r => S.rect(X(r.x0 - sx / 2), Y(r.y0 + (r.n - 0.5) * sy), (r.x1 - r.x0 + sx) * s + 0.4, r.n * sy * s + 0.4, 'tb tb' + colr.get(r.q))).join('') + '</g>';
+}
 function drawPlan(R, o = {}) {
   const g0 = R.geo, nd = R.nodes, P = R.P, dir = P.sec.losa.dir === 'X' ? 'X' : 'Y', isX = dir === 'X';
   /* extensión del dibujo: los ejes y, en la planta de cimentación, también las zapatas y el terreno; las cotas y los ejes van por fuera de todo */
@@ -3449,6 +3484,7 @@ function drawPlan(R, o = {}) {
   const rtext = (x, y, t, deg, cls = 'bt') => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="middle" class="${cls}"${deg ? ` transform="rotate(${r1(deg)} ${r1(x)} ${r1(y)})"` : ''}>${esc(t)}</text>`;
   if (!o.foots) {
     g += S.path(ringD(R.ringsOut(0, true)), 'slab eo');
+    if (o.trib) g += planTrib(R, X, Y, s, o.trib.k || 0);
     for (const v of R.vac || []) if (v.k0 === 0 && v.A > 0) g += vacSym(v, X, Y, 'VACÍO');                          // doble altura: sin losa en el primer techo
     if (!o.noSlabDir && R.two) { const gr = g0.grid, sc_ = R.stairC; let first = true;
       for (let j = 0; j < gr.ny; j++) for (let i = 0; i < gr.nx; i++) { if (!(gr.ctop(i, j) > 0) || (sc_ && sc_.ci === i && sc_.cj === j)) continue; const cx = (gr.xs[i] + gr.xs[i + 1]) / 2, cy = (gr.ys[j] + gr.ys[j + 1]) / 2, L = Math.min(gr.xs[i + 1] - gr.xs[i], gr.ys[j + 1] - gr.ys[j]) * 0.24 * s, px_ = X(cx), py = Y(cy);
@@ -3511,7 +3547,7 @@ function drawPlan(R, o = {}) {
   } else for (const b of g0.beams) {
     const p = nd[b.i], e = nd[b.j], cs = (e.x - p.x) / b.L, sn = (e.y - p.y) / b.L, hor = Math.abs(cs) >= Math.abs(sn), w = (hor ? P.sec.vx.b : P.sec.vy.b) / 100;
     const bo = R.boff(b.i, b.j, 0); g += S.poly(quad((p.x + e.x) / 2 + bo[0], (p.y + e.y) / 2 + bo[1], b.L / 2, w / 2, cs, sn), 'beam', '', true);
-    if (o.beamText) { const t = o.beamText(R.frames[b.al], b.bay); if (t) { const mxp = X((p.x + e.x) / 2), myp = Y((p.y + e.y) / 2), off = w * s / 2 + 4, deg = -Math.atan2(sn, cs) * 180 / Math.PI; g += rtext(mxp - sn * off * (hor ? 1 : 1), myp - cs * off, t, Math.abs(deg) > 90 ? deg + 180 : deg); } }
+    if (o.beamText) { const t = o.beamText(R.frames[b.al], b.bay); if (t) { const mxp = X((p.x + e.x) / 2), myp = Y((p.y + e.y) / 2), off = w * s / 2 + 4, deg = -Math.atan2(sn, cs) * 180 / Math.PI; g += rtext(mxp - sn * off * (hor ? 1 : 1), myp - cs * off, t, Math.abs(deg) > 90 ? deg + 180 : deg, o.trib ? 'bt btw halo' : 'bt'); } }
   }
   if (!o.foots && !g0.full) { const rs = R.ringsOut(R.n - 1), kr = Math.min(...nd.filter(p => p.top < R.n).map(p => p.top)); g += S.path(ringD(rs), 'ret'); const r0 = rs.find(r => !r.hole); if (r0) { const cx = r0.pts.reduce((a, p) => a + p[0], 0) / r0.pts.length, cy = Math.max(...r0.pts.map(p => p[1])); g += S.text(X(cx), Y(cy) + 13, `${kr + 1 >= R.n ? `planta del piso ${R.n}` : `planta de los pisos ${kr + 1} a ${R.n}`}`, 'rett'); } }
   if (!o.foots) g += stairSymbol(R, X, Y);
@@ -3811,7 +3847,10 @@ function drawFrame(fr, R, o = {}) {
       const cls = o.beamClass ? o.beamClass(e) : '', sel = o.selBeam && o.selBeam === e;
       g += S.rect(xa, zt, xb - xa, hpx, 'beam ' + cls + (sel ? ' sel' : '') + (o.mode === 'pick' ? ' pick' : ''), (o.mode === 'pick' ? ` data-act="selbeam" data-k="${e.k}" data-a="${e.a}"` : '') + (o.beamTip ? S.tip(o.beamTip(e)) : S.tip(`Viga ${nf(e.sec.b * 100, 0)} × ${nf(e.sec.h * 100, 0)} cm`)));
       if (o.beamText) g += S.text((xa + xb) / 2, zt - 3.5, o.beamText(e), 'bt');
+      if (o.secText) { const t = `${nf(e.sec.b * 100, 0)} × ${nf(e.sec.h * 100, 0)}`, below = fr.bms[e.k - 1] && fr.bms[e.k - 1].find(q => q.a === e.a), same = below && Math.abs(below.sec.b - e.sec.b) < 1e-6 && Math.abs(below.sec.h - e.sec.h) < 1e-6; if (!same && xb - xa > 46) g += S.text((xa + xb) / 2, zt + hpx + 10, `${o.secText.beam || 'V'} ${t}`, 'sct halo'); }
     }
+    if (o.secText) fr.vs.forEach((v0, a) => { let prev = ''; for (let k = 0; k < fr.tops[a]; k++) { const va = fr.vertAt(a, k), v = va.v, q = (R.vk && R.vk[v.a] && R.vk[v.a][k]) || v, wall = v.kind === 'W', dims = wall ? `${nf((v.L || va.d) * 100, 0)} × ${nf((v.t || 0) * 100, 0)}` : `${nf(q.bx * 100, 0)} × ${nf(q.by * 100, 0)}`, t = (wall ? v.name : (o.secText.col ? o.secText.col(q, v) : 'C')) + ' ' + dims; if (t === prev) continue; prev = t;
+      const xr = X(fr.xs[a]) + (va.d - va.hl) * s + 4, right = true; g += S.text(right ? xr : X(fr.xs[a]) - va.hl * s - 4, Z(R.zs[k] + R.hs[k] * 0.5) + 3, t, 'sct halo', right ? 'start' : 'end'); } });
     g += S.scaleBar(x0 - 40, H - 18, s);
     return S.svg(W, H, g, `Elevación del pórtico del eje ${fr.name}`, 'frame').replace(' role="img"', ` data-ppm="${r1(s)}" role="img"`);
   }
@@ -3842,7 +3881,8 @@ function drawFrame(fr, R, o = {}) {
   const N = 16, data = fr.elems.map(e => { const Lf = e.el.Lf, fw = cs.map(c => caseForce(e, c)), hi = [], lo = []; for (let i = 0; i <= N; i++) { const x = Lf * i / N, v = fw.map(q => diagVal(kind, q.f, q.w, x)); hi.push(Math.max(...v)); lo.push(Math.min(...v)); } return { e, hi, lo, Lf }; });
   let vm = 1e-9; for (const d of data) for (let i = 0; i <= N; i++) vm = Math.max(vm, Math.abs(d.hi[i]), Math.abs(d.lo[i]));
   const lim = Math.min(46, Math.min(...R.hs) * s * 0.42, (span / (fr.na - 1)) * s * 0.42), sc = lim / vm, sg = kind === 'M' ? -1 : 1;
-  const lab = (x, y, v, an) => S.text(x, y, nf(v, Math.abs(v) >= 100 ? 1 : 2), 'dl halo', an); let mxP = null, mxV = 0;
+  /* v7.0 · los rótulos se juntan y se colocan al final: primero los de vigas y los mayores; el que choca con otro se corre y, si no hay sitio, no se escribe (el valor sigue en la etiqueta al tocar) */
+  const LB = [], lab = (x, y, v, an, pr = 2) => { LB.push({ x, y, v, an: an || 'middle', pr }); return ''; }; let mxP = null, mxV = 0;
   for (const d of data) {
     const e = d.e, col = e.type === 'C', bx_ = e.x0 + (col ? 0 : e.aArm), bz = e.z0 + (col ? e.aArm : 0);
     const pt = (i, v) => { const x = d.Lf * i / N, off = sg * v * sc; return col ? [X(bx_) - off, Z(bz + x)] : [X(bx_ + x), Z(bz) - off]; };
@@ -3856,18 +3896,58 @@ function drawFrame(fr, R, o = {}) {
     }
     if (o.labels === false) continue;
     if (col) {
-      if (kind === 'M') { const pick = i => Math.abs(d.hi[i]) >= Math.abs(d.lo[i]) ? d.hi[i] : d.lo[i]; for (const i of [0, N]) { const v = pick(i), p = pt(i, v); if (Math.abs(v) > 0.03 * vm) g += lab(p[0] + (sg * v > 0 ? -3 : 3), p[1] + (i === 0 ? -11 : 17), Math.abs(v), sg * v > 0 ? 'end' : 'start'); } }
-      else { const v = Math.abs(d.hi[N / 2]) >= Math.abs(d.lo[N / 2]) ? d.hi[N / 2] : d.lo[N / 2], p = pt(N / 2, v); if (Math.abs(v) > 0.02 * vm) g += lab(p[0] + (sg * v > 0 ? -3 : 3), p[1] + 3, kind === 'N' ? -v : Math.abs(v), sg * v > 0 ? 'end' : 'start'); }
+      if (kind === 'M') { const pick = i => Math.abs(d.hi[i]) >= Math.abs(d.lo[i]) ? d.hi[i] : d.lo[i]; for (const i of [0, N]) { const v = pick(i), p = pt(i, v); if (Math.abs(v) > 0.03 * vm) g += lab(p[0] + (sg * v > 0 ? -3 : 3), p[1] + (i === 0 ? -11 : 17), Math.abs(v), sg * v > 0 ? 'end' : 'start', 1); } }
+      else { const v = Math.abs(d.hi[N / 2]) >= Math.abs(d.lo[N / 2]) ? d.hi[N / 2] : d.lo[N / 2], p = pt(N / 2, v); if (Math.abs(v) > 0.02 * vm) g += lab(p[0] + (sg * v > 0 ? -3 : 3), p[1] + 3, kind === 'N' ? -v : Math.abs(v), sg * v > 0 ? 'end' : 'start', 1); }
     } else if (kind === 'M') {
       for (const i of [0, N]) { const v = d.lo[i], p = pt(i, v); g += lab(p[0] + (i === 0 ? 3 : -3), p[1] - 3, v, i === 0 ? 'start' : 'end'); }
       let im = 0; for (let i = 1; i <= N; i++) if (d.hi[i] > d.hi[im]) im = i; if (d.hi[im] > 0.03 * vm) { const p = pt(im, d.hi[im]); g += lab(p[0], p[1] + 10, d.hi[im], 'middle'); }
     } else if (kind === 'V') { const a = pt(0, d.hi[0]), b = pt(N, d.lo[N]); g += lab(a[0] + 3, a[1] - 3, d.hi[0], 'start') + lab(b[0] - 3, b[1] + 10, d.lo[N], 'end'); }
   }
+  { const placed = [], cw = 5.4, hh = 10.2; LB.sort((a, b) => (b.pr - a.pr) || (Math.abs(b.v) - Math.abs(a.v)));
+    for (const L of LB) { const t = nf(L.v, Math.abs(L.v) >= 100 ? 1 : 2), w = t.length * cw + 2.5, bx = x => (L.an === 'start' ? x : L.an === 'end' ? x - w : x - w / 2), sd = L.an === 'end' ? -1 : 1; let ok = null;
+      for (const [dx, dy] of [[0, 0], [0, -hh], [0, hh], [sd * 7, -hh * 0.6], [sd * 7, hh * 0.6], [0, -2 * hh], [0, 2 * hh], [sd * 14, 0]]) { const b = { x: bx(L.x + dx) - 1, y: L.y + dy - hh + 1.5, w: w + 2, h: hh }; if (b.x < 2 || b.x + b.w > W - 2) continue; if (!placed.some(q => b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h)) { ok = { dx, dy, b }; break; } }
+      if (!ok) continue; placed.push(ok.b); g += S.text(L.x + ok.dx, L.y + ok.dy, t, 'dl halo' + (L.pr < 2 ? ' dlc' : ''), L.an); } }
   /* valor máximo marcado y leyenda de colores: el diagrama se explica solo */
   if (mxP && o.labels !== false) g += S.circle(mxP.p[0], mxP.p[1], 6, 'mxk');
   { const LG = { M: [['neg', 'negativo: tracción arriba (apoyos)'], ['pos', 'positivo: tracción abajo (centro del tramo)']], V: [['pos', 'positivo'], ['neg', 'negativo']], N: [['neg', 'compresión'], ['pos', 'tracción']] }[kind] || []; let lx = x0 - 64; const ly = H - 9; for (const [c, t] of LG) { g += S.rect(lx, ly - 8, 11, 9, 'dg ' + dcls + ' ' + c + ' lgd') + S.text(lx + 15, ly, t, 'tk', 'start'); lx += 30 + t.length * 6.1; } if (mxP) g += S.circle(lx + 5, ly - 3.5, 4.5, 'mxk') + S.text(lx + 15, ly, `valor máximo: ${nf(mxV, mxV >= 100 ? 1 : 2)} ${DIAGS[kind][1]}`, 'tk', 'start'); }
   g += S.text(x0 - 64, 16, `${DIAGS[kind][0]} (${DIAGS[kind][1]})`, 'ttl', 'start') + S.text(x0 - 64, 30, (env ? 'Envolvente de las combinaciones de diseño' : CASES[ck][0]) + (kind === 'M' ? ' · dibujado del lado de la fibra traccionada' : kind === 'N' ? ' · compresión positiva en columnas' : kind === 'V' ? ' · el salto en cada apoyo es su reacción' : ''), 'tk', 'start');
   return S.svg(W, H, g, `${DIAGS[kind][0]} del pórtico ${fr.name}`, 'frame');
+}
+
+/* ===== v7.0 · Gráficos didácticos de la pestaña Cargas ===== */
+/* Corte de la losa por capas: qué pesa cada cosa en un metro cuadrado, del uso hasta el concreto */
+function drawSlabLayers(R, roof = false) {
+  const P = R.P, Q = P.cargas, L = P.sec.losa, alig = L.tipo === 'alig', h = +L.h, W = 560, H = 232, k = 2.1, x0 = 34, x1 = 318, yT = 128, hp = Math.max(26, h * k), fin = 9, fr = R.roof ? R.roof.f : 1; let g = '';
+  const acab = roof ? +Q.acabT : +Q.acab, tab = roof ? 0 : +Q.tab, cv = roof ? +Q.cvt : +Q.cv, pp = R.wl * 1000, cm = R.wDs(roof) * 1000;
+  /* losa: concreto, y en la aligerada los ladrillos huecos entre viguetas cada 40 cm */
+  g += S.rect(x0, yT, x1 - x0, hp, 'conc');
+  if (alig) { const mod = 40 * k, bw = 30 * k, bh = hp - 5 * k; for (let x = x0 + 5 * k; x + bw <= x1 + 1; x += mod) { g += S.rect(x, yT + 5 * k, bw, bh, 'lyb'); for (let i = 1; i < 3; i++) g += S.line(x + bw * i / 3, yT + 5 * k + 3, x + bw * i / 3, yT + hp - 3, 'lyh'); g += S.line(x + 3, yT + 5 * k + bh / 2, x + bw - 3, yT + 5 * k + bh / 2, 'lyh'); } }
+  else for (let x = x0 + 14; x < x1 - 6; x += 22) g += S.circle(x, yT + hp - 7, 2, 'lyr') + S.circle(x + 11, yT + 7, 1.6, 'lyr');
+  g += S.rect(x0, yT - fin, x1 - x0, fin, 'lyf');                                             // acabados
+  const wx = x0 + 150, wh = 58; if (tab > 0) { g += S.rect(wx, yT - fin - wh, 30, wh, 'lyw'); for (let i = 1; i < 5; i++) g += S.line(wx, yT - fin - wh * i / 5, wx + 30, yT - fin - wh * i / 5, 'lyh'); g += S.path(`M${wx - 4} ${yT - fin - wh}q8 -5 17 0t17 0`, 'lyz'); }
+  for (let x = x0 + 22; x < x1 - 8; x += 38) { if (tab > 0 && x > wx - 14 && x < wx + 44) continue; g += S.arrow(x, yT - fin - 44, x, yT - fin - 6, 'lya', 5); }   // carga viva
+  { const zz = x => `M${x} ${yT - fin - 6}l-4 ${(hp + fin + 12) * 0.3}l8 ${(hp + fin + 12) * 0.2}l-8 ${(hp + fin + 12) * 0.2}l4 ${(hp + fin + 12) * 0.3}`; g += S.path(zz(x0), 'lyz') + S.path(zz(x1), 'lyz') + S.dimV(yT, yT + hp, x0 - 14, nf(h, 0) + ' cm'); }
+  /* rótulos con su valor, alineados a la derecha */
+  const rows = [['lya', roof ? 'Carga viva de azotea' : `Carga viva · ${String(Q.uso || 'uso').toLowerCase()}`, cv, yT - fin - 30, 'CV'], ...(tab > 0 ? [['lyw', 'Tabiquería repartida', tab, yT - fin - wh * 0.45, 'CM']] : []), ['lyf', roof ? 'Acabados de azotea' : 'Acabados de piso', acab, yT - fin / 2, 'CM'], [alig ? 'lyb' : 'conc', `${alig ? 'Losa aligerada' : 'Losa maciza'} h = ${nf(h, 0)} cm`, pp, yT + hp / 2, 'CM']];
+  const tx = 348, vx = W - 12; let ty = 42; const stepY = tab > 0 ? 30 : 34;
+  g += S.text(tx, 20, roof ? 'Azotea' : 'Piso típico', 'ttl', 'start') + S.text(vx, 20, 'kg/m²', 'tk', 'end');
+  for (const [cls, t, v, ys, tipo] of rows) { g += S.path(`M${x1 + 6} ${r1(ys)}H${x1 + 16}L${tx - 20} ${ty - 3}H${tx - 6}`, 'lyl') + S.rect(tx - 4, ty - 10, 10, 10, cls + ' lgd') + S.text(tx + 11, ty, t, 'lyt', 'start') + S.text(vx, ty, nf(v, 0), 'lyv', 'end') + S.text(tx + 11, ty + 11, tipo === 'CV' ? 'carga viva' : 'carga muerta', 'tk', 'start'); ty += stepY; }
+  const wu = 1.4 * cm + 1.7 * cv; ty += 2; g += S.line(tx - 4, ty - 14, vx, ty - 14, 'ln2');
+  g += S.text(tx - 4, ty + 2, 'Carga muerta CM', 'lyt', 'start') + S.text(vx, ty + 2, nf(cm, 0), 'lyv', 'end') + S.text(tx - 4, ty + 19, 'Carga viva CV', 'lyt', 'start') + S.text(vx, ty + 19, nf(cv, 0), 'lyv', 'end');
+  g += S.rect(tx - 10, ty + 30, vx - tx + 18, 24, 'lyu') + S.text(tx - 4, ty + 46, 'wu = 1.4·CM + 1.7·CV', 'lyt', 'start') + S.text(vx, ty + 46, nf(wu, 0), 'lyv lyvb', 'end');
+  if (roof && fr > 1.0005) g += S.text(x0, H - 8, `Techo inclinado: la carga muerta se multiplica por ${nf(fr, 3)}.`, 'tk', 'start');
+  return S.svg(W, H, g, `Cargas por metro cuadrado de losa, ${roof ? 'azotea' : 'piso típico'}`, 'lay');
+}
+/* Peso sísmico por piso: barra apilada de carga muerta y de la parte de carga viva que cuenta la E.030 */
+function chartPesos(R) {
+  const lv = R.levels, n = lv.length, W = 520, rowH = Math.min(38, Math.max(24, 200 / n)), mL = 58, mR = 64, mT = 46, mB = 56, ph = rowH * n, H = mT + ph + mB, pw = W - mL - mR, vmax = niceMax(Math.max(...lv.map(l => l.P)) * 1.05), X = v => mL + v / vmax * pw; let g = '';
+  g += S.text(mL, 16, 'Peso sísmico de cada piso', 'ttl', 'start') + S.text(mL, 30, 'carga muerta más la parte de la carga viva que indica la E.030', 'tk', 'start');
+  for (let i = 0; i <= 4; i++) { const v = vmax * i / 4; g += S.line(X(v), mT, X(v), mT + ph, 'cgrid') + S.text(X(v), mT + ph + 14, nf(v, 0), 'tk'); }
+  lv.forEach((l, k) => { const y = mT + ph - (k + 1) * rowH + rowH * 0.2, bh = rowH * 0.6, wl = l.pct * l.PL, tip = S.tip(`Piso ${k + 1}: carga muerta ${nf(l.PD, 1)} t + ${nf(l.pct * 100, 0)} % de la carga viva (${nf(wl, 1)} t) = ${nf(l.P, 1)} t`);
+    g += S.text(mL - 8, y + bh / 2 + 3.5, 'Piso ' + (k + 1), 'tk', 'end') + S.rect(X(0), y, X(l.PD) - X(0) - 1, bh, 'pwd', tip) + S.rect(X(l.PD) + 1, y, Math.max(1.5, X(l.PD + wl) - X(l.PD) - 1), bh, 'pwl', tip) + S.text(X(l.PD + wl) + 6, y + bh / 2 + 3.5, nf(l.P, 1), 'lblb', 'start'); });
+  g += S.line(mL, mT, mL, mT + ph, 'ln2') + S.text(mL + pw / 2, mT + ph + 30, 'Peso sísmico P (t)', 'tk');
+  g += S.rect(mL, H - 14, 10, 9, 'pwd lgd') + S.text(mL + 14, H - 6, 'carga muerta', 'tk', 'start') + S.rect(mL + 96, H - 14, 10, 9, 'pwl lgd') + S.text(mL + 110, H - 6, 'parte de la carga viva', 'tk', 'start') + S.text(W - 8, H - 6, `total ${nf(R.Ptot, 1)} t`, 'lblb', 'end');
+  return S.svg(W, H, g, 'Peso sísmico por nivel: carga muerta y parte de la carga viva', 'chart');
 }
 
 /* ===== Dibujos de diseño: vigas, columnas, placas, losa y zapatas ===== */
@@ -5472,10 +5552,12 @@ const VIEWS_CA = {
     out() {
       const R = ST.R, Q = ST.P.cargas, n = R.n;
       return `<div class="g2">${card('Cargas unitarias de losa', tbl(['Concepto', 'Piso típico', 'Azotea'], [['Peso propio de la losa', nf(R.wl * 1000, 0), nf(R.wl * 1000, 0)], ['Acabados', nf(Q.acab, 0), nf(Q.acabT, 0)], ['Tabiquería', nf(Q.tab, 0), '—'], { c: ['<b>Carga muerta</b>', `<b>${nf(R.wDs(false) * 1000, 0)}</b>`, `<b>${nf(R.wDs(true) * 1000, 0)}</b>`], cls: 'tot' }, { c: ['<b>Carga viva</b>', `<b>${nf(Q.cv, 0)}</b>`, `<b>${nf(Q.cvt, 0)}</b>`], cls: 'tot' }], 'num') + '<p class="hint">Valores en kg/m².</p>', { ref: 'E.020' })
-        + card('Peso sísmico por nivel', fig(chartStories({ n, title: 'Peso sísmico de cada piso', sub: 'carga muerta más la parte de la carga viva que indica la E.030', tipo: 'bar', series: [{ name: 'Peso', cls: 'sx', vals: R.levels.map(l => l.P) }], xlab: 'Peso sísmico P (t)', unit: 't', label: 'Peso sísmico por nivel', tipDec: 1 }), ''), { ref: 'E.030 Art. 31' })}</div>`
+        + card('Peso sísmico por nivel', fig(chartPesos(R), 'Pase el cursor o toque una barra para ver cuánto aporta cada carga.'), { ref: 'E.030 Art. 31' })}</div>`
+        + card('Qué pesa en un metro cuadrado de losa', `<div class="g2">${fig(drawSlabLayers(R, false), 'Corte de la losa del piso típico con sus cargas.')}${fig(drawSlabLayers(R, true), 'Corte de la losa de la azotea.')}</div>`, { ref: 'E.020' })
         + card('Metrado por nivel', tbl(['Nivel', 'Altura (m)', 'CM (t)', 'CV (t)', '% de CV', 'P = CM + %CV (t)', 'Masa (t·s²/m)', 'Centro de masas (m)'], [...R.levels.map(l => [`Piso ${l.k + 1}`, '+' + nf(l.z, 2), nf(l.PD, 1), nf(l.PL, 1), nf(l.pct * 100, 0), nf(l.P, 1), nf(l.m, 2), `${nf(l.xcm, 2)} ; ${nf(l.ycm, 2)}`]).reverse(), { c: ['<b>Total</b>', '', `<b>${nf(R.levels.reduce((s, l) => s + l.PD, 0), 1)}</b>`, `<b>${nf(R.levels.reduce((s, l) => s + l.PL, 0), 1)}</b>`, '', `<b>${nf(R.Ptot, 1)}</b>`, '', ''], cls: 'tot' }], 'num'))
         + espCard(R)
-        + card('Cargas repartidas en vigas del piso típico', fig(drawPlan(R, { noSlabDir: true, beamText: (fr, a) => { const e = fr.beamAt(0, a); return e ? `${nf(e.wD, 2)} | ${nf(e.wL, 2)}` : ''; } }), 'Sobre cada viga: carga muerta | carga viva, en t/m. Incluye el peso propio de la viga y el ancho tributario de la losa.'));
+        + card('Áreas tributarias y cargas en las vigas del piso típico', fig(drawPlan(R, { noSlabDir: true, trib: { k: 0 }, beamText: (fr, a) => { const e = fr.beamAt(0, a); return e ? `${nf(e.wD, 2)} | ${nf(e.wL, 2)}` : ''; } }), 'Cada color es la parte de la losa que descarga en una viga. Sobre cada viga: carga muerta | carga viva, en t/m, con su peso propio incluido.'))
+        + FX.cargaViga(R);
     }
   },
   sismo: {
@@ -5514,10 +5596,10 @@ const VIEWS_CA = {
       const R = ST.R, s = ST.sel, fr = curFrame();
       const bar = `<div class="tb">${selS('fr', R.frames.map(f => [f.own + f.idx, `Eje ${f.name} · dirección ${f.own}`]), s.fr, 'Pórtico')}${selS('caso', Object.entries(CASES).map(([k, v]) => [k, v[0]]), s.caso, 'Caso de carga')}<div class="sl"><span>Diagrama</span>${seg('diag', Object.entries(DIAGS).map(([k, v]) => [k, v[0]]), s.diag)}</div></div>`;
       const c = s.caso === 'ENV' ? null : CASES[s.caso];
-      const reac = c ? tbl(['Eje', 'Elemento', 'Axial N (t)', 'Cortante V (t)', 'Momento M (t·m)'], fr.cols.map((col, a) => { const q = caseForce(col[0], c).f; return [fr.axn[a], fr.vs[a].name, nf(q[0], 2), nf(q[1], 2), nf(q[2], 2)]; }), 'num') : '<p class="hint">Elija un caso o una combinación para ver las reacciones en la base.</p>';
+      const reac = c ? tbl(['Eje', 'Elemento', 'Axial N (t)', 'Cortante V (t)', 'Momento M (t·m)'], fr.cols.map((col, a) => { const q = caseForce(col[0], c).f; return [fr.axn[a], fr.vs[a].name, nf(q[0], 2), nf(q[1], 2), nf(q[2], 2)]; }), 'num') : (() => { const US = ['U1', 'U2', 'U3', 'U4', 'U5'].map(k => CASES[k]); return tbl(['Eje', 'Elemento', 'N máx (t)', 'N mín (t)', '|V| máx (t)', '|M| máx (t·m)'], fr.cols.map((col, a) => { const qs = US.map(u => caseForce(col[0], u).f); return [fr.axn[a], fr.vs[a].name, nf(Math.max(...qs.map(q => q[0])), 2), nf(Math.min(...qs.map(q => q[0])), 2), nf(Math.max(...qs.map(q => Math.abs(q[1]))), 2), nf(Math.max(...qs.map(q => Math.abs(q[2]))), 2)]; }), 'num') + '<p class="hint">Valores extremos de las cinco combinaciones de diseño en el pie de cada columna o placa. Elija un caso para ver sus reacciones con signo.</p>'; })();
       return card(`Pórtico del eje ${fr.name}`, bar + fig(drawFrame(fr, R, { mode: 'diag', caso: s.caso, diag: s.diag }), s.caso === 'ENV' ? 'Envolvente de las cinco combinaciones de la E.060 (9.2). Pase el cursor o toque un elemento para leer sus valores.' : 'Pase el cursor o toque un elemento para leer sus valores.'), { ref: 'Rigidez directa' })
-        + `<div class="g2">${card('Reacciones en la base', reac)}${card('Participación sísmica del pórtico', tbl(['Piso', '% del cortante del entrepiso', 'Deriva propia (‰)', 'Factor de redundancia'], fr.shareK.map((v, k) => [k + 1, nf(v * 100, 1), nf((fr.drift[k] || 0) * 1000, 2), nf(fr.redK[k], 2)]).reverse(), 'num') + '<p class="hint">Si el pórtico toma 30 % o más del cortante de un entrepiso, sus fuerzas sísmicas se amplifican por 1.25 (Art. 53).</p>', { ref: 'Art. 53' })}</div>`
-        + card('Elevación y secciones', fig(drawFrame(fr, R, { mode: 'geom' }), 'Geometría del pórtico a escala. Placas en trama oscura.'));
+        + `<div class="g2">${card(c ? 'Reacciones en la base' : 'Reacciones en la base: envolvente', reac)}${card('Participación sísmica del pórtico', tbl(['Piso', '% del cortante del entrepiso', 'Deriva propia (‰)', 'Factor de redundancia'], fr.shareK.map((v, k) => [k + 1, nf(v * 100, 1), nf((fr.drift[k] || 0) * 1000, 2), nf(fr.redK[k], 2)]).reverse(), 'num') + '<p class="hint">Si el pórtico toma 30 % o más del cortante de un entrepiso, sus fuerzas sísmicas se amplifican por 1.25 (Art. 53).</p>', { ref: 'Art. 53' })}</div>`
+        + card('Elevación y secciones', fig(drawFrame(fr, R, { mode: 'geom', secText: { beam: secNom(ST.P)[fr.own === 'X' ? 'vx' : 'vy'], col: q => secNom(ST.P)[q.tipo] || 'C' } }), 'Geometría del pórtico a escala, con el nombre y la sección en centímetros de cada elemento. Se rotula el primer piso y los pisos donde la sección cambia. Placas en trama oscura.'));
     }
   },
   diseno: {
@@ -5533,7 +5615,7 @@ const VIEWS_CA = {
 };
 const dcCls = v => v > 1.0001 ? 'bad' : 'good', P_qadm = R => R.P.suelo.qadm * 10;
 const dsubs = Dg => [['vigas', 'Vigas', 'vigas'], ['columnas', 'Columnas', 'cols'], ...(Dg.walls.length ? [['placas', 'Placas', 'placas']] : []), ...(Dg.mwalls && Dg.mwalls.length ? [['alba', 'Albañilería', 'placas']] : []), ['losa', 'Losa', 'losa'], ...(Dg.sotano ? [['sotano', 'Sótano', 'cols']] : []), ...(Dg.stair ? [['escalera', 'Escalera', 'esc']] : []), ['zapatas', 'Cimentación', 'zap']].filter(q => Dg.alc[q[2]] && (q[0] !== 'columnas' || Dg.cols.length) && (q[0] !== 'zapatas' || Dg.foots.length + Dg.wfoots.length || Dg.mat));
-const Lr = v => !isFinite(v) || v > 9999 ? '< L/9999' : 'L/' + nf(v, 0);
+const Lr = v => !isFinite(v) ? 'L/∞' : 'L/' + nf(v, 0);   // v7.0: antes «= < L/9999», que no se entendía
 const DSUB = {
   vigas(R, Dg, s) {
     const fr = curFrame(), list = Dg.beams.filter(b => b.fr === fr), bd = list.find(b => b.e.k === s.bk && b.e.a === s.ba) || list[0], map = new Map(list.map(b => [b.e, b])), S_ = bd.S;
@@ -5887,7 +5969,7 @@ const FX = (() => {
   const calc = (lab, sym, num, val, res, o = {}) => near(val.calc, val.eng, o.tol) ? row(lab, j(sym, ' = ', num, ' = ', res), o) : row(lab, j(sym, ' = ', res), { ...o, nota: (o.nota ? o.nota + ' ' : '') + (o.alt || 'Valor del programa: en este caso intervienen más términos que los de la fórmula básica.'), sinNum: 1 });
   const html = rows => { rows = rows.filter(Boolean); return `<div class="fx">${rows.map((r, i) => `<div class="fxr${r.ok === true ? ' ok' : r.ok === false ? ' bad' : ''}${r.tit ? ' tit' : ''}" data-t="${esc(r.eq.t)}"${r.sinNum ? ' data-sn="1"' : ''}${r.tit ? '' : ` data-m="${esc(JSON.stringify(r.eq.m))}"`}>${r.tit ? `<h4>${esc(r.lab)}</h4>` : `<div class="fxh"><b>${rows.slice(0, i + 1).filter(q => !q.tit).length}</b><span>${esc(r.lab)}</span>${r.ref ? `<em>${esc(r.ref)}</em>` : ''}</div><div class="fxe"><span class="fxm">${r.eq.h}</span>${r.ok === true ? '<span class="fxv ok">✓ cumple</span>' : r.ok === false ? '<span class="fxv bad">✕ no cumple</span>' : ''}</div>${r.nota ? `<p class="fxp">${esc(r.nota)}</p>` : ''}`}</div>`).join('')}</div>`; };
   const tit = t => ({ lab: t, eq: tk(''), tit: 1 });
-  const sq = x => Math.sqrt(x), V_ = v, fc_ = () => v('f′', 'c'), fy_ = () => v('f', 'y');
+  const sq = x => Math.sqrt(x), fr_ = (a, b) => fr(a, b), fc_ = () => v('f′', 'c'), fy_ = () => v('f', 'y');
 
   /* ---------- Sismo (E.030-2026) ---------- */
   function sismoDir(R, A_) {
@@ -6002,8 +6084,21 @@ const FX = (() => {
       else if (x.txt) rows.push(row('Acero colocado', j(v('A', 's'), ' = ', rs(x.txt)), { ref: 'E.060 15.4' })); }
     return card(`Desarrollo del cálculo · zapata ${f.id}`, `<p class="hint">Zapata de ${nf(B)} × ${nf(L)} m y ${nf(f.hz * 100, 0)} cm de peralte (d = ${nf(d, 0)} cm), a Df = ${nf(+su.df || 0)} m.</p>` + html(rows), { ref: 'E.050 · E.060', cls: 'fxc' });
   }
+  /* ---------- Carga repartida de una viga (E.020) ---------- */
+  function cargaViga(R) {
+    let e = null, fr = null; for (const f of R.frames) for (const q of (f.bms[0] || [])) if (!e || 1.4 * q.wD + 1.7 * q.wL > 1.4 * e.wD + 1.7 * e.wL) { e = q; fr = f; }
+    if (!e) return ''; const sc = e.sec, B = sc.trib + sc.vol, cm = R.wDs(false) * 1000, cv = R.wLs(false) * 1000, gc = sc.wpp / sc.A * 1000, rows = [];
+    rows.push(row('Ancho tributario', j(v('B'), ' = ', fr_(v('A', 't'), v('L')), ' = ', fr_(n(B * e.L), n(e.L)), ' = ', rs(n(B), ' m')), { ref: 'E.020', nota: `At es la parte de la losa que descarga en esta viga: el área de su color en la planta${sc.vol > 0 ? ', con el volado' : ''}. L = ${nf(e.L)} m es la luz entre ejes.` }));
+    rows.push(row('Losa sobre la viga', j(v('w', 'losa'), ' = ', v('B'), ' · ', v('CM'), ' = ', n(B), ' × ', n(cm, 0), ' = ', rs(n(B * cm, 0), ' kg/m')), { nota: `CM = ${nf(cm, 0)} kg/m² es la carga muerta de la losa: peso propio, acabados y tabiquería.` }));
+    rows.push(row('Peso propio de la viga', j(v('w', 'pp'), ' = ', v('b'), ' · ', v('h'), ' · ', v('γ', 'c'), ' = ', n(sc.b), ' × ', n(sc.h), ' × ', n(gc, 0), ' = ', rs(n(sc.wpp * 1000, 0), ' kg/m'))));
+    const ex = [['muro sobre la viga', sc.wper], ['escalera', sc.wEsc], ['carga especial', sc.wEsp]].filter(q => q[1] > 1e-6);
+    rows.push(calc('Carga muerta de la viga', j(v('w', 'D'), ' = ', v('w', 'losa'), ' + ', v('w', 'pp'), ex.length ? ' + otras' : ''), j(n(B * cm, 0), ' + ', n(sc.wpp * 1000, 0), ...ex.flatMap(q => [' + ', n(q[1] * 1000, 0)])), { calc: B * cm / 1000 + sc.wpp + ex.reduce((t, q) => t + q[1], 0), eng: e.wD }, rs(n(e.wD * 1000, 0), ' kg/m'), { nota: ex.length ? 'Otras cargas: ' + ex.map(q => `${q[0]}, ${nf(q[1] * 1000, 0)} kg/m`).join('; ') + '.' : '' }));
+    rows.push(calc('Carga viva de la viga', j(v('w', 'L'), ' = ', v('B'), ' · ', v('CV')), j(n(B), ' × ', n(cv, 0)), { calc: B * cv / 1000 + (sc.wEspL || 0), eng: e.wL }, rs(n(e.wL * 1000, 0), ' kg/m'), { ref: 'E.020 Tabla 1' }));
+    rows.push(row('Carga última', j(v('w', 'u'), ' = 1.4 · ', v('w', 'D'), ' + 1.7 · ', v('w', 'L'), ' = 1.4 × ', n(e.wD * 1000, 0), ' + 1.7 × ', n(e.wL * 1000, 0), ' = ', rs(n((1.4 * e.wD + 1.7 * e.wL) * 1000, 0), ' kg/m')), { ref: 'E.060 9.2.1', nota: 'Con esta carga se obtienen los momentos y cortantes de gravedad de la viga.' }));
+    return card(`Desarrollo del cálculo · carga de la viga más cargada`, `<p class="hint">Viga del eje ${fr.name}, entre ${fr.axn[e.a]} y ${fr.axn[e.a + 1]}, piso 1: sección ${nf(sc.b * 100, 0)} × ${nf(sc.h * 100, 0)} cm.</p>` + html(rows), { ref: 'E.020', cls: 'fxc' });
+  }
   const safe = (fn, ...a) => { try { return fn(...a) || ''; } catch (e) { return ''; } };
-  return { sismo: R => safe(sismo, R), viga: (b, R) => safe(viga, b, R), columna: (c, R) => safe(columna, c, R), losa: (s, R) => safe(losa, s, R), zapata: (f, R) => safe(zapata, f, R), _raw: { sismo, viga, columna, losa, zapata } };
+  return { sismo: R => safe(sismo, R), viga: (b, R) => safe(viga, b, R), columna: (c, R) => safe(columna, c, R), losa: (s, R) => safe(losa, s, R), zapata: (f, R) => safe(zapata, f, R), cargaViga: R => safe(cargaViga, R), _raw: { sismo, viga, columna, losa, zapata, cargaViga } };
 })();
 
 /* ===== Memoria de cálculo ===== */
@@ -6969,7 +7064,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '6.9', dlg: null, del: null, dp: null, sw: false,
+  ver: '7.0', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -7169,6 +7264,7 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['7.0', 'Gráficos de Cargas y Pórticos', [['Planta de áreas tributarias: cada color es la parte de la losa que descarga en una viga.', 'cargas'], ['Corte de la losa por capas, con lo que pesa cada una por metro cuadrado, y peso sísmico por piso separado en carga muerta y carga viva.', 'cargas'], ['Desarrollo del cálculo de la carga de la viga más cargada.', 'cargas'], ['Diagramas de pórticos con los valores sin encimarse y reacciones extremas en la base con la envolvente.', 'porticos'], ['Elevación del pórtico con el nombre y la sección de cada elemento.', 'porticos']]],
   ['6.9', 'Memoria con el desarrollo del cálculo', [['Desarrollo del cálculo sísmico: la fórmula de la norma, los números del proyecto y el resultado de cada paso, del peso sísmico a la deriva y el volteo.', 'sismo'], ['Desarrollo del cálculo de la viga, la columna, la losa y la zapata que tenga seleccionada, con su artículo de la E.060 y la marca de cumple o no cumple.', 'diseno'], ['Las fórmulas van compuestas (fracciones, raíces, subíndices) en pantalla y en el PDF; en Word son ecuaciones que se pueden editar.', 'memoria'], ['Columnas de pórticos: el armado se elige con barras suficientes para las ramas de estribo de confinamiento (E.060 21.6.4).', 'diseno'], ['En las láminas, los tipos de columna llevan el mismo nombre que en la planta de Estructura: C-1, C-2, C-3.', 'planos']]],
   ['6.8', 'DXF por capas y secciones con nombre', [['Planos en DXF como los ordena un dibujante: una capa y un color por tipo de elemento (ejes, cotas, columnas, placas, vigas, losa, zapatas, vigas de cimentación, acero, bastones, estribos, textos…), ejes con línea de centro, acero y estribos con grosor y barras en corte como círculos llenos.', 'planos'], ['Secciones con nombre: C-1, C-2 y C-3 para las columnas; VP para las vigas que cargan la losa y VS para las otras. Cada columna y cada viga lleva su nombre en la planta de Estructura.', 'estructura'], ['Toque una columna en esa planta para cambiarle el tipo de sección. La tabla de predimensionado dice qué columnas usa cada tipo y qué sección se recomienda.', 'estructura']]],
   ['6.7', 'Sus observaciones, primera etapa: planos llenos, ETABS, sin zapatas y parapeto', [['«Sin zapatas» ya no dibuja nada de cimentación en elevaciones, modelo, planos ni detalles. Y el parapeto de azotea con altura 0 no se dibuja, no se carga ni se analiza.', 'estructura'], ['Planos: las figuras crecen hasta llenar la lámina, las plantas suben de escala cuando caben, y los cuadros y notas van con letra más grande y en negro. Los estribos se dibujan con sus ganchos a 135° y las barras intermedias, con estribo interior, rombo o grapas.', 'planos'], ['Archivo para ETABS reescrito con la forma de los .e2k de ETABS (versión 16 en adelante). El ZIP trae también un modelo básico y la tabla de cargas por viga, por si su versión rechaza el completo.', 'Análisis'], ['Menos botones en Estructura, y en pantalla ancha el panel de datos queda fijo al costado: ya no deja espacios vacíos.', 'estructura']]],

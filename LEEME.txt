@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 6.9
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.0
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,16 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.0
+Cuarta etapa de las observaciones del 22 de diciembre de 2026: gráficos de Cargas y Pórticos.
+- Cargas: planta de áreas tributarias (cada color es la parte de la losa que descarga en una
+  viga, con el mismo reparto que usa el cálculo), corte de la losa por capas con lo que pesa
+  cada una por metro cuadrado, peso sísmico por piso separado en carga muerta y carga viva,
+  y desarrollo del cálculo de la carga de la viga más cargada.
+- Pórticos: los valores de los diagramas ya no se enciman; con la envolvente se muestran las
+  reacciones extremas en la base; la elevación lleva el nombre y la sección de cada elemento.
+- Diseño: la deflexión se escribe como L/valor en todos los casos.
 
 NOVEDADES DE LA VERSIÓN 6.9
 Tercera etapa de las observaciones del 22 de diciembre de 2026: la memoria de cálculo.
