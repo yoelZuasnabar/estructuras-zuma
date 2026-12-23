@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  © 2026 Yoel R. Zuasnabar M. Todos los derechos reservados.
+  Prohibida la copia, modificación, distribución o reventa, total o parcial, sin permiso escrito del autor.
+  Obra protegida por la Ley sobre el Derecho de Autor del Perú (Decreto Legislativo 822).
+-->
 <html lang="es" data-theme="light" class="zl0">
 <head>
 <meta charset="utf-8">
@@ -929,7 +934,7 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v7.6 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v7.6 </span><span>© 2026 Yoel R. Zuasnabar M. Todos los derechos reservados.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -7267,7 +7272,7 @@ const EXP = (() => {
       const xo = imgs.length ? `/XObject << ${imgs.map((im, i) => `/${im.name} ${7 + i} 0 R`).join(' ')} >>` : '';
       pages.forEach((pg, i) => { const st = enc(pg.join('\n')); obj(pid(i), `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> ${xo} >> /Contents ${pid(i) + 1} 0 R >>`); obj(pid(i) + 1, `<< /Length ${st.length} >>`, st); });
       const xref = len; let x = `xref\n0 ${nObj + 1}\n0000000000 65535 f \n`; for (let i = 1; i <= nObj; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
-      push(enc(x + `trailer\n<< /Size ${nObj + 1} /Root 1 0 R /Info << /Title ${pstr(runs('Memoria de calculo - ' + title).out.flatMap(r => r.b))} /Producer (ZUMA Ingenieros - Estructuras) >> >>\nstartxref\n${xref}\n%%EOF\n`));
+      push(enc(x + `trailer\n<< /Size ${nObj + 1} /Root 1 0 R /Info << /Title ${pstr(runs('Memoria de calculo - ' + title).out.flatMap(r => r.b))} /Producer (ZUMA Ingenieros - Estructuras - Yoel R. Zuasnabar M.) >> >>\nstartxref\n${xref}\n%%EOF\n`));
       return new Blob(parts, { type: 'application/pdf' });
     } finally { done(); if (prev) root.dataset.theme = prev; else delete root.dataset.theme; }
   }
@@ -7528,7 +7533,7 @@ const EXP = (() => {
       obj(1, '<< /Type /Catalog /Pages 2 0 R >>'); obj(2, `<< /Type /Pages /Count ${ims.length} /Kids [${ims.map((_, i) => (4 + i * 3) + ' 0 R').join(' ')}] >>`);
       ims.forEach((im, i) => { const io = 3 + i * 3, st = enc(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`); obj(io, `<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.u.length} >>`, im.u); obj(io + 1, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${io} 0 R >> >> /Contents ${io + 2} 0 R >>`); obj(io + 2, `<< /Length ${st.length} >>`, st); });
       const xref = len; let x = `xref\n0 ${nObj + 1}\n0000000000 65535 f \n`; for (let i = 1; i <= nObj; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
-      push(enc(x + `trailer\n<< /Size ${nObj + 1} /Root 1 0 R /Info << /Title ${pstr(runs('Planos estructurales - ' + (ST.P.proy.nombre || 'Proyecto')).out.flatMap(r => r.b))} /Producer (ZUMA Ingenieros - Estructuras) >> >>\nstartxref\n${xref}\n%%EOF\n`));
+      push(enc(x + `trailer\n<< /Size ${nObj + 1} /Root 1 0 R /Info << /Title ${pstr(runs('Planos estructurales - ' + (ST.P.proy.nombre || 'Proyecto')).out.flatMap(r => r.b))} /Producer (ZUMA Ingenieros - Estructuras - Yoel R. Zuasnabar M.) >> >>\nstartxref\n${xref}\n%%EOF\n`));
       return new Blob(parts, { type: 'application/pdf' });
     } finally { host.remove(); if (prev) root.dataset.theme = prev; else delete root.dataset.theme; }
   }
@@ -7723,6 +7728,7 @@ DLG.terminos = () => ['Términos de uso', `<div class="term"><h4>Qué es este pr
   <h4>Responsabilidad profesional</h4><p>El programa no reemplaza el criterio del ingeniero. Los resultados, planos, metrados y memorias deben ser revisados, validados y firmados por el ingeniero responsable del proyecto, que responde por los datos que ingresa y por el uso que da a los resultados.</p>
   <h4>Límites que debe conocer</h4><ul><li>Los entrepisos se tratan como diafragmas rígidos y las placas como elementos de eje.</li><li>La platea se calcula con el método rígido, que es aproximado. Si las presiones o la geometría son irregulares, compruébela con un modelo de losa sobre resortes.</li><li>El sótano se considera una caja rígida con muros en todo el contorno, y su diseño no incluye napa freática.</li><li>La losa maciza en dos direcciones necesita una planta en malla de ejes; en otras plantas se calcula armada en una dirección.</li><li>Los precios unitarios y los parámetros de suelo de los ejemplos son de referencia: use los de su estudio y su mercado.</li><li>Compare siempre los resultados principales (periodos, cortante en la base, derivas) con un cálculo independiente.</li></ul>
   <h4>Licencia</h4><p>La licencia es personal para quien la adquiere y no se puede revender ni compartir. La clave vale solo en los equipos registrados, y el nombre y documento del comprador figuran en el programa y en los documentos que genera. Cuando vence, el programa pide renovarla; los proyectos siguen guardados y se pueden descargar.</p>
+  <h4>Derechos de autor</h4><p>© 2026 Yoel R. Zuasnabar M. Todos los derechos reservados. No se permite copiar, modificar, distribuir ni revender el programa, ni quitar o evadir su licencia.</p>
   <h4>Sus datos</h4><p>Los proyectos se guardan solo en este dispositivo. Haga copias de seguridad con frecuencia desde «Mis proyectos».</p><p class="hint">ZUMA Ingenieros · Autor del programa: Ing. Yoel R. Zuasnabar M. · Versión ${APP.ver}</p></div>`];
 { const f = ACT.libexp; ACT.libexp = async (...a) => { const r = await f(...a); try { if (libGet().length) localStorage.setItem(KEY + '-bk', String(Date.now())); } catch (e) { } return r; }; }
 /* avisa si hay proyectos guardados y pasó más de una semana desde la última copia (o desde que se empezó a guardar) */
