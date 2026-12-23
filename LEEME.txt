@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.0
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.1
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,21 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.1
+Observaciones del 23 de diciembre de 2026, primera parte: ETABS, estribos y colores del DXF.
+- Archivo para ETABS: se comparó palabra por palabra con archivos guardados por ETABS 21 y 22.
+  Tenía dos palabras que ETABS no reconoce (el tipo de patrón de la carga muerta y las opciones
+  de la fuente de masa) y un orden de secciones distinto. Corregido. Ahora trae además el sismo
+  estático, el espectro de la E.030, los casos espectrales, el caso modal y las combinaciones
+  de la E.060: en ETABS solo falta presionar F5.
+- Guion de Python para ETABS (en el mismo ZIP): arma el modelo dentro de ETABS, corre el
+  análisis y compara periodos y cortantes con los del programa. Sirve para ETABS 18 a 22.
+- Estribos: el lazo abraza las barras de esquina y los dos ganchos a 135° dan la vuelta a la
+  barra y entran al núcleo, en pantalla, en las láminas y en el DXF.
+- DXF: colores para fondo blanco (sin amarillo, verde claro, celeste ni rosado).
+- Láminas: las líneas de los cuadros ya no cruzan la nota final y el nombre de cada columna
+  busca un lugar libre junto a los rótulos de las vigas.
 
 NOVEDADES DE LA VERSIÓN 7.0
 Cuarta etapa de las observaciones del 22 de diciembre de 2026: gráficos de Cargas y Pórticos.
