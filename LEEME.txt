@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.9
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.0
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,16 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.0
+- Cimiento corrido, sobrecimiento y falso piso: el programa los dimensiona y los metra. El muro del
+  primer piso que tiene debajo una viga de cimentación se apoya en ella y solo lleva sobrecimiento; el
+  que no la tiene (tabiques, o proyectos sin vigas de cimentación) lleva cimiento corrido de concreto
+  ciclópeo, con el ancho que pide la presión admisible del suelo (mínimo 0.40 m) y su verificación.
+- Metrado y costo: partidas nuevas de excavación de zanjas, cimiento corrido, sobrecimiento, encofrado
+  de sobrecimiento y falso piso, con precio editable. Pasan al archivo para Presupuestos ZUMA.
+- La planta de cimentación (pantalla, lámina E-01 y DXF, capa EST-CIM-CORRIDO) y el modelo 3D muestran
+  el cimiento corrido con sus medidas de diseño.
 
 NOVEDADES DE LA VERSIÓN 7.9
 - Acero en 3D: nueva etapa «Acero» del modelo de obra. Muestra las barras, los bastones y los estribos
