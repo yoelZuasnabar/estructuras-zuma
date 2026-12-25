@@ -976,7 +976,7 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.1 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.2 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -1173,7 +1173,7 @@ function defaultProject() {
     arq: { tabs: [], amb: [], enr: 'auto', tanque: 0 }, paneles: [], cargasEsp: [], terreno: { on: false, frente: 0, fondo: 0, retIzq: 0, retFre: 0 }, planos: { estilo: 'cadw' },
     esc: { on: true, ancho: 1.2, paso: 25, cp: 17.5, desc: 1.2, t: 17, cv: 0, acab: 100, apoyo: 'ss', pisos: 0, pano: '', sent: '', lleg: 0 },
     etabs: { Tx: 0, Ty: 0, P: 0, Vx: 0, Vy: 0, Vdx: 0, Vdy: 0, drx: 0, dry: 0 },
-    costo: { gg: 10, util: 10, igv: 18, arq: true, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5, TAB_CANTO: 60.22, TARR_INT: 33.48, TARR_EXT: 39.37, CIELO: 47.59, CONTRAPISO: 18.04, PISO_PORC: 83.01, PISO_CER: 60.95, PISO_CEM: 17.57, ZOC_CER: 84.09, CONTRAZ: 14.45, PUERTA_ING: 1703.5, PUERTA_ENR: 220, PUERTA_INT: 596.75, VENTANA: 230, PINT_INT: 15.38, PINT_CIELO: 17.42, PINT_EXT: 17.9, EXC_ZANJA: 53.46, CIM_CORR: 239.32, SOBRECIM: 279.17, ENC_SOBRECIM: 57.15, FALSO_PISO: 41.53 } },
+    costo: { gg: 10, util: 10, igv: 18, arq: true, pu: { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5, TAB_CANTO: 60.22, TARR_INT: 33.48, TARR_EXT: 39.37, CIELO: 47.59, CONTRAPISO: 18.04, PISO_PORC: 83.01, PISO_CER: 60.95, PISO_CEM: 17.57, ZOC_CER: 84.09, CONTRAZ: 14.45, PUERTA_ING: 1703.5, PUERTA_ENR: 220, PUERTA_INT: 596.75, VENTANA: 230, PINT_INT: 15.38, PINT_CIELO: 17.42, PINT_EXT: 17.9, EXC_ZANJA: 53.46, CIM_CORR: 239.32, SOBRECIM: 279.17, ENC_SOBRECIM: 57.15, FALSO_PISO: 41.53, BARANDA: 175.52 } },
     alb: defaultAlb()
   };
 }
@@ -2086,6 +2086,7 @@ function analyzeCA(P) {
          Se reparte a las vigas con el mismo criterio de ancho tributario que la losa y entra al peso sísmico con su propio centro de masas --- */
   const espL = (P.cargasEsp || []).map((c, i) => ({ n: String(c.n || '').trim() || `Carga especial ${i + 1}`, i, k: Math.round(+c.piso || n) - 1, x0: Math.min(+c.x0, +c.x1), x1: Math.max(+c.x0, +c.x1), y0: Math.min(+c.y0, +c.y1), y1: Math.max(+c.y0, +c.y1), D: Math.max(0, +c.cm || 0) / 1000, L: Math.max(0, +c.cv || 0) / 1000, A: 0 }))
     .filter(c => c.k >= 0 && c.k < n && isFinite(c.x0 + c.x1 + c.y0 + c.y1) && c.x1 - c.x0 > 0.05 && c.y1 - c.y0 > 0.05 && (c.D > 0 || c.L > 0));
+  const tanq = tanqueZona(P, geo, nodes, n, stairC, RF, dir, tl); if (tanq) espL.push({ n: `Tanque elevado de ${tanqTxt(tanq.cap)}, lleno (automático)`, i: -1, k: n - 1, x0: tanq.x0, x1: tanq.x1, y0: tanq.y0, y1: tanq.y1, D: tanq.W / tanq.A, L: 0, A: 0, auto: 'tanque' }); else if (tanqCap(P.arq && P.arq.tanque) && !RF) warn.push('Tanque elevado: no hay un sitio en la azotea donde quepa con sus cuatro patas sobre la losa; no se colocó');   /* v8.2 */
   const espK = {}; for (const c of espL) { const s_ = GEO.slab(geo, c.k, dir, tl, c); if (!(s_.A > 0.01)) { warn.push(`Carga especial «${c.n}»: su zona no cae sobre la losa del piso ${c.k + 1}; no se aplicó`); continue; }
     Object.assign(c, { A: s_.A, cx: s_.cx, cy: s_.cy, Jp: s_.Jp }); const o = espK[c.k] || (espK[c.k] = { D: new Float64Array(geo.beams.length), L: new Float64Array(geo.beams.length) }); s_.trib.forEach((a, q) => { if (a > 0) { o.D[q] += a * c.D; o.L[q] += a * c.L; } }); }
   const perAt = (b, k) => { if (geo.full) return b.per; const p = nodes[b.i], e = nodes[b.j]; return GEO.ringDist(geo.ringsAt(k), (p.x + e.x) / 2, (p.y + e.y) / 2) < 0.03; };
@@ -2357,7 +2358,7 @@ function analyzeCA(P) {
   const Jt = levels.reduce((s, l) => s + l.J, 0), Mt = Ptot / GRAV; let cx = 0, cy = 0, cz = 0;
   const modes = nominal.phi.map((ph, m) => { let gx = 0, gy = 0, gz = 0; for (let k = 0; k < n; k++) { gx += levels[k].m * ph[k]; gy += levels[k].m * ph[n + k]; gz += levels[k].J * ph[2 * n + k]; } const mx = gx * gx / Mt, my = gy * gy / Mt, mz = gz * gz / Jt; cx += mx; cy += my; cz += mz; return { m, T: 2 * Math.PI / nominal.w[m], w: nominal.w[m], mx, my, mz, cx, cy, cz, ph, dom: mx >= my && mx >= mz ? 'X' : my >= mz ? 'Y' : 'θ' }; });
   const junta = Math.max(0.02 * Z * Ss * hn, 0.03);
-  return { ok: true, warn, esp: espL, vac: vacL, par: { h: hPar, nodes: [...parSet].sort((a, b) => a - b), W: [...parSet].reduce((t, a) => t + vk[a][nodes[a].top - 1].wt * hPar, 0), hay: QparW > 0 && (!RF || parSet.size > 0), w: QparW }, pans, panOn, two, stairC, roof: RF, sot, lot, lind, extB, alin, boff, ringsOut, vol: hasVol ? VOL : null, volOf, wDs0: wDs(false), wLs0: wLs(false), secAt: (key, k) => secAt(S, key, k), vkey: bkey, vkeys: isX => { const st = new Set(); for (const b of geo.beams) { const p = nodes[b.i], e = nodes[b.j]; if ((Math.abs(e.x - p.x) >= Math.abs(e.y - p.y)) === isX) st.add(bkey(b)); } return [...st].sort(); }, secR: secRanges(S, n), P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, ldir: dir, tribMap: (k, cb) => GEO.slab(geo, k, dir, tl, null, cb), restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
+  return { ok: true, warn, esp: espL, tanque: tanq, vac: vacL, par: { h: hPar, nodes: [...parSet].sort((a, b) => a - b), W: [...parSet].reduce((t, a) => t + vk[a][nodes[a].top - 1].wt * hPar, 0), hay: QparW > 0 && (!RF || parSet.size > 0), w: QparW }, pans, panOn, two, stairC, roof: RF, sot, lot, lind, extB, alin, boff, ringsOut, vol: hasVol ? VOL : null, volOf, wDs0: wDs(false), wLs0: wLs(false), secAt: (key, k) => secAt(S, key, k), vkey: bkey, vkeys: isX => { const st = new Set(); for (const b of geo.beams) { const p = nodes[b.i], e = nodes[b.j]; if ((Math.abs(e.x - p.x) >= Math.abs(e.y - p.y)) === isX) st.add(bkey(b)); } return [...st].sort(); }, secR: secRanges(S, n), P, geo, nodes, res: rn.res, KL: K, n, Lx, Ly, hs, zs, hn, E, G, fc, vert, vk, colEl, beams, f3, levels, Ptot, frames, fX, fY, D, Ia, Ip, irr: ev.irr, irrGeo, irrD: { ...irrD, ...ev.data }, Vres, manA, manP, irregular: rn.irregular, fd: rn.fd, modal: rn.modal, comb, modes, Z, U, Uo, S: Ss, TP, TL, site, junta, limit, wl, tl, wDs, wLs, slabOf, ldir: dir, tribMap: (k, cb) => GEO.slab(geo, k, dir, tl, null, cb), restr: E030.restriccion(sm.cat, sm.zona, n, hn) };
 }
 
 /* ===== NTE E.060 Concreto Armado (D.S. N.° 010-2009-VIVIENDA) — diseño por resistencia =====
@@ -5086,7 +5087,7 @@ function sanitize(P) {
     g.hpar = g.hpar === undefined || g.hpar === null || g.hpar === '' || !isFinite(+g.hpar) ? 1 : Math.max(0, Math.min(2, +g.hpar));   // v6.3: altura del parapeto de azotea
     if (!(+P.cargas.parapeto > 0)) { g.hpar = 0; P.cargas.parapeto = 285; }   /* v6.7: «sin carga de parapeto» pasa a ser «altura 0»; el resultado del proyecto no cambia */
     P.suelo.dentro = !(P.suelo.dentro === false || P.suelo.dentro === 0);   // v6.3: por defecto la cimentación no sale de la cara del edificio
-    if (!P.arq) P.arq = { tabs: [] }; P.arq.enr = ['auto', '0', '1', '2', '9'].includes(String(P.arq.enr)) ? String(P.arq.enr) : 'auto'; if (!Array.isArray(P.arq.amb)) P.arq.amb = []; for (const a of P.arq.amb) { a.n = String(a.n ?? '').slice(0, 40); a.tipo = AMB_TIPOS.some(t => t[0] === a.tipo) ? a.tipo : 'otro'; a.piso = Math.max(1, Math.min(g.np, Math.round(+a.piso) || 1)); for (const k of ['x0', 'y0', 'x1', 'y1']) { a[k] = +a[k]; if (!isFinite(a[k])) a[k] = 0; } }   // v6.2
+    if (!P.arq) P.arq = { tabs: [] }; P.arq.enr = ['auto', '0', '1', '2', '9'].includes(String(P.arq.enr)) ? String(P.arq.enr) : 'auto'; P.arq.tanque = tanqCap(P.arq.tanque); if (!Array.isArray(P.arq.amb)) P.arq.amb = []; for (const a of P.arq.amb) { a.n = String(a.n ?? '').slice(0, 40); a.tipo = AMB_TIPOS.some(t => t[0] === a.tipo) ? a.tipo : 'otro'; a.piso = Math.max(1, Math.min(g.np, Math.round(+a.piso) || 1)); for (const k of ['x0', 'y0', 'x1', 'y1']) { a[k] = +a[k]; if (!isFinite(a[k])) a[k] = 0; } }   // v6.2
     if (!Array.isArray(g.vacios)) g.vacios = []; for (const v of g.vacios) { v.n = String(v.n ?? '').slice(0, 60); for (const k of ['x0', 'y0', 'x1', 'y1']) { v[k] = +v[k]; if (!isFinite(v[k])) v[k] = 0; } v.desde = Math.max(1, Math.min(g.np, Math.round(+v.desde) || 1)); v.hasta = Math.max(v.desde, Math.min(g.np, Math.round(+v.hasta) || v.desde)); }   // v5.9
     if (!Array.isArray(P.cargasEsp)) P.cargasEsp = []; for (const c of P.cargasEsp) { c.n = String(c.n ?? '').slice(0, 60); c.piso = Math.max(1, Math.min(g.np, Math.round(+c.piso) || g.np)); for (const k of ['x0', 'y0', 'x1', 'y1']) { c[k] = +c[k]; if (!isFinite(c[k])) c[k] = 0; } rng(+c.cm || 0, 0, 20000, 'Carga especial: carga muerta (kg/m²)'); rng(+c.cv || 0, 0, 5000, 'Carga especial: carga viva (kg/m²)'); c.cm = +c.cm || 0; c.cv = +c.cv || 0; }
     if (!Array.isArray(P.paneles)) P.paneles = []; for (const q of P.paneles) { rng(q.t, 13, 30, 'Espesor del muro entre ejes (cm)'); q.desde = Math.max(1, Math.round(+q.desde) || 1); q.hasta = Math.max(q.desde, Math.round(+q.hasta) || 99); }
@@ -5485,13 +5486,13 @@ const KGM = { '6 mm': 0.222, '8 mm': 0.395, '3/8"': 0.56, '12 mm': 0.888, '1/2"'
 const nfm = (v, d = 2) => (+v || 0).toLocaleString('es-PE', { minimumFractionDigits: d, maximumFractionDigits: d });
 const kgm = d => KGM[d] || (BAR[d] ? BAR[d].a * 0.785 : 0.56);
 const ldm = d => Math.max(0.3, 0.4 * (BAR[d] ? BAR[d].d : 1.59));                 // empalme o anclaje ≈ 40 db (m)
-const PU_REF = { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5, TAB_CANTO: 60.22, TARR_INT: 33.48, TARR_EXT: 39.37, CIELO: 47.59, CONTRAPISO: 18.04, PISO_PORC: 83.01, PISO_CER: 60.95, PISO_CEM: 17.57, ZOC_CER: 84.09, CONTRAZ: 14.45, PUERTA_ING: 1703.5, PUERTA_ENR: 220, PUERTA_INT: 596.75, VENTANA: 230, PINT_INT: 15.38, PINT_CIELO: 17.42, PINT_EXT: 17.9, EXC_ZANJA: 53.46, CIM_CORR: 239.32, SOBRECIM: 279.17, ENC_SOBRECIM: 57.15, FALSO_PISO: 41.53 };
+const PU_REF = { EXC_ZAP: 61.09, REL_PROP: 43.11, ELIM: 35.64, SOLADO: 31.94, CONC: 446.26, ACERO: 6.37, ENC_VCIM: 49.33, ENC_COL: 65.32, ENC_PLACA: 57.41, ENC_VIGA: 79.37, ENC_LOSA: 52.93, ENC_ESC: 85, LADR_TECHO: 3.46, MURO_SOGA: 95, MURO_CAB: 155, EXC_MAS: 18.5, TAB_CANTO: 60.22, TARR_INT: 33.48, TARR_EXT: 39.37, CIELO: 47.59, CONTRAPISO: 18.04, PISO_PORC: 83.01, PISO_CER: 60.95, PISO_CEM: 17.57, ZOC_CER: 84.09, CONTRAZ: 14.45, PUERTA_ING: 1703.5, PUERTA_ENR: 220, PUERTA_INT: 596.75, VENTANA: 230, PINT_INT: 15.38, PINT_CIELO: 17.42, PINT_EXT: 17.9, EXC_ZANJA: 53.46, CIM_CORR: 239.32, SOBRECIM: 279.17, ENC_SOBRECIM: 57.15, FALSO_PISO: 41.53, BARANDA: 175.52 };
 const PU_LAB = [['EXC_ZAP', 'Excavación', 'm3'], ['EXC_MAS', 'Excavación masiva', 'm3'], ['REL_PROP', 'Relleno compactado', 'm3'], ['ELIM', 'Eliminación de excedente', 'm3'], ['SOLADO', 'Solado e = 4"', 'm2'], ['CONC', 'Concreto', 'm3'], ['ACERO', 'Acero de refuerzo', 'kg'], ['ENC_VCIM', 'Encofrado de vigas de cimentación', 'm2'], ['ENC_COL', 'Encofrado de columnas', 'm2'], ['ENC_PLACA', 'Encofrado de placas', 'm2'], ['ENC_VIGA', 'Encofrado de vigas', 'm2'], ['ENC_LOSA', 'Encofrado de losa', 'm2'], ['ENC_ESC', 'Encofrado de escaleras', 'm2'], ['MURO_SOGA', 'Muro de ladrillo de soga', 'm2'], ['MURO_CAB', 'Muro de ladrillo de cabeza', 'm2'], ['LADR_TECHO', 'Ladrillo de techo', 'und']];
 /* v6.5 · metrado de arquitectura, para presupuestar la obra completa en Presupuestos ZUMA.
    Fachadas y medianeras: un muro por vano perimetral, entre columnas y bajo la viga, con la ventana o la puerta de ingreso que dibuja la arquitectura
    (los vanos con muro de albañilería confinada ya están en su partida). Parapetos de la azotea con su altura. Tabiques hasta el fondo de la losa,
    con su puerta de 2.10 m. Ambientes: contrapiso, piso según el uso, zócalos y contrazócalos. Cielorraso del área de cada techo. */
-const PU_LAB_ARQ = [['EXC_ZANJA', 'Excavación de zanjas para cimientos', 'm3'], ['CIM_CORR', 'Cimiento corrido', 'm3'], ['SOBRECIM', 'Sobrecimiento', 'm3'], ['ENC_SOBRECIM', 'Encofrado de sobrecimiento', 'm2'], ['FALSO_PISO', 'Falso piso e = 4"', 'm2'], ['TAB_CANTO', 'Tabique de ladrillo de canto', 'm2'], ['TARR_INT', 'Tarrajeo de muros interiores', 'm2'], ['TARR_EXT', 'Tarrajeo de muros exteriores', 'm2'], ['CIELO', 'Tarrajeo de cielorraso', 'm2'], ['CONTRAPISO', 'Contrapiso e = 4 cm', 'm2'], ['PISO_PORC', 'Piso de porcelanato', 'm2'], ['PISO_CER', 'Piso de cerámico', 'm2'], ['PISO_CEM', 'Piso de cemento pulido', 'm2'], ['ZOC_CER', 'Zócalo de cerámico', 'm2'], ['CONTRAZ', 'Contrazócalo', 'm'], ['PUERTA_ING', 'Puerta principal', 'und'], ['PUERTA_ENR', 'Puerta enrollable metálica', 'm2'], ['PUERTA_INT', 'Puerta interior', 'und'], ['VENTANA', 'Ventana de aluminio', 'm2'], ['PINT_INT', 'Pintura de muros interiores', 'm2'], ['PINT_CIELO', 'Pintura de cielorraso', 'm2'], ['PINT_EXT', 'Pintura de muros exteriores', 'm2']];
+const PU_LAB_ARQ = [['EXC_ZANJA', 'Excavación de zanjas para cimientos', 'm3'], ['CIM_CORR', 'Cimiento corrido', 'm3'], ['SOBRECIM', 'Sobrecimiento', 'm3'], ['ENC_SOBRECIM', 'Encofrado de sobrecimiento', 'm2'], ['FALSO_PISO', 'Falso piso e = 4"', 'm2'], ['BARANDA', 'Baranda y pasamanos metálicos', 'm'], ['TAB_CANTO', 'Tabique de ladrillo de canto', 'm2'], ['TARR_INT', 'Tarrajeo de muros interiores', 'm2'], ['TARR_EXT', 'Tarrajeo de muros exteriores', 'm2'], ['CIELO', 'Tarrajeo de cielorraso', 'm2'], ['CONTRAPISO', 'Contrapiso e = 4 cm', 'm2'], ['PISO_PORC', 'Piso de porcelanato', 'm2'], ['PISO_CER', 'Piso de cerámico', 'm2'], ['PISO_CEM', 'Piso de cemento pulido', 'm2'], ['ZOC_CER', 'Zócalo de cerámico', 'm2'], ['CONTRAZ', 'Contrazócalo', 'm'], ['PUERTA_ING', 'Puerta principal', 'und'], ['PUERTA_ENR', 'Puerta enrollable metálica', 'm2'], ['PUERTA_INT', 'Puerta interior', 'und'], ['VENTANA', 'Ventana de aluminio', 'm2'], ['PINT_INT', 'Pintura de muros interiores', 'm2'], ['PINT_CIELO', 'Pintura de cielorraso', 'm2'], ['PINT_EXT', 'Pintura de muros exteriores', 'm2']];
 function metradoArq(R, hl) {
   const P = R.P, A = {}, add = (k, v) => { A[k] = (A[k] || 0) + Math.max(0, v); }, v = k => A[k] || 0, DH = 2.1, pisos = [];
   const panOn = (e, k) => (R.pans || []).some(w => w.k === k && ((w.i === e.i && w.j === e.j) || (w.i === e.j && w.j === e.i)));
@@ -5515,7 +5516,7 @@ function metradoArq(R, hl) {
     add('CI', R.levels[k].A);
     pisos.push(`P${k + 1}: muros ${nf(fm + tm, 1)} m², ventanas ${nf(fv, 1)} m², ${nd} puerta${nd === 1 ? '' : 's'}${pa ? `, pisos ${nf(pa, 1)} m²` : ''}`);
   }
-  const AR = ['ARQUITECTURA'], r = (sub, clave, desc, und, met, det) => [AR.concat(sub), clave, clave, desc, und, met, det || ''], noAmb = !v('CP');
+  const AR = ['ARQUITECTURA'], r = (sub, clave, desc, und, met, det) => [AR.concat(sub), clave, clave, desc, und, met, det || ''], noAmb = !v('CP'), BR = barandas(R);
   return { resumen: pisos.join(' · '), sinAmb: noAmb, spec: [
     r('MUROS Y TABIQUES', 'MURO_SOGA', 'Muro de ladrillo King Kong de soga en fachadas y medianeras, mortero 1:4', 'm2', v('MF'), 'Vanos entre columnas, bajo la viga, descontando ventanas y la puerta de ingreso'),
     r('MUROS Y TABIQUES', 'MURO_SOGA', 'Muro de ladrillo King Kong de soga en parapetos de azotea', 'm2', v('MP'), R.par && R.par.h ? `Parapeto de ${nf(R.par.h, 2)} m` : ''),
@@ -5533,6 +5534,8 @@ function metradoArq(R, hl) {
     r('CARPINTERÍA', 'PUERTA_ING', 'Puerta principal de madera apanelada, con marco, bisagras y cerradura', 'und', v('PING'), 'Puerta de ingreso en el frente'),
     r('CARPINTERÍA', 'PUERTA_ENR', 'Puerta enrollable metálica de lamas, con guías, eje, resortes y cerradura', 'm2', v('PENR'), 'Enrollables del frente del primer piso (cochera o tienda)'),
     r('CARPINTERÍA', 'PUERTA_INT', 'Puerta contraplacada de madera 0.90 × 2.10 m, con marco y accesorios', 'und', v('PINT'), 'Vanos de puerta de los tabiques'),
+    r('CARPINTERÍA', 'BARANDA', 'Baranda metálica de tubo de 2", h = 1.00 m', 'm', BR.Lbor, 'Borde de los volados de 0.60 m o más (balcones) y contorno de los vacíos de 1.20 m o más'),
+    r('CARPINTERÍA', 'BARANDA', 'Pasamanos metálico de escalera, tubo de 2"', 'm', BR.Lesc, 'Un pasamanos por tramo, a 0.90 m sobre los pasos'),
     r('CARPINTERÍA', 'VENTANA', 'Ventana de aluminio con vidrio de 6 mm, suministro e instalación', 'm2', v('VEN'), 'Ventanas de las fachadas: alféizar 0.90 m, dintel 2.10 m'),
     r('PINTURA', 'PINT_INT', 'Pintura látex en muros interiores, imprimante y dos manos', 'm2', Math.max(0, v('TI') - v('ZC')), 'Tarrajeo interior menos zócalos'),
     r('PINTURA', 'PINT_CIELO', 'Pintura látex en cielorraso, imprimante y dos manos', 'm2', v('CI'), ''),
@@ -7647,7 +7650,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '8.1', dlg: null, del: null, dp: null, sw: false,
+  ver: '8.2', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -7852,6 +7855,7 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['8.2', 'Tanque elevado con su peso, barandas y pasamanos', [['El tanque elevado se elige por capacidad (600, 1 100 o 2 500 L) y su peso lleno entra al cálculo: va a las vigas y al peso sísmico de la azotea, y aparece en Cargas › Cargas especiales por zona. Si ya lo había puesto a mano como carga especial, borre esa zona.', 'estructura'], ['Pasamanos de la escalera y barandas en balcones y vacíos: se dibujan en el modelo 3D y se metran por metro en Carpintería.', 'metrado']]],
   ['8.1', 'Tocar el modelo 3D para ver y cambiar cada elemento', [['En el modelo de obra, un clic o un toque sobre un elemento abre su ficha y lo deja resaltado; al pasar el ratón se lee qué es. Columnas, placas y vigas abren la ficha de la planta, donde se cambia su tipo y su sección.', 'estructura'], ['Fichas nuevas para zapatas, vigas de cimentación, losas, escalera, parapeto, muros, tabiques, vanos, cimiento corrido y falso piso: medidas, resultado del diseño y, donde hay un dato que lo gobierna (espesor de losa, suelo, escalera, parapeto, peso de muros), el campo para cambiarlo ahí mismo.', 'estructura']]],
   ['8.0', 'Cimiento corrido, sobrecimiento y falso piso', [['El programa dimensiona el cimiento corrido de los muros del primer piso que no tienen una viga de cimentación debajo (ancho por la presión admisible del suelo, mínimo 0.40 m) y el sobrecimiento de todos. Sale en Diseño › Cimentación, en la planta de cimentación, en el DXF y en el modelo 3D.', 'diseno'], ['Metrado y costo: partidas nuevas de excavación de zanjas, cimiento corrido, sobrecimiento con su encofrado y falso piso, con precio editable. Pasan al archivo para Presupuestos ZUMA.', 'metrado']]],
   ['7.9', 'Acero en 3D y video del modelo', [['Nueva etapa «Acero» del modelo de obra: barras, bastones y estribos de columnas, placas, vigas y cimentación, dentro del concreto translúcido y con un color por diámetro. Se elige el piso y se puede aislar un eje.', 'estructura'], ['Video para redes: se descarga el giro de la vista o la secuencia de la obra (cimentación, estructura, edificio y azotea), en vertical o cuadrado, con el nombre del proyecto y sus datos.', 'estructura']]],
@@ -7962,6 +7966,65 @@ function cimCorrCard(R, Dg) {
     + (ST.inMemo ? '' : `<p class="hint">${c.nc ? 'El cimiento corrido va en la planta de cimentación con trazo naranja y en el modelo 3D. ' : ''}Las cantidades están en «Metrado y costo»: ${c.nc ? 'excavación de zanjas, cimiento corrido, ' : ''}sobrecimiento con su encofrado${c.fp > 0 ? ' y falso piso' : ''}. Bajo las puertas ${c.nc ? 'el cimiento y ' : ''}el sobrecimiento se mantienen corridos.</p>`), { ref: 'E.050 · E.020' });
 }
 
+/* ===== v8.2 · Tanque elevado con su peso, y barandas y pasamanos =====
+   TANQUE ELEVADO. P.arq.tanque es la capacidad en litros (0 = sin tanque; 600, 1 100 o 2 500). Va sobre una torre metálica de 2.30 m en la
+   azotea plana. Su peso lleno entra al cálculo como una carga especial por zona (la misma vía de piscinas y casetones): se reparte a las vigas
+   por ancho tributario y suma al peso sísmico en su posición. tanqueZona() elige el sitio: junto a la caja de la escalera si esta llega a la
+   azotea; si no, cerca de una esquina; siempre con las cuatro patas sobre la losa. Los pesos propios del tanque y de la torre son estimados.
+   BARANDAS. barandas(R) da los tramos que se dibujan y se metran: el pasamanos de la escalera (uno por tramo, a 0.90 m), y barandas de 1.00 m
+   en el borde de los volados de 0.60 m o más (balcones) y alrededor de los vacíos de 1.20 m o más. No son estructurales y su peso no se considera. */
+const TANQ = { 600: { r: 0.48, h: 1.15, wt: 13, tor: 110 }, 1100: { r: 0.55, h: 1.42, wt: 22, tor: 130 }, 2500: { r: 0.78, h: 1.62, wt: 50, tor: 220 } }, TANQ_H = 2.3;
+const tanqCap = v => (TANQ[+v] ? +v : +v ? 1100 : 0);
+const tanqTxt = c => String(Math.round(c)).replace(/\B(?=(\d{3})+$)/g, ' ') + ' L';   /* 1 100 L */
+function tanqueZona(P, geo, nodes, n, stairC, RF, dir, tl) {
+  const cap = tanqCap(P.arq && P.arq.tanque); if (!cap || RF || n < 1) return null;
+  const T = TANQ[cap], a = T.r + 0.07, A = 4 * a * a, tops = nodes.filter(p => p.top === n); if (!tops.length) return null;
+  const xs = tops.map(p => p.x), ys = tops.map(p => p.y), X0 = Math.min(...xs), X1 = Math.max(...xs), Y0 = Math.min(...ys), Y1 = Math.max(...ys), d = a + 0.9, C = [];
+  if (stairC && stairC.top >= n - 1) { const hx = (stairC.xb - stairC.xa) / 2 + a + 0.35, hy = (stairC.yb - stairC.ya) / 2 + a + 0.35; C.push([stairC.cx + hx, stairC.cy], [stairC.cx - hx, stairC.cy], [stairC.cx, stairC.cy + hy], [stairC.cx, stairC.cy - hy]); }
+  C.push([X1 - d, Y1 - d], [X0 + d, Y1 - d], [X1 - d, Y0 + d], [X0 + d, Y0 + d]);
+  for (let j = 0; j <= 8; j++) for (let i = 0; i <= 8; i++) C.push([X1 - d - (X1 - X0 - 2 * d) * i / 8, Y1 - d - (Y1 - Y0 - 2 * d) * j / 8]);
+  const zona = c => ({ x0: c[0] - a, x1: c[0] + a, y0: c[1] - a, y1: c[1] + a });
+  /* cabe si el centro y las cuatro patas (con 10 cm de holgura) caen sobre la losa de la azotea, fuera de vacíos y de la escalera */
+  const on = (x, y) => geo.insideAt(x, y, n - 1) && !(geo.voidAt && geo.voidAt(x, y, n - 1)), m = a + 0.10;
+  const c = C.find(q => isFinite(q[0] + q[1]) && on(q[0], q[1]) && [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([sx, sy]) => on(q[0] + sx * m, q[1] + sy * m))); if (!c) return null;
+  /* la carga por zona se integra por puntos: se usa esa misma área para que el total sea exactamente el peso del tanque */
+  const Wa = cap / 1000, Wp = (T.wt + T.tor) / 1000; let As = A; try { const s = GEO.slab(geo, n - 1, dir, tl, zona(c)); if (s.A > 0.05) As = s.A; } catch (e) { }
+  return Object.assign(zona(c), { cap, cx: c[0], cy: c[1], a, r: T.r, h: T.h, ht: TANQ_H, Wa, Wp, W: Wa + Wp, A: As });
+}
+/* tramos de baranda y pasamanos. Cada uno: { tipo: 'esc' | 'balcón' | 'vacío', k (piso al que pertenece), pts: [[x, y, z]…] (eje del pasamanos), L, h } */
+const BARC = new WeakMap();
+function barandas(R) {
+  if (BARC.has(R)) return BARC.get(R);
+  const P = R.P, n = R.n, zs = R.zs, out = { list: [], Lesc: 0, Lbor: 0 };
+  const put = (tipo, k, pts, h) => { let L = 0; for (let i = 0; i + 1 < pts.length; i++) L += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]); if (L < 0.3) return; out.list.push({ tipo, k, pts, L, h }); if (tipo === 'esc') out.Lesc += L; else out.Lbor += L; };
+  /* escalera de dos tramos con descanso: un pasamanos por tramo, del lado del ojo de la escalera */
+  const c = R.stairC, e = P.esc || {};
+  if (c) for (let k = 0; k < Math.min(n, c.top); k++) {
+    const z0 = zs[k], z1 = zs[k + 1], isY = c.sd === 'Y', far = !!+e.lleg, pM = (+e.paso || 25) / 100, hk = z1 - z0, nT = Math.max(4, Math.round(hk / ((+e.cp || 17.5) / 100))), cp = hk / nT, nA = Math.ceil(nT / 2), nB = nT - nA;
+    const u0 = isY ? c.ya : c.xa, u1 = isY ? c.yb : c.xb, vm = (isY ? c.xa + c.xb : c.ya + c.yb) / 2, run = Math.max(0.5, c.need - c.des), sg = far ? -1 : 1, uA = far ? u1 : u0, sA = Math.max(0, run - (nA - 1) * pM), W = (u, v, z) => (isY ? [v, u, z] : [u, v, z]), H = 0.9;
+    put('esc', k, [W(uA + sg * sA, vm - 0.05, z0 + H), W(uA + sg * run, vm - 0.05, z0 + nA * cp + H), W(uA + sg * run, vm + 0.05, z0 + nA * cp + H), W(uA + sg * (run - Math.max(1, nB - 1) * pM), vm + 0.05, z1 + H)], H);
+  }
+  /* balcones: bordes de la losa en volado de 0.60 m o más (medido en el centro del borde) y sus costados cortos; la baranda va en el piso de arriba.
+     Un alero menor no lleva baranda. */
+  for (let k = 0; k < n - 1; k++) {
+    const rb = R.ringsOut(k), rv = R.ringsOut(k, true), z = zs[k + 1]; if (rv === rb) continue;
+    const dB = (a, b) => GEO.ringDist(rb, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    for (const r of rv) { if (r.hole) continue; const q = r.pts, m = q.length, E = q.map((a, i) => { const b = q[(i + 1) % m]; return { a, b, L: Math.hypot(b[0] - a[0], b[1] - a[1]), d: dB(a, b) }; });
+      const bal = E.map(e => e.L >= 0.05 && e.d >= 0.59); E.forEach((e, i) => { if (!bal[i] && e.L >= 0.05 && e.L <= 2 && e.d >= 0.25 && (E[(i + 1) % m].d >= 0.59 || E[(i + m - 1) % m].d >= 0.59)) bal[i] = true; });
+      if (!bal.some(Boolean)) continue; let s0 = bal.indexOf(false); if (s0 < 0) s0 = 0; let run = null; const flush = () => { if (run && run.length > 1) put('balcón', k + 1, run.map(p => [p[0], p[1], z + 1.0]), 1.0); run = null; };
+      /* costado del balcón cuando no es un borde aparte: un tramo del borde vecino, del largo del volado, mientras siga fuera del contorno */
+      const lat = (v, o, L, dep) => { const l = Math.min(dep, L), p = [v[0] + (o[0] - v[0]) / L * l, v[1] + (o[1] - v[1]) / L * l]; return l >= 0.3 && GEO.ringDist(rb, (v[0] + p[0]) / 2, (v[1] + p[1]) / 2) >= 0.2 ? p : null; };
+      let last = -1; const close = () => { if (run && last >= 0) { const e = E[last], nx = E[(last + 1) % m]; if (!bal[(last + 1) % m] && nx.L >= 0.05) { const p = lat(e.b, nx.b, nx.L, e.d); if (p) run.push(p); } } flush(); last = -1; };
+      for (let t = 0; t < m; t++) { const i = (s0 + t) % m, e = E[i]; if (e.L < 0.05) continue; if (bal[i]) { if (!run) { const pv = E[(i + m - 1) % m], p = !bal[(i + m - 1) % m] && pv.L >= 0.05 ? lat(e.a, pv.a, pv.L, e.d) : null; run = p ? [p, e.a] : [e.a]; } run.push(e.b); last = i; } else close(); }
+      close(); }
+  }
+  /* vacíos grandes (doble altura, patio interior): baranda en los lados que no caen sobre el borde del edificio */
+  for (const v of R.vac || []) { if (!(v.A > 0) || Math.min(v.x1 - v.x0, v.y1 - v.y0) < 1.2) continue;
+    for (let k = Math.max(0, v.k0); k <= Math.min(n - 2, v.k1); k++) { const z = zs[k + 1], rb = R.ringsOut(k), cs = [[v.x0, v.y0], [v.x1, v.y0], [v.x1, v.y1], [v.x0, v.y1]];
+      for (let i = 0; i < 4; i++) { const a = cs[i], b = cs[(i + 1) % 4]; if (GEO.ringDist(rb, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2) < 0.2) continue; put('vacío', k + 1, [[a[0], a[1], z + 1.0], [b[0], b[1], z + 1.0]], 1.0); } } }
+  BARC.set(R, out); return out;
+}
+
 /* ===== v7.8 · Modelo 3D «de obra» =====
    El edificio como se construye: muros de ladrillo, concreto, losas, escalera, cimentación bajo el terreno, parapetos y tanque.
    Se dibuja con WebGL, sin librerías: caras sombreadas con profundidad real, aristas, materiales con textura y planos de corte.
@@ -7977,7 +8040,7 @@ const M3 = (() => {
     todo: [['muro', 'Muro de ladrillo'], ['col', 'Columna'], ['losa', 'Losa'], ['zap', 'Zapata'], ['vent', 'Ventana'], ['placa', 'Placa'], ['par', 'Parapeto'], ['tanque', 'Tanque elevado'], ['platea', 'Platea'], ['techo', 'Cobertura']],
     cim: [['zap', 'Zapata'], ['col', 'Columna'], ['vc', 'Viga de cimentación'], ['sc', 'Sobrecimiento'], ['cc', 'Cimiento corrido'], ['placa', 'Placa'], ['fp', 'Falso piso'], ['platea', 'Platea'], ['sot', 'Muro de sótano']],
     est: [['col', 'Columna'], ['losa', 'Losa'], ['viga', 'Viga'], ['placa', 'Placa'], ['esc', 'Escalera'], ['zap', 'Zapata'], ['malb', 'Muro portante'], ['vc', 'Viga de cimentación'], ['platea', 'Platea']],
-    corte: [['muro', 'Muro'], ['viga', 'Viga'], ['lt', 'Ladrillo de techo'], ['col', 'Columna'], ['vig', 'Vigueta'], ['losa', 'Losa'], ['placa', 'Placa'], ['puerta', 'Puerta'], ['vent', 'Ventana'], ['esc', 'Escalera']],
+    corte: [['muro', 'Muro'], ['viga', 'Viga'], ['lt', 'Ladrillo de techo'], ['col', 'Columna'], ['vig', 'Vigueta'], ['losa', 'Losa'], ['placa', 'Placa'], ['puerta', 'Puerta'], ['vent', 'Ventana'], ['esc', 'Escalera'], ['bar', 'Baranda']],
     acero: [['aE', 'Estribos'], ['aL', 'Acero de columna'], ['aV', 'Acero corrido de viga'], ['aB', 'Bastón'], ['aP', 'Acero de placa'], ['aZ', 'Parrilla de zapata'], ['aC', 'Acero de viga de cimentación']],
     azo: [['par', 'Parapeto'], ['pcol', 'Columna de confinamiento'], ['losa', 'Losa de azotea'], ['tanque', 'Tanque elevado'], ['techo', 'Cobertura']]
   };
@@ -8256,14 +8319,19 @@ const M3 = (() => {
           const m = /@\s*([\d.]+)/.exec(q.est || ''), sp = clamp(m ? +m[1] : 0.25, 0.08, 0.5); let i = 0; for (let u = 0.35; u < q.L - 0.3; u += sp, i++) G.hoop(W(u, 0, zt - h / 2), [-sn, cs, 0], [0, 0, 1], b / 2 - 0.05 - re, h / 2 - 0.05 - re, re, me(), 2 + (i % 2)); });
       }
     }
-    /* tanque elevado (opcional, solo se dibuja): torre metálica, plataforma y tanque de 1 100 litros */
-    if (A.tanque && !R.roof) ad({ t: 'tanque' }, 'tanque', n, () => {
-      const top = nd.filter(p => p.top === n), xs = top.map(p => p.x), ys = top.map(p => p.y), c = R.stairC && R.stairC.top >= n - 1 ? [(R.stairC.xa + R.stairC.xb) / 2, (R.stairC.ya + R.stairC.yb) / 2] : [Math.max(...xs) - 1.5, Math.max(...ys) - 1.5], z = zs[n], h = 2.3, a = 0.62;
+    /* tanque elevado: torre metálica, plataforma y tanque a escala de su capacidad, donde lo colocó el análisis (R.tanque) con su peso */
+    if (R.tanque) ad({ t: 'tanque' }, 'tanque', n, () => {
+      const T = R.tanque, c = [T.cx, T.cy], z = zs[n], h = T.ht, a = T.a, r = T.r, hc = T.h;
       for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) G.box(c[0] + sx * a, c[1] + sy * a, 0.035, 0.035, 1, 0, z, z + h, MT.negro);
       for (const zb of [z + 0.85, z + h - 0.12]) for (const [dx, dy, hx, hy] of [[0, -a, a, 0.025], [0, a, a, 0.025], [-a, 0, 0.025, a], [a, 0, 0.025, a]]) G.box(c[0] + dx, c[1] + dy, hx, hy, 1, 0, zb, zb + 0.05, MT.negro);
       G.box(c[0], c[1], a + 0.12, a + 0.12, 1, 0, z + h, z + h + 0.05, MT.met);
-      G.cyl(c[0], c[1], 0.55, 0.55, z + h + 0.05, z + h + 1.25, MT.tanq, { open: true }); G.cyl(c[0], c[1], 0.55, 0.30, z + h + 1.25, z + h + 1.45, MT.tanq, { open: true }); G.cyl(c[0], c[1], 0.30, 0.30, z + h + 1.45, z + h + 1.52, MT.negro);
+      G.cyl(c[0], c[1], r, r, z + h + 0.05, z + h + 0.05 + hc * 0.84, MT.tanq, { open: true }); G.cyl(c[0], c[1], r, r * 0.55, z + h + 0.05 + hc * 0.84, z + h + 0.05 + hc * 0.97, MT.tanq, { open: true }); G.cyl(c[0], c[1], r * 0.55, r * 0.55, z + h + 0.05 + hc * 0.97, z + h + 0.05 + hc, MT.negro);
     });
+    /* v8.2 · pasamanos de la escalera y barandas de balcones y vacíos: parantes, pasamanos y, en las barandas, dos travesaños */
+    for (const b of barandas(R).list) ad({ t: 'bar', k: b.k, tipo: b.tipo }, 'bar', b.k, () => { const q = b.pts, esc_ = b.tipo === 'esc';
+      for (let i = 0; i + 1 < q.length; i++) { const p0 = q[i], p1 = q[i + 1], L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]); if (L < 0.02) continue; G.tube(p0, p1, 0.024, MT.negro, 6, 1);
+        if (!esc_) for (const f of [0.45, 0.85]) G.tube([p0[0], p0[1], p0[2] - b.h * f], [p1[0], p1[1], p1[2] - b.h * f], 0.012, MT.negro, 4, 0);
+        if (L < 0.2) continue; const np = Math.max(1, Math.round(L / 1.0)); for (let j = 0; j <= np; j++) { if (j === 0 && i > 0) continue; const t = j / np, x = p0[0] + (p1[0] - p0[0]) * t, y = p0[1] + (p1[1] - p0[1]) * t, z = p0[2] + (p1[2] - p0[2]) * t; G.tube([x, y, z - b.h], [x, y, z], 0.018, MT.negro, 6, 0); } } });
     const sc = G.done((g0.x0 + g0.x1) / 2, (g0.y0 + g0.y1) / 2); sc.cx = (g0.x0 + g0.x1) / 2; sc.cy = (g0.y0 + g0.y1) / 2; sc.st = st; sc.kc = kc; sc.cax = S.cax || (((R.ldir || losa.dir) === 'X') ? 'X' : 'Y'); sc.zcim = 0.9; sc.used = Object.keys(DIA).filter(d => used[d]); if (st === 'cim') sc.bb[5] = Math.min(sc.bb[5], sc.zcim);
     return sc;
   }
@@ -8425,7 +8493,7 @@ void main(){
     return best;
   }
   /* un mismo elemento son varias piezas (la columna en cada piso, su acero): se resaltan todas las que comparten clave */
-  const rkey = r => (r ? [r.t, r.a, r.al, r.bay, r.i, r.j, /^(v|b|zap|zapw|vc)$/.test(r.t) ? '' : r.k, r.x, r.y].map(v => (v === undefined ? '' : v)).join(':') : '');
+  const rkey = r => (r ? [r.t, r.a, r.al, r.bay, r.i, r.j, /^(v|b|zap|zapw|vc)$/.test(r.t) ? '' : r.k, r.x, r.y, r.tipo].map(v => (v === undefined ? '' : v)).join(':') : '');
   function ranges() { if (!SEL || !SC) return; const rg = [[], [], []], bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const it of SC.items) { if (!it.ref || rkey(it.ref) !== SEL.key) continue; for (let i = 0; i < 3; i++) { const a = it.r[i], n = it.r[i + 3] - a; if (n <= 0) continue; const l = rg[i], q = l[l.length - 1]; if (q && q[0] + q[1] === a) q[1] += n; else l.push([a, n]); } for (let i = 0; i < 3; i++) { bb[i] = Math.min(bb[i], it.bb[i]); bb[i + 3] = Math.max(bb[i + 3], it.bb[i + 3]); } } SEL.rg = rg; SEL.n = rg[0].length + rg[1].length + rg[2].length; SEL.c = SEL.n ? [(bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2, (bb[2] + bb[5]) / 2] : null; }
   function select(ref, p) { if (!ref) { if (SEL) { SEL = null; req(); } return; } SEL = { ref, key: rkey(ref), p: p || null, name: typeof F3 !== 'undefined' ? F3.name(ref) : '' }; ranges(); req(); }
   function tap(sx, sy) { const h = hit(sx, sy); if (!h) { select(null); return null; } select(h.it.ref, h.p); if (typeof F3 !== 'undefined') F3.open(h.it.ref); return h.it.ref; }
@@ -8459,7 +8527,7 @@ void main(){
   function mount() {
     const slot = typeof document !== 'undefined' && document.querySelector('[data-m3slot]'); if (!slot || !ST.R || !init()) return;
     if (wrap.parentNode !== slot) slot.appendChild(wrap);
-    const R = ST.R, Dg = ST.Dg, k = [S.st, S.k, S.techo ? 1 : 0, S.piso ? 1 : 0, S.conc === false ? 0 : 1, S.eje, S.cax, (R.P.arq || {}).tanque ? 1 : 0].join('|');
+    const R = ST.R, Dg = ST.Dg, k = [S.st, S.k, S.techo ? 1 : 0, S.piso ? 1 : 0, S.conc === false ? 0 : 1, S.eje, S.cax, (R.P.arq || {}).tanque || 0].join('|');
     if (src.R !== R || src.Dg !== Dg || key !== k) { try { SC = scene(R, Dg); } catch (e) { if (typeof console !== 'undefined') console.error(e); SC = null; slot.insertAdjacentHTML('beforeend', '<p class="err m3e">No se pudo armar el modelo 3D de este proyecto.</p>'); return; } upload(); src = { R, Dg }; key = k; labSel = null; if (SEL) { ranges(); if (!SEL.n) SEL = null; else { SEL.p = SEL.c; SEL.name = typeof F3 !== 'undefined' ? F3.name(SEL.ref) : SEL.name; } } }
     const lg = document.querySelector('[data-m3lg]'); if (lg && SC) lg.innerHTML = (SC.used || []).map(d => `<span><i style="background:${DIA[d][1]}"></i>ø ${esc(d)}</span>`).join('') || '<span>Este piso no tiene acero diseñado.</span>';
     resize(); draw();
@@ -8485,10 +8553,10 @@ void main(){
       + (st === 'acero' ? `<div class="m3op"><label class="v3s"><span>Piso</span><select data-m3i="k" aria-label="Piso del que se ve el acero">${Array.from({ length: n }, (_, i) => `<option value="${i}"${i === kc ? ' selected' : ''}>Piso ${i + 1}</option>`).join('')}</select></label><label class="v3s"><span>Ver</span><select data-m3i="eje" aria-label="Qué parte del piso se muestra"><option value="">Todo el piso</option>${(R.frames || []).map(f => `<option value="${f.id}"${String(S.eje) === String(f.id) ? ' selected' : ''}>Solo el eje ${esc(f.name)}</option>`).join('')}</select></label>${b('m3o', 'conc', 'Ver el concreto', S.conc !== false)}<div class="m3lg" data-m3lg aria-label="Color de cada diámetro"></div></div>` : '')
       + (st === 'cim' && !R.sot ? `<div class="m3op">${b('m3o', 'piso', 'Con falso piso', !!S.piso)}</div>` : '')
       + `<div class="sheet m3slot m3-${st}" data-m3slot></div>`
-      + `<div class="v3c" role="group" aria-label="Controles de la vista 3D">${b('m3v', 'l', '⟲', undefined, ' aria-label="Girar a la izquierda"')}${b('m3v', 'r', '⟳', undefined, ' aria-label="Girar a la derecha"')}${b('m3v', 'u', '▲', undefined, ' aria-label="Subir la vista"')}${b('m3v', 'd', '▼', undefined, ' aria-label="Bajar la vista"')}${b('m3v', 'in', '+', undefined, ' aria-label="Acercar"')}${b('m3v', 'out', '−', undefined, ' aria-label="Alejar"')}${b('m3v', 'iso', '3D')}${b('m3v', 'top', 'Planta')}${b('m3v', 'front', 'Frente')}${b('m3v', 'side', 'Lateral')}${b('m3o', 'lab', 'Etiquetas', !!S.lab)}${R.roof ? '' : b('m3o', 'tanque', 'Tanque elevado', !!(R.P.arq || {}).tanque)}${b('m3o', 'spin', 'Girar solo', !!S.spin)}${S.full ? '' : b('m3o', 'full', '⤢ Ampliar')}</div>`
+      + `<div class="v3c" role="group" aria-label="Controles de la vista 3D">${b('m3v', 'l', '⟲', undefined, ' aria-label="Girar a la izquierda"')}${b('m3v', 'r', '⟳', undefined, ' aria-label="Girar a la derecha"')}${b('m3v', 'u', '▲', undefined, ' aria-label="Subir la vista"')}${b('m3v', 'd', '▼', undefined, ' aria-label="Bajar la vista"')}${b('m3v', 'in', '+', undefined, ' aria-label="Acercar"')}${b('m3v', 'out', '−', undefined, ' aria-label="Alejar"')}${b('m3v', 'iso', '3D')}${b('m3v', 'top', 'Planta')}${b('m3v', 'front', 'Frente')}${b('m3v', 'side', 'Lateral')}${b('m3o', 'lab', 'Etiquetas', !!S.lab)}${R.roof ? '' : `<label class="v3s"><span>Tanque elevado</span><select data-m3i="tanque" aria-label="Tanque elevado en la azotea">${[[0, 'Sin tanque'], [600, '600 L'], [1100, '1 100 L'], [2500, '2 500 L']].map(([v, t]) => `<option value="${v}"${tanqCap((R.P.arq || {}).tanque) === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`}${b('m3o', 'spin', 'Girar solo', !!S.spin)}${S.full ? '' : b('m3o', 'full', '⤢ Ampliar')}</div>`
       + `<div class="m3dl" role="group" aria-label="Descargas del modelo 3D"><span>Descargar</span>${b('m3png', '', 'Imagen')}${b('m3vid', 'giro', 'Video del giro')}${b('m3vid', 'obra', 'Video de la obra')}<label class="v3s"><span>Formato</span><select data-m3i="vf" aria-label="Formato del video">${Object.keys(VF).map(k => `<option value="${k}"${S.vf === k ? ' selected' : ''}>${VF[k][5]}</option>`).join('')}</select></label></div>`
       + `<div class="m3fx"><div class="m3k"><strong>${esc(fx[0][0])}</strong><span>${esc(fx[0][1])}</span></div><div class="m3k b"><strong>${esc(fx[1][0])}</strong><span>${esc(fx[1][1])}</span></div><p>${esc(fx[2])}</p></div>`
-      + `<div class="fc"><figcaption>${cap || ''} Toque un elemento para ver y cambiar sus propiedades. Arrastre para girar; con dos dedos (o Ctrl + rueda) acerca y desplaza.${(R.P.arq || {}).tanque ? ' El tanque elevado solo se dibuja: su peso no entra en el cálculo.' : ''}</figcaption></div></figure>`;
+      + `<div class="fc"><figcaption>${cap || ''} Toque un elemento para ver y cambiar sus propiedades. Arrastre para girar; con dos dedos (o Ctrl + rueda) acerca y desplaza.${R.tanque ? ` El tanque elevado entra al cálculo con su peso lleno: ${nf(R.tanque.W, 2)} t sobre la azotea.` : (R.P.arq || {}).tanque && !R.roof ? ' El tanque elevado no cabe en la azotea: no se colocó.' : ''}</figcaption></div></figure>`;
   }
   /* ---------- imagen y video: el lienzo 3D más fondo, etiquetas y rótulos, compuestos en un lienzo 2D ---------- */
   const rrect = (x, X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
@@ -8551,7 +8619,7 @@ void main(){
   Object.assign(ACT, {
     m3s: d => { if (S.st !== d.v) { S.st = d.v; view0(); if (d.v === 'corte' && !S.cax) S.cut = 0.4; } renderOut(); },
     m3v: d => { const k = d.v; if (k === 'l') S.az -= 30; else if (k === 'r') S.az += 30; else if (k === 'u') S.el = Math.min(89, S.el + 12); else if (k === 'd') S.el = Math.max(3, S.el - 12); else if (k === 'in') S.zoom = Math.min(14, S.zoom * 1.3); else if (k === 'out') S.zoom = Math.max(0.5, S.zoom / 1.3); else if (k === 'iso') view0(); else if (k === 'top') { S.az = 90; S.el = 89; } else if (k === 'front') { S.az = 90; S.el = 3; } else if (k === 'side') { S.az = 0; S.el = 3; } labSel = null; req(); },
-    m3o: d => { const k = d.v; if (k === 'lab') S.lab = !S.lab; else if (k === 'spin') { S.spin = !S.spin; } else if (k === 'techo') S.techo = !S.techo; else if (k === 'piso') S.piso = !S.piso; else if (k === 'conc') S.conc = S.conc === false; else if (k === 'caxX' || k === 'caxY') { S.cax = k.slice(3); S.az = S.cax === 'Y' ? 62 : 28; } else if (k === 'full') { S.full = !S.full; S.auto = S.px === 0 && S.py === 0; document.body.classList.toggle('noscroll', S.full); } else if (k === 'tanque') { ST.P.arq = ST.P.arq || {}; ST.P.arq.tanque = ST.P.arq.tanque ? 0 : 1; saveProject(); if (ST.P.arq.tanque && (S.st === 'cim' || S.st === 'corte' || S.st === 'acero')) { S.st = 'azo'; view0(); } } renderOut(); },
+    m3o: d => { const k = d.v; if (k === 'lab') S.lab = !S.lab; else if (k === 'spin') { S.spin = !S.spin; } else if (k === 'techo') S.techo = !S.techo; else if (k === 'piso') S.piso = !S.piso; else if (k === 'conc') S.conc = S.conc === false; else if (k === 'caxX' || k === 'caxY') { S.cax = k.slice(3); S.az = S.cax === 'Y' ? 62 : 28; } else if (k === 'full') { S.full = !S.full; S.auto = S.px === 0 && S.py === 0; document.body.classList.toggle('noscroll', S.full); } renderOut(); },
     m3png: () => { png(); },
     m3vid: d => { video(d.v === 'obra' ? 'obra' : 'giro'); }
   });
@@ -8559,6 +8627,8 @@ void main(){
     document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.m3i === 'k') { S.k = +el.value; labSel = null; S.auto = S.zoom <= 2.2; renderOut(); } });
     document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.m3i === 'eje') { S.eje = el.value; const f = (ST.R && ST.R.frames || []).find(q => String(q.id) === String(S.eje)); S.az = f ? (f.own === 'X' ? 68 : 22) : VIEW0.acero[0]; S.el = VIEW0.acero[1]; S.px = 0; S.py = 0; S.auto = true; labSel = null; renderOut(); } });
     document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.m3i === 'vf') S.vf = el.value; });
+    /* v8.2 · el tanque es parte del proyecto: al elegir su capacidad se recalcula, porque su peso entra al análisis */
+    document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.m3i === 'tanque') { ST.P.arq = ST.P.arq || {}; ST.P.arq.tanque = tanqCap(el.value); if (ST.P.arq.tanque && (S.st === 'cim' || S.st === 'corte' || S.st === 'acero')) { S.st = 'azo'; view0(); } recalc(); renderAll(); saveProject(); } });
     document.addEventListener('input', e => { const el = e.target; if (el && el.dataset && el.dataset.m3i === 'cut') { S.cut = clamp(+el.value / 100, 0.02, 0.98); moved(); req(); } });
   }
   /* centra la vista en un punto del proyecto (x, y, z) con el acercamiento dado */
@@ -8599,7 +8669,8 @@ const F3 = (() => {
         case 'malb': return `Muro portante de albañilería · ${piso(ref.k)}`;
         case 'sc': return 'Sobrecimiento'; case 'cc': return 'Cimiento corrido'; case 'fp': return 'Falso piso';
         case 'esc': return `Escalera · ${piso(ref.k)}`; case 'par': return 'Parapeto de azotea'; case 'sot': return 'Muro de sótano';
-        case 'tanque': return 'Tanque elevado'; case 'techo': return 'Cobertura inclinada';
+        case 'tanque': return R.tanque ? `Tanque elevado de ${tanqTxt(R.tanque.cap)}` : 'Tanque elevado'; case 'techo': return 'Cobertura inclinada';
+        case 'bar': return ref.tipo === 'esc' ? `Pasamanos de la escalera · ${piso(ref.k)}` : `Baranda · ${piso(ref.k)}`;
       }
     } catch (e) { }
     return 'Elemento';
@@ -8652,7 +8723,15 @@ const F3 = (() => {
         + note('Las columnas y placas del borde suben hasta la altura del parapeto para confinarlo.') }; },
     sot(r, { R, Dg }) { const s = R.sot, w = Dg && Dg.sotano && Dg.sotano.wall;
       return { go: Dg && Dg.sotano ? ['sotano', 'Ver el diseño del sótano'] : null, info: `<h4>Qué es</h4>${propRow([['Tipo', 'muro de contención del sótano, de concreto armado'], s ? ['Sótanos', `${s.n} de ${n2(s.h)} m · ${n2(s.H)} m bajo el terreno`] : null, w && w.t ? ['Espesor', `${nf(w.t, 0)} cm`] : null])}` }; },
-    tanque() { return { info: `<h4>Qué es</h4>${propRow([['Tipo', 'tanque elevado de 1 100 litros sobre torre metálica'], ['Altura de la torre', '2.30 m sobre la azotea']])}` + note('Solo se dibuja: su peso no entra en el cálculo. Si lo va a construir, agréguelo en Cargas › Cargas especiales por zona.') + `<div class="f3b"><button type="button" class="btn sm" data-act="f3tanque">Quitar el tanque del modelo</button></div>` }; },
+    tanque(r, { R, P }) { const T = R.tanque; if (!T) return null; const z = (R.esp || []).find(c => c.auto === 'tanque');
+      return { info: `<h4>Capacidad</h4><div class="ptip">${[600, 1100, 2500].map(c => `<button type="button" data-act="f3tanque" data-v="${c}" class="${T.cap === c ? 'on' : ''}" aria-pressed="${T.cap === c}"><b>${tanqTxt(c)}</b><span>ø ${n2(TANQ[c].r * 2)} m</span><small>${n2((c + TANQ[c].wt + TANQ[c].tor) / 1000)} t lleno</small></button>`).join('')}</div>`
+        + `<h4>Qué es</h4>${propRow([['Tipo', `tanque de polietileno de ${tanqTxt(T.cap)} sobre torre metálica de ${n2(T.ht)} m`], ['Ubicación', `azotea · centro en x = ${n2(T.cx)} m, y = ${n2(T.cy)} m`], ['Apoyo', `cuatro patas en un cuadrado de ${n2(2 * T.a)} m`]])}`
+        + `<h4>Su peso en el cálculo</h4>${propRow([['Agua', `${n2(T.Wa)} t`], ['Tanque y torre (estimado)', `${n2(T.Wp)} t`], ['Total', `<b>${n2(T.W)} t</b>`], z && z.A > 0 ? ['Cómo entra', `${nf(z.D * 1000, 0)} kg/m² de carga muerta sobre ${n2(z.A)} m² de losa`] : ['Cómo entra', '<b class="bad">no se aplicó: su zona no cae sobre la losa</b>']])}`
+        + note('Se reparte a las vigas que rodean su paño y suma al peso sísmico de la azotea, en su posición. Aparece en Cargas › Cargas especiales por zona. La losa y las viguetas bajo las patas deben revisarse aparte para esa carga concentrada.')
+        + `<div class="f3b"><button type="button" class="btn sm" data-act="f3tanque" data-v="0">Quitar el tanque</button></div>` }; },
+    bar(r, { R }) { const B = barandas(R), L = B.list.filter(b => b.k === r.k && b.tipo === r.tipo), Lk = L.reduce((a, b) => a + b.L, 0), esc_ = r.tipo === 'esc';
+      return { info: `<h4>Qué es</h4>${propRow([['Tipo', esc_ ? 'pasamanos metálico de la escalera, de tubo de 2"' : `baranda metálica de tubo de 2", con parantes cada metro y dos travesaños`], ['Altura', esc_ ? '0.90 m sobre los pasos' : '1.00 m sobre el piso'], ['Dónde', esc_ ? `escalera del ${piso(r.k)}: un pasamanos por tramo` : r.tipo === 'vacío' ? `contorno del vacío, en el ${piso(r.k)}` : `borde del volado (balcón) del ${piso(r.k)}`], ['Longitud en este piso', `${nf(Lk, 2)} m`], ['En todo el edificio', `barandas ${nf(B.Lbor, 1)} m · pasamanos ${nf(B.Lesc, 1)} m`]])}`
+        + note('No es estructural y su peso no se considera. El programa lo coloca solo; se metra en «Metrado y costo», en Carpintería.') }; },
     techo(r, { R }) { const f = R.roof || {};
       return { info: `<h4>Qué es</h4>${propRow([['Tipo', f.gable ? 'cobertura inclinada a dos aguas' : 'cobertura inclinada a un agua'], ['Nivel', 'techo del último piso']])}` + note('La inclinación se define en Estructura. Las vigas del último piso siguen la pendiente.') }; }
   };
@@ -8669,7 +8748,7 @@ const F3 = (() => {
 Object.assign(ACT, {
   /* de la ficha al diseño completo del elemento, con él ya elegido */
   f3go: d => { const s = PROP.sel, r = s && s.ref, Dg = ST.Dg; if (r && Dg) { if (r.t === 'zap') { const f = (Dg.foots || []).find(q => q.a === r.a); if (f) { ST.sel.fi = f.i; ST.sel.fj = f.j; } } else if (r.t === 'zapw') { const i = (Dg.wfoots || []).findIndex(q => q.a === r.a); if (i >= 0) ST.sel.wf = i; } } ST.sub = d.v; closeDlg(); goTab('diseno'); renderAll(); },
-  f3tanque: () => { if (ST.P.arq) ST.P.arq.tanque = 0; saveProject(); closeDlg(); M3.select(null); renderAll(); }
+  f3tanque: d => { ST.P.arq = ST.P.arq || {}; ST.P.arq.tanque = tanqCap(d.v); if (!ST.P.arq.tanque) { closeDlg(); M3.select(null); } recalc(); renderAll(); saveProject(); if (APP.dlg === 'prop') renderDlg(); }
 });
 
 licInicio(function boot() {

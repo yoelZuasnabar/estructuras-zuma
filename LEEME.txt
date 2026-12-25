@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.1
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.2
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,16 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.2
+- Tanque elevado con su peso: se elige la capacidad (600, 1 100 o 2 500 litros) en el modelo 3D. El
+  programa lo coloca en la azotea con sus cuatro patas sobre la losa y su peso lleno entra al cálculo:
+  se reparte a las vigas y suma al peso sísmico. Aparece en Cargas, en las cargas especiales por zona.
+  Los pesos propios del tanque y de la torre son estimados.
+- Pasamanos de escalera y barandas: se dibujan en el modelo 3D (un pasamanos por tramo; barandas de
+  1.00 m en balcones de 0.60 m o más y alrededor de los vacíos de 1.20 m o más) y se metran por metro
+  en Carpintería. No son estructurales.
+- Quien ya había puesto el tanque como carga especial a mano debe borrar esa zona para no contarlo dos veces.
 
 NOVEDADES DE LA VERSIÓN 8.1
 - Tocar el modelo 3D: al pasar el ratón el modelo dice qué elemento hay debajo, y con un clic o un toque
