@@ -944,11 +944,20 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
 .m3k strong{font:700 clamp(19px,3.4vw,27px)/1.1 var(--f-d);color:var(--ink);overflow-wrap:anywhere}
 .m3k span{font:600 10.5px/1.3 var(--f-b);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .m3fx p{grid-column:1/-1;margin:0;padding:10px 14px;border-left:4px solid #e2a72e;background:var(--surface-2);border-radius:0 8px 8px 0;font:500 13px/1.45 var(--f-b);color:var(--ink)}
-.m3full{position:fixed;inset:0;z-index:70;margin:0;padding:max(10px,env(safe-area-inset-top)) 12px 12px;background:var(--bg);overflow:auto;display:flex;flex-direction:column}
+.m3full{position:fixed;inset:0;z-index:66;margin:0;padding:max(10px,env(safe-area-inset-top)) 12px 12px;background:var(--bg);overflow:auto;display:flex;flex-direction:column}
 .m3full .m3slot{flex:1 1 auto;height:auto;min-height:260px;aspect-ratio:auto;max-height:none}.m3full .m3c{touch-action:none}.m3full .m3fx{display:none}
 .m3full .v3r{justify-content:space-between}.m3x{font-weight:600}
 @media (max-width:560px){.m3st button{padding:6px 10px 6px 7px;font-size:12px}.m3slot{height:clamp(300px,96vw,470px)}.m3k{padding:9px 11px}}
 @media print{.m3f{display:none}}
+
+/* v8.1 · tocar un elemento del modelo 3D */
+.m3c.pk{cursor:pointer}
+.m3tip{position:absolute;z-index:2;pointer-events:none;padding:4px 9px;border-radius:6px;background:#0f2241;color:#fff;font:600 12px/1.25 var(--f-b);white-space:nowrap;box-shadow:0 2px 8px rgba(8,20,40,.28)}
+.m3ln.s{stroke:#ff9a1f;stroke-width:2.4}
+.m3dt.s{fill:#ff9a1f}
+.m3bx.s{fill:#b85c00;stroke:#fff}
+.prop .f3n{margin:10px 0 0;padding:9px 11px;border-left:3px solid var(--accent);background:var(--accent-bg);border-radius:0 6px 6px 0;font-size:.86rem;line-height:1.45}
+.prop .f3b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 
 </style>
 </head>
@@ -967,7 +976,7 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.0 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.1 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -7638,7 +7647,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '8.0', dlg: null, del: null, dp: null, sw: false,
+  ver: '8.1', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -7843,6 +7852,7 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['8.1', 'Tocar el modelo 3D para ver y cambiar cada elemento', [['En el modelo de obra, un clic o un toque sobre un elemento abre su ficha y lo deja resaltado; al pasar el ratón se lee qué es. Columnas, placas y vigas abren la ficha de la planta, donde se cambia su tipo y su sección.', 'estructura'], ['Fichas nuevas para zapatas, vigas de cimentación, losas, escalera, parapeto, muros, tabiques, vanos, cimiento corrido y falso piso: medidas, resultado del diseño y, donde hay un dato que lo gobierna (espesor de losa, suelo, escalera, parapeto, peso de muros), el campo para cambiarlo ahí mismo.', 'estructura']]],
   ['8.0', 'Cimiento corrido, sobrecimiento y falso piso', [['El programa dimensiona el cimiento corrido de los muros del primer piso que no tienen una viga de cimentación debajo (ancho por la presión admisible del suelo, mínimo 0.40 m) y el sobrecimiento de todos. Sale en Diseño › Cimentación, en la planta de cimentación, en el DXF y en el modelo 3D.', 'diseno'], ['Metrado y costo: partidas nuevas de excavación de zanjas, cimiento corrido, sobrecimiento con su encofrado y falso piso, con precio editable. Pasan al archivo para Presupuestos ZUMA.', 'metrado']]],
   ['7.9', 'Acero en 3D y video del modelo', [['Nueva etapa «Acero» del modelo de obra: barras, bastones y estribos de columnas, placas, vigas y cimentación, dentro del concreto translúcido y con un color por diámetro. Se elige el piso y se puede aislar un eje.', 'estructura'], ['Video para redes: se descarga el giro de la vista o la secuencia de la obra (cimentación, estructura, edificio y azotea), en vertical o cuadrado, con el nombre del proyecto y sus datos.', 'estructura']]],
   ['7.8', 'Modelo 3D de obra', [['El modelo 3D se ve ahora como la obra: muros de ladrillo, concreto, losas, escalera, cimentación bajo el terreno y parapetos. Está en Proyecto y en Estructura, en «Obra».', 'estructura'], ['Vistas por etapa: completo, cimentación, estructura, un piso en corte (con el aligerado a la vista) y azotea, cada una con sus etiquetas y sus datos.', 'estructura'], ['Se gira, acerca y desplaza con el dedo o el ratón, se amplía a pantalla completa y se descarga como imagen. El tanque elevado es opcional.', 'estructura']]],
@@ -8068,7 +8078,7 @@ const M3 = (() => {
       const j = ((i % 4) + 4) % 4, q = c[j], g = 0.065 / Math.SQRT2, W = [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]], din = [-(U[0] * sg[j][0] + V[0] * sg[j][1]) * g, -(U[1] * sg[j][0] + V[1] * sg[j][1]) * g, -(U[2] * sg[j][0] + V[2] * sg[j][1]) * g];
       for (const o of [-1.3, 1.3]) { const a = [q[0] + W[0] * o * r, q[1] + W[1] * o * r, q[2] + W[2] * o * r]; tube(a, [a[0] + din[0], a[1] + din[1], a[2] + din[2]], r, mt, 4, 1); }
     };
-    const item = (cat, k, fn, ghost) => { cur = { cat, k, ghost: !!ghost, bb: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9] }; gh = !!ghost; fn(); gh = false; if (cur.bb[0] < 1e8) items.push(cur); cur = null; };
+    const item = (cat, k, fn, ghost, ref) => { cur = { cat, k, ghost: !!ghost, ref: ref || null, bb: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9], r: [P.length / 3, TP.length / 3, GP.length / 3] }; gh = !!ghost; fn(); gh = false; cur.r.push(P.length / 3, TP.length / 3, GP.length / 3); if (cur.bb[0] < 1e8) items.push(cur); cur = null; };   /* r: vértices que ocupa en P, TP y GP (inicio y fin) */
     /* cierra la escena: coordenadas referidas al centro (cx, cy) para no perder precisión en las texturas */
     const done = (cx, cy) => {
       const sh = a => { for (let i = 0; i < a.length; i += 3) { a[i] -= cx; a[i + 1] -= cy; } return new Float32Array(a); }, bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
@@ -8089,7 +8099,8 @@ const M3 = (() => {
       : st === 'corte' ? (k === kc ? (S.techo || !/^(losa|viga|lt|vig)$/.test(cat)) : (k === kc - 1 && cat === 'losa') || (kc === 0 && cat === 'fp'))
       : st === 'azo' ? (k >= n || (k === n - 1 && /^(losa|viga|techo)$/.test(cat)))
       : st === 'acero' ? (/^a[A-Z]$/.test(cat) || (S.conc !== false && ((k === kc && /^(col|placa|viga)$/.test(cat)) || (kc === 0 && /^(zap|ped|vc)$/.test(cat))))) : true;
-    const add = (cat, k, fn) => { if (want(cat, k)) G.item(cat, k, fn, st === 'acero' && !/^a[A-Z]$/.test(cat)); };
+    /* v8.1 · cada pieza lleva la referencia del elemento al que pertenece (ref), para poder tocarlo en el modelo */
+    const ad = (ref, cat, k, fn) => { if (want(cat, k)) G.item(cat, k, fn, st === 'acero' && !/^a[A-Z]$/.test(cat), ref); };
     const fsel = st === 'acero' && S.eje !== '' ? (R.frames || []).find(f => String(f.id) === String(S.eje)) || null : null, nOK = a => !fsel || fsel.ns.indexOf(a) >= 0, bOK = e => !fsel || (!!e.fr && e.fr.id === fsel.id);
     const vmat = w => (w.kind === 'W' && w.mat === 'alb' ? MT.lad : MT.conc), vcat = w => (w.kind === 'W' ? (w.mat === 'alb' ? 'malb' : 'placa') : 'col');
     const vbox = (w, za, zb, o) => G.box(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1], za, zb, vmat(w), o);
@@ -8097,30 +8108,30 @@ const M3 = (() => {
     /* cimentación: zapatas, platea, arranques y vigas de cimentación (solo si el alcance las incluye) */
     if (hasF) {
       const hzM = Math.max(0, ...F.map(f => f.hz), ...WF.map(w => w.hz));
-      if (MAT) add('platea', -9, () => G.region([MAT.poly], zf, zf + MAT.h, MT.conc));
-      for (const f of F) if (nOK(f.a)) add('zap', -9, () => G.box(f.v.x, f.v.y, f.Bx / 2, f.By / 2, 1, 0, zf, zf + f.hz, MT.conc));
-      for (const w of WF) if (nOK(w.a)) add('zap', -9, () => G.box(w.v.x, w.v.y, w.Lz / 2, w.Bz / 2, w.v.s1[0], w.v.s1[1], zf, zf + w.hz, MT.conc));
-      for (const p of nd) if (p.top > 0 && nOK(p.a)) { const w = R.vk[p.a][0]; if (show(w.kind === 'W' ? 'placas' : 'cols')) add('ped', -9, () => vbox(w, zf + 0.05, zp, { ntl: fpOn })); }
-      if (TB) for (const q of TB.list) if (nOK(q.i) && nOK(q.j)) add('vc', -9, () => { const p = nd[q.i], e = nd[q.j], zt = Math.min(zp - 0.12, zf + hzM + q.h / 100); G.box((p.x + e.x) / 2, (p.y + e.y) / 2, q.L / 2, q.bb / 200, (e.x - p.x) / q.L, (e.y - p.y) / q.L, zt - q.h / 100, zt, MT.conc); });
+      if (MAT) ad({ t: 'platea' }, 'platea', -9, () => G.region([MAT.poly], zf, zf + MAT.h, MT.conc));
+      for (const f of F) if (nOK(f.a)) ad({ t: 'zap', a: f.a }, 'zap', -9, () => G.box(f.v.x, f.v.y, f.Bx / 2, f.By / 2, 1, 0, zf, zf + f.hz, MT.conc));
+      for (const w of WF) if (nOK(w.a)) ad({ t: 'zapw', a: w.a }, 'zap', -9, () => G.box(w.v.x, w.v.y, w.Lz / 2, w.Bz / 2, w.v.s1[0], w.v.s1[1], zf, zf + w.hz, MT.conc));
+      for (const p of nd) if (p.top > 0 && nOK(p.a)) { const w = R.vk[p.a][0]; if (show(w.kind === 'W' ? 'placas' : 'cols')) ad({ t: 'v', a: p.a }, 'ped', -9, () => vbox(w, zf + 0.05, zp, { ntl: fpOn })); }
+      if (TB) for (const q of TB.list) if (nOK(q.i) && nOK(q.j)) ad({ t: 'vc', i: q.i, j: q.j }, 'vc', -9, () => { const p = nd[q.i], e = nd[q.j], zt = Math.min(zp - 0.12, zf + hzM + q.h / 100); G.box((p.x + e.x) / 2, (p.y + e.y) / 2, q.L / 2, q.bb / 200, (e.x - p.x) / q.L, (e.y - p.y) / q.L, zt - q.h / 100, zt, MT.conc); });
     }
     /* sótanos: muros perimetrales, columnas, vigas y losas de cada nivel enterrado */
     if (SO) {
       const rs0 = R.ringsOut(0).filter(r => !r.hole), tw = (Dg && Dg.sotano && Dg.sotano.wall && Dg.sotano.wall.t ? Dg.sotano.wall.t : 25) / 100;
       for (const r of rs0) { let q = r.pts; let s = 0; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q = q.slice().reverse();
-        for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.2) continue; const cs = (b[0] - a[0]) / l, sn = (b[1] - a[1]) / l; add('sot', -1, () => G.box((a[0] + b[0]) / 2 - sn * tw / 2, (a[1] + b[1]) / 2 + cs * tw / 2, l / 2, tw / 2, cs, sn, -Hs, -0.015, MT.conc)); } }
+        for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.2) continue; const cs = (b[0] - a[0]) / l, sn = (b[1] - a[1]) / l; ad({ t: 'sot' }, 'sot', -1, () => G.box((a[0] + b[0]) / 2 - sn * tw / 2, (a[1] + b[1]) / 2 + cs * tw / 2, l / 2, tw / 2, cs, sn, -Hs, -0.015, MT.conc)); } }
       for (let i = SO.n - 1; i >= 0; i--) { const z1 = -i * SO.h, z0 = z1 - SO.h, kk = -1 - i;
-        for (const p of nd) if (p.top > 0) { const w = R.vk[p.a][0]; if (show(w.kind === 'W' ? 'placas' : 'cols')) add(vcat(w), kk, () => vbox(w, z0, z1 - 0.015, { ntl: show('losa') })); }
-        if (show('vigas')) for (const e of R.beams) if (e.k === 0) add('viga', kk, () => { const p = nd[e.i], L = e.L - e.halfL - e.halfR, bo = R.boff(e.i, e.j, 0); if (L > 0.05) G.box(p.x + e.cs * (e.halfL + L / 2) + bo[0], p.y + e.sn * (e.halfL + L / 2) + bo[1], L / 2, e.sec.b / 2, e.cs, e.sn, z1 - e.sec.h, z1 - 0.015, MT.conc, { ntl: show('losa') }); });
-        if (show('losa')) add('losa', kk, () => G.region(R.ringsOut(0), z1 - tl, z1, MT.conc, { top: MT.losa })); }
-      add('fp', -9, () => G.region(rs0, -Hs - 0.15, -Hs, MT.conc, { top: MT.piso }));
+        for (const p of nd) if (p.top > 0) { const w = R.vk[p.a][0]; if (show(w.kind === 'W' ? 'placas' : 'cols')) ad({ t: 'v', a: p.a }, vcat(w), kk, () => vbox(w, z0, z1 - 0.015, { ntl: show('losa') })); }
+        if (show('vigas')) for (const e of R.beams) if (e.k === 0) ad({ t: 'b', al: e.pb.al, bay: e.pb.bay }, 'viga', kk, () => { const p = nd[e.i], L = e.L - e.halfL - e.halfR, bo = R.boff(e.i, e.j, 0); if (L > 0.05) G.box(p.x + e.cs * (e.halfL + L / 2) + bo[0], p.y + e.sn * (e.halfL + L / 2) + bo[1], L / 2, e.sec.b / 2, e.cs, e.sn, z1 - e.sec.h, z1 - 0.015, MT.conc, { ntl: show('losa') }); });
+        if (show('losa')) ad({ t: 'losa', k: kk }, 'losa', kk, () => G.region(R.ringsOut(0), z1 - tl, z1, MT.conc, { top: MT.losa })); }
+      ad({ t: 'fp' }, 'fp', -9, () => G.region(rs0, -Hs - 0.15, -Hs, MT.conc, { top: MT.piso }));
     }
     /* primer piso sobre el terreno: falso piso y, bajo cada muro no portante, sobrecimiento y cimiento corrido con las medidas que dimensiona cimCorr() */
     const CC = cimCorr(R, Dg);
     if (!SO) {
-      if (CC.fp > 0) add('fp', -9, () => G.region(R.ringsOut(0).filter(r => !r.hole), -0.10, 0, MT.conc, { top: MT.piso }));
+      if (CC.fp > 0) ad({ t: 'fp' }, 'fp', -9, () => G.region(R.ringsOut(0).filter(r => !r.hole), -0.10, 0, MT.conc, { top: MT.piso }));
       if (CC.on) { const xc = (g0.x0 + g0.x1) / 2, yc = (g0.y0 + g0.y1) / 2;
         for (const w of CC.walls) { const mx = w.x0 + w.cs * w.L / 2, my = w.y0 + w.sn * w.L / 2, sg = w.per ? Math.sign((xc - mx) * -w.sn + (yc - my) * w.cs) || 1 : 0, o = w.tie ? 0 : sg * (w.b - w.t) / 2;
-          add('sc', -9, () => G.box(mx, my, w.L / 2, w.t / 2, w.cs, w.sn, -w.hs, fpOn ? -0.10 : 0, MT.ciclo, { ntl: fpOn })); if (!w.tie) add('cc', -9, () => G.box(mx - w.sn * o, my + w.cs * o, w.L / 2 + 0.05, w.b / 2, w.cs, w.sn, -CC.Df, -CC.hs, MT.conc)); } }
+          ad({ t: 'sc', i: CC.walls.indexOf(w) }, 'sc', -9, () => G.box(mx, my, w.L / 2, w.t / 2, w.cs, w.sn, -w.hs, fpOn ? -0.10 : 0, MT.ciclo, { ntl: fpOn })); if (!w.tie) ad({ t: 'cc' }, 'cc', -9, () => G.box(mx - w.sn * o, my + w.cs * o, w.L / 2 + 0.05, w.b / 2, w.cs, w.sn, -CC.Df, -CC.hs, MT.conc)); } }
     }
     const vrc = {}, vRects = k => vrc[k] || (vrc[k] = nd.filter(p => p.top > k).map(p => { const w = R.vk[p.a][k]; return G.rc(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1]); }));
     const free = (x0, y0, cs, sn, L, t, k) => { let iv = [[0, L]]; for (const q of vRects(Math.min(k, n - 1))) { let lo = 1e9, hi = -1e9; for (const o of [-0.45 * t, 0, 0.45 * t]) { let u0 = 0, u1 = L, ok = true; const px = x0 - sn * o, py = y0 + cs * o; for (let i = 0; i < q.length && ok; i++) { const a = q[i], b = q[(i + 1) % q.length], nx = -(b[1] - a[1]), ny = b[0] - a[0], f0 = nx * (px - a[0]) + ny * (py - a[1]), fd = nx * cs + ny * sn; if (Math.abs(fd) < 1e-9) { if (f0 < 0) ok = false; } else if (fd > 0) u0 = Math.max(u0, -f0 / fd); else u1 = Math.min(u1, -f0 / fd); if (u0 >= u1) ok = false; } if (ok) { lo = Math.min(lo, u0); hi = Math.max(hi, u1); } }
@@ -8135,12 +8146,12 @@ const M3 = (() => {
       for (const v of R.vac || []) if (v.A > 0 && k >= v.k0 && k <= v.k1) rg.push([[v.x0, v.y0], [v.x1, v.y0], [v.x1, v.y1], [v.x0, v.y1]]);
       const inSlab = (x, y) => { let c = false, dm = 1e9; for (const q of rg) for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; if ((a[1] > y) !== (b[1] > y) && x < a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) c = !c; const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); dm = Math.min(dm, Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy)); } return c && dm > 0.04; };
       const und2 = und.ntl ? { ntl: true, vcut: tl + 0.03 } : und, vund = w => (und.ntl && G.rc(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1]).every(q => inSlab(q[0], q[1])) ? und2 : und);
-      for (const p of nd) if (p.top > k && nOK(p.a)) { const w = R.vk[p.a][k]; if (show(w.kind === 'W' ? 'placas' : 'cols')) add(vcat(w), k, () => vbox(w, z0, zT, vund(w))); }
-      if (show('placas')) for (const w of R.pans || []) if (w.k === k) add('malb', k, () => { const p = nd[w.i]; G.box(p.x + w.cs * (w.ei + w.Lm / 2), p.y + w.sn * (w.ei + w.Lm / 2), w.Lm / 2, w.t / 2, w.cs, w.sn, z0, z0 + w.hm, MT.lad); });
+      for (const p of nd) if (p.top > k && nOK(p.a)) { const w = R.vk[p.a][k]; if (show(w.kind === 'W' ? 'placas' : 'cols')) ad({ t: 'v', a: p.a }, vcat(w), k, () => vbox(w, z0, zT, vund(w))); }
+      if (show('placas')) for (const w of R.pans || []) if (w.k === k) ad({ t: 'malb', i: w.i, j: w.j, k }, 'malb', k, () => { const p = nd[w.i]; G.box(p.x + w.cs * (w.ei + w.Lm / 2), p.y + w.sn * (w.ei + w.Lm / 2), w.Lm / 2, w.t / 2, w.cs, w.sn, z0, z0 + w.hm, MT.lad); });
       const bx = e => { const p = nd[e.i], L = e.L - e.halfL - e.halfR, bo = R.boff(e.i, e.j, k); return [p.x + e.cs * (e.halfL + L / 2) + bo[0], p.y + e.sn * (e.halfL + L / 2) + bo[1], L]; };
-      if (show('vigas')) for (const e of R.beams) if (e.k === k && bOK(e)) add('viga', k, () => { const [mx, my, L] = bx(e); if (L > 0.05) G.box(mx, my, L / 2, e.sec.b / 2, e.cs, e.sn, RFk ? (x, y) => RFk.zAt(x, y) - e.sec.h : z1 - e.sec.h, zT, MT.conc, e.sec.h > tl + 0.1 ? und2 : und); });
+      if (show('vigas')) for (const e of R.beams) if (e.k === k && bOK(e)) ad({ t: 'b', al: e.pb.al, bay: e.pb.bay }, 'viga', k, () => { const [mx, my, L] = bx(e); if (L > 0.05) G.box(mx, my, L / 2, e.sec.b / 2, e.cs, e.sn, RFk ? (x, y) => RFk.zAt(x, y) - e.sec.h : z1 - e.sec.h, zT, MT.conc, e.sec.h > tl + 0.1 ? und2 : und); });
       /* escalera: dos tramos de peldaños y el descanso a media altura, dentro de su paño */
-      if (R.stairC && k < R.stairC.top && show('losa')) add('esc', k, () => {
+      if (R.stairC && k < R.stairC.top && show('losa')) ad({ t: 'esc', k }, 'esc', k, () => {
         const c = R.stairC, e = P.esc, isY = c.sd === 'Y', far = !!+e.lleg, pM = (+e.paso || 25) / 100, tg = (+e.t || 17) / 100, hk = z1 - z0, nT = Math.max(4, Math.round(hk / ((+e.cp || 17.5) / 100))), cp = hk / nT, nA = Math.ceil(nT / 2), nB = nT - nA;
         const u0 = isY ? c.ya : c.xa, u1 = isY ? c.yb : c.xb, vm = (isY ? c.xa + c.xb : c.ya + c.yb) / 2, run = Math.max(0.5, c.need - c.des), sg = far ? -1 : 1, uA = far ? u1 : u0, sA = Math.max(0, run - (nA - 1) * pM);
         const bxs = (ua, ub, va, vb, za, zb) => { const a = Math.min(ua, ub), b = Math.max(ua, ub); G.prism(isY ? [[va, a], [vb, a], [vb, b], [va, b]] : [[a, va], [b, va], [b, vb], [a, vb]], za, zb, MT.conc, { top: MT.piso }); };
@@ -8151,32 +8162,32 @@ const M3 = (() => {
       /* losa del techo de este piso, con sus vacíos; en la etapa de corte el aligerado se arma pieza por pieza */
       if (show('losa')) {
         if (RFk) { const parts = []; for (const r of rs) { if (r.hole) continue; if (RFk.gable) { const um = RFk.u0 + RFk.span / 2, cl = (pts, less) => { const out = [], val = q => (RFk.alongY ? q[1] : q[0]) - um, inn = q => (less ? val(q) <= 1e-9 : val(q) >= -1e-9); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], ia = inn(a), ib = inn(b); if (ia) out.push(a); if (ia !== ib) { const t = val(a) / (val(a) - val(b)); out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); } } return out; }; parts.push(cl(r.pts, true), cl(r.pts, false)); } else parts.push(r.pts); }
-          for (const q of parts) if (q.length >= 3) add('techo', n, () => G.region([q], (x, y) => RFk.zAt(x, y) - 0.02, (x, y) => RFk.zAt(x, y) + 0.10, MT.teja)); }
+          for (const q of parts) if (q.length >= 3) ad({ t: 'techo' }, 'techo', n, () => G.region([q], (x, y) => RFk.zAt(x, y) - 0.02, (x, y) => RFk.zAt(x, y) + 0.10, MT.teja)); }
         else if (st === 'corte' && k === kc && losa.tipo === 'alig' && tl > 0.13) {
-          add('losa', k, () => G.region(rg, z1 - 0.05, z1, MT.conc, { top: MT.losa }));
+          ad({ t: 'losa', k }, 'losa', k, () => G.region(rg, z1 - 0.05, z1, MT.conc, { top: MT.losa }));
           const alongY = (R.ldir || losa.dir) !== 'X', ex = []; for (const e of R.beams) if (e.k === k) { const p = nd[e.i], q = nd[e.j], bo = R.boff(e.i, e.j, k); ex.push(G.rc((p.x + q.x) / 2 + bo[0], (p.y + q.y) / 2 + bo[1], e.L / 2, e.sec.b / 2, e.cs, e.sn)); }
           for (const p of nd) if (p.top > k) { const w = R.vk[p.a][k]; ex.push(G.rc(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1])); }
           let lo = 1e9, hi = -1e9; for (const q of rg) for (const v of q) { const u = alongY ? v[0] : v[1]; lo = Math.min(lo, u); hi = Math.max(hi, u); }
-          const strip = (cat, c, hw, mt) => { for (const [a, b] of G.spans(rg, ex, alongY, c)) add(cat, k, () => G.prism(alongY ? [[c - hw, a], [c + hw, a], [c + hw, b], [c - hw, b]] : [[a, c - hw], [b, c - hw], [b, c + hw], [a, c + hw]], z1 - tl, z1 - 0.05, mt, { ntl: true })); };
+          const strip = (cat, c, hw, mt) => { for (const [a, b] of G.spans(rg, ex, alongY, c)) ad({ t: 'losa', k }, cat, k, () => G.prism(alongY ? [[c - hw, a], [c + hw, a], [c + hw, b], [c - hw, b]] : [[a, c - hw], [b, c - hw], [b, c + hw], [a, c + hw]], z1 - tl, z1 - 0.05, mt, { ntl: true })); };
           for (let c = lo + 0.25; c < hi - 0.05; c += 0.40) { strip('vig', c, 0.05, MT.conc); strip('lt', c + 0.20, 0.15, MT.techo); }
-        } else add('losa', k, () => G.region(rg, z1 - tl, z1, MT.conc, { top: MT.losa }));
+        } else ad({ t: 'losa', k }, 'losa', k, () => G.region(rg, z1 - tl, z1, MT.conc, { top: MT.losa }));
       }
       /* azotea o terraza de este nivel: columnas y placas que suben a confinar el parapeto, y el parapeto entre ellas */
       if (par) {
-        for (const a of par.nodes) if (nd[a].top - 1 === k) { const w = R.vk[a][k]; if (show(w.kind === 'W' ? 'placas' : 'cols')) add('pcol', k + 1, () => vbox(w, z1, z1 + par.h)); }
+        for (const a of par.nodes) if (nd[a].top - 1 === k) { const w = R.vk[a][k]; if (show(w.kind === 'W' ? 'placas' : 'cols')) ad({ t: 'par', k }, 'pcol', k + 1, () => vbox(w, z1, z1 + par.h)); }
         const pq = par.nodes.filter(a => nd[a].top - 1 === k).map(a => { const w = R.vk[a][k]; return G.rc(w.x, w.y, w.bx / 2, w.by / 2, w.s1[0], w.s1[1]); }), pfree = (x0, y0, cs, sn, L) => { const sv = vrc[k]; vrc[k] = pq; const r = free(x0, y0, cs, sn, L, 0.15, k); vrc[k] = sv; return r; };
-        for (const w of arqBays(R, k, true)) add('par', k + 1, () => { const e = w.e, p = nd[e.i], q = nd[e.j], hl = ps.has(e.i) ? e.halfL : 0, hr = ps.has(e.j) ? e.halfR : 0, L = e.L - hl - hr; if (L < 0.1) return; const X0 = p.x + e.cs * hl + w.xm - (p.x + q.x) / 2, Y0 = p.y + e.sn * hl + w.ym - (p.y + q.y) / 2; for (const [a, b] of pfree(X0, Y0, e.cs, e.sn, L, k)) G.panel(X0 + e.cs * a, Y0 + e.sn * a, e.cs, e.sn, b - a, 0.15, z1, z1 + par.h, MT.lad); });
+        for (const w of arqBays(R, k, true)) ad({ t: 'par', k }, 'par', k + 1, () => { const e = w.e, p = nd[e.i], q = nd[e.j], hl = ps.has(e.i) ? e.halfL : 0, hr = ps.has(e.j) ? e.halfR : 0, L = e.L - hl - hr; if (L < 0.1) return; const X0 = p.x + e.cs * hl + w.xm - (p.x + q.x) / 2, Y0 = p.y + e.sn * hl + w.ym - (p.y + q.y) / 2; for (const [a, b] of pfree(X0, Y0, e.cs, e.sn, L, k)) G.panel(X0 + e.cs * a, Y0 + e.sn * a, e.cs, e.sn, b - a, 0.15, z1, z1 + par.h, MT.lad); });
       }
       /* tabiques con su puerta y muros de fachada con ventana, puerta o enrollable */
-      for (const t of arqTabs(R, k)) { const zt = z1 - tl; let dk = true; add('muro', k, () => { dk = wall(t.x0, t.y0, t.cs, t.sn, t.L, t.t, z0, zt, k, t.door ? [{ a: t.door, b: t.door + 0.9, za: z0 - 1, zb: Math.min(zt - 0.15, z0 + 2.1) }] : []); }); if (t.door && dk) add('puerta', k, () => G.panel(t.x0 + t.cs * (t.door + 0.03), t.y0 + t.sn * (t.door + 0.03), t.cs, t.sn, 0.84, 0.045, z0, Math.min(zt - 0.17, z0 + 2.08), MT.mad)); }
+      for (const t of arqTabs(R, k)) { const zt = z1 - tl; let dk = true; ad({ t: 'tab', k, x: t.x0, y: t.y0 }, 'muro', k, () => { dk = wall(t.x0, t.y0, t.cs, t.sn, t.L, t.t, z0, zt, k, t.door ? [{ a: t.door, b: t.door + 0.9, za: z0 - 1, zb: Math.min(zt - 0.15, z0 + 2.1) }] : []); }); if (t.door && dk) ad({ t: 'tab', k, x: t.x0, y: t.y0 }, 'puerta', k, () => G.panel(t.x0 + t.cs * (t.door + 0.03), t.y0 + t.sn * (t.door + 0.03), t.cs, t.sn, 0.84, 0.045, z0, Math.min(zt - 0.17, z0 + 2.08), MT.mad)); }
       for (const w of arqBays(R, k)) {
         const e = w.e, cs = e.cs, sn = e.sn, x0 = w.mx - cs * w.L / 2, y0 = w.my - sn * w.L / 2, zt = w.zt;
-        if (w.blind) { add('muro', k, () => { wall(x0, y0, cs, sn, w.L, 0.15, z0, zt, k); }); continue; }
+        if (w.blind) { ad({ t: 'muro', k, i: e.i, j: e.j }, 'muro', k, () => { wall(x0, y0, cs, sn, w.L, 0.15, z0, zt, k); }); continue; }
         const a = (w.L - w.ww) / 2, b = a + w.ww, za = z0 + w.sill, zb = z0 + w.head, at = (u, L, t, zA, zB, mt) => G.panel(x0 + cs * u, y0 + sn * u, cs, sn, L, t, zA, zB, mt);
-        let hk = true; add('muro', k, () => { hk = wall(x0, y0, cs, sn, w.L, 0.15, z0, zt, k, [{ a, b, za: w.sill > 0 ? za : z0 - 1, zb }]); }); if (!hk) continue;
-        if (w.roll) add('enr', k, () => { at(a, w.ww, 0.03, z0, zb - 0.24, MT.met); at(a, w.ww, 0.20, zb - 0.24, zb, MT.marco); });
-        else if (w.door) add('puerta', k, () => { at(a + 0.04, w.ww - 0.08, 0.045, z0, zb - 0.04, MT.mad); at(a, 0.04, 0.09, z0, zb, MT.marco); at(b - 0.04, 0.04, 0.09, z0, zb, MT.marco); at(a, w.ww, 0.09, zb - 0.04, zb, MT.marco); });
-        else add('vent', k, () => { const np = w.ww > 2.2 ? 3 : w.ww > 1.1 ? 2 : 1, hh = zb - za, pt = (u, z) => [x0 + cs * u, y0 + sn * u, z];
+        let hk = true; ad({ t: 'muro', k, i: e.i, j: e.j }, 'muro', k, () => { hk = wall(x0, y0, cs, sn, w.L, 0.15, z0, zt, k, [{ a, b, za: w.sill > 0 ? za : z0 - 1, zb }]); }); if (!hk) continue;
+        if (w.roll) ad({ t: 'vano', k, i: e.i, j: e.j }, 'enr', k, () => { at(a, w.ww, 0.03, z0, zb - 0.24, MT.met); at(a, w.ww, 0.20, zb - 0.24, zb, MT.marco); });
+        else if (w.door) ad({ t: 'vano', k, i: e.i, j: e.j }, 'puerta', k, () => { at(a + 0.04, w.ww - 0.08, 0.045, z0, zb - 0.04, MT.mad); at(a, 0.04, 0.09, z0, zb, MT.marco); at(b - 0.04, 0.04, 0.09, z0, zb, MT.marco); at(a, w.ww, 0.09, zb - 0.04, zb, MT.marco); });
+        else ad({ t: 'vano', k, i: e.i, j: e.j }, 'vent', k, () => { const np = w.ww > 2.2 ? 3 : w.ww > 1.1 ? 2 : 1, hh = zb - za, pt = (u, z) => [x0 + cs * u, y0 + sn * u, z];
           G.quad(pt(a, za), pt(b, za), pt(b, zb), pt(a, zb), MT.vid, true);
           at(a, 0.045, 0.07, za, zb, MT.marco); at(b - 0.045, 0.045, 0.07, za, zb, MT.marco); at(a, w.ww, 0.07, za, za + 0.045, MT.marco); at(a, w.ww, 0.07, zb - 0.045, zb, MT.marco);
           for (let i = 1; i < np; i++) at(a + w.ww * i / np - 0.02, 0.04, 0.06, za, zb, MT.marco); if (hh > 1.25) at(a, w.ww, 0.06, za + hh * 0.7 - 0.02, za + hh * 0.7 + 0.02, MT.marco);
@@ -8196,11 +8207,11 @@ const M3 = (() => {
         for (let j = 1; j < nh - 1; j++) { const y = -hy + 2 * hy * j / (nh - 1); pts.push([-hx, y], [hx, y]); }
         const last = p.top - 1 === k, lap = Math.max(0.5, 40 * db), zb = k === 0 ? baseZ : z0, zt = last ? z1 - 0.06 : z1 + lap;
         const ft = k === 0 && hasF ? F.find(f => f.a === cd.a) : null, inFt = q => !ft || (Math.abs(q[0] - ft.v.x) < ft.Bx / 2 - 0.06 && Math.abs(q[1] - ft.v.y) < ft.By / 2 - 0.06);
-        add('aL', k, () => { for (const [x, y] of pts) { const l = Math.hypot(x, y) || 1, ox = x / l, oy = y / l, path = []; if (k === 0 && hasF) { const hk = [[ox, oy], [-ox, oy], [ox, -oy], [-ox, -oy]].map(q => W(x + q[0] * 0.28, y + q[1] * 0.28, zb)).find(inFt); if (hk) path.push(hk); } path.push(W(x, y, zb), W(x, y, zt)); if (last) path.push(W(x - ox * 0.2, y - oy * 0.2, zt)); G.rod(path, db / 2, bm(cur.dia)); } });
+        ad({ t: 'v', a: cd.a }, 'aL', k, () => { for (const [x, y] of pts) { const l = Math.hypot(x, y) || 1, ox = x / l, oy = y / l, path = []; if (k === 0 && hasF) { const hk = [[ox, oy], [-ox, oy], [ox, -oy], [-ox, -oy]].map(q => W(x + q[0] * 0.28, y + q[1] * 0.28, zb)).find(inFt); if (hk) path.push(hk); } path.push(W(x, y, zb), W(x, y, zt)); if (last) path.push(W(x - ox * 0.2, y - oy * 0.2, zt)); G.rod(path, db / 2, bm(cur.dia)); } });
         const hn = Math.min(z1 - z0 - 0.2, (sd.hn || (z1 - z0) * 100 - 50) / 100), zc = z0 + hn, so = Math.max(0.05, (sd.so || 10) / 100), sR = Math.max(so, (sd.sR || 15) / 100), nLo = sd.nLo || 5, zE = [];
         { let z = z0 + 0.05; zE.push(z); for (let i = 0; i < nLo && z + so < z0 + hn / 2; i++) { z += so; zE.push(z); } const top = []; let zz = zc - 0.05; top.push(zz); for (let i = 0; i < nLo && zz - so > z0 + hn / 2; i++) { zz -= so; top.push(zz); } for (let m = z + sR; m < zz - sR * 0.5; m += sR) zE.push(m); zE.push(...top.reverse()); for (let j = zc + so; j < z1 - 0.07; j += so) zE.push(j); }
         const eh = [hx + db / 2 + re, hy + db / 2 + re], U = [c, sn, 0], V = [-sn, c, 0];
-        add('aE', k, () => zE.forEach((z, i) => { G.hoop(W(0, 0, z), U, V, eh[0], eh[1], re, me(), i);
+        ad({ t: 'v', a: cd.a }, 'aE', k, () => zE.forEach((z, i) => { G.hoop(W(0, 0, z), U, V, eh[0], eh[1], re, me(), i);
           for (let a = 1; a < nb - 1; a++) { const x = -hx + 2 * hx * a / (nb - 1); G.tube(W(x, -eh[1], z + 2.2 * re), W(x, eh[1], z + 2.2 * re), re, me(), 4, 0); }
           for (let b = 1; b < nh - 1; b++) { const y = -hy + 2 * hy * b / (nh - 1); G.tube(W(-eh[0], y, z + 4.4 * re), W(eh[0], y, z + 4.4 * re), re, me(), 4, 0); } }));
       }
@@ -8210,10 +8221,10 @@ const M3 = (() => {
         const last = p.top - 1 === k, lap = Math.max(0.5, 40 * db), zb = k === 0 ? baseZ : z0, zt = last ? z1 - 0.06 : z1 + lap, xa = lw / 2 - cv, xb = lw / 2 - lb + 0.03, xsB = [];
         for (const sg of [-1, 1]) for (let r = 0; r < rows; r++) xsB.push(sg * (rows === 1 ? (xa + xb) / 2 : xa + (xb - xa) * r / (rows - 1)));
         const sv = Math.max(0.08, (wd.sv || 20) / 100), sh = Math.max(0.08, (wd.sh || 20) / 100), wa = -lw / 2 + lb + 0.03, wb = lw / 2 - lb - 0.03, nv = wb > wa ? Math.max(1, Math.floor((wb - wa) / sv)) : 0, two = (wd.capas || 2) >= 2, yv = two ? [-hy + db / 2 + re, hy - db / 2 - re] : [0], yh = two ? [-(t / 2 - 0.04 - re), t / 2 - 0.04 - re] : [0];
-        add('aP', k, () => { for (const x of xsB) for (const y of [-hy, hy]) G.tube(W(x, y, zb), W(x, y, zt), db / 2, bm(wd.sel.dia));
+        ad({ t: 'v', a: wd.a }, 'aP', k, () => { for (const x of xsB) for (const y of [-hy, hy]) G.tube(W(x, y, zb), W(x, y, zt), db / 2, bm(wd.sel.dia));
           for (let i = 0; i <= nv && nv; i++) { const x = wa + (wb - wa) * i / nv; for (const y of yv) G.tube(W(x, y, zb), W(x, y, last ? zt : z1 + 0.4), re, me(), 5); }
           for (let z = z0 + sh / 2; z < z1 - 0.04; z += sh) for (const y of yh) G.tube(W(-lw / 2 + 0.04, y, z), W(lw / 2 - 0.04, y, z), re, me(), 5); });
-        add('aE', k, () => { let i = 0; for (let z = z0 + 0.05; z < z1 - 0.05; z += Math.min(sh, 0.15), i++) for (const sg of [-1, 1]) G.hoop(W(sg * (xa + xb) / 2, 0, z), [c, sn, 0], [-sn, c, 0], Math.abs(xa - xb) / 2 + db / 2 + re, hy + db / 2 + re, re, me(), i); });
+        ad({ t: 'v', a: wd.a }, 'aE', k, () => { let i = 0; for (let z = z0 + 0.05; z < z1 - 0.05; z += Math.min(sh, 0.15), i++) for (const sg of [-1, 1]) G.hoop(W(sg * (xa + xb) / 2, 0, z), [c, sn, 0], [-sn, c, 0], Math.abs(xa - xb) / 2 + db / 2 + re, hy + db / 2 + re, re, me(), i); });
       }
       if (show('vigas') && flat) {
         const bk = bd => bd.fr.own + bd.fr.idx + '|' + bd.lvl + '|', has = new Set((Dg.beams || []).map(bd => bk(bd) + bd.e.a));
@@ -8224,29 +8235,29 @@ const M3 = (() => {
           const row = (nC, d) => { const wa = -b / 2 + cvr(d), wb = b / 2 - cvr(d); return nC <= 1 ? [0] : Array.from({ length: nC }, (_, i) => wa + (wb - wa) * i / (nC - 1)); }, mid = (nA, d) => { const wa = -b / 2 + cvr(d), wb = b / 2 - cvr(d); return Array.from({ length: nA }, (_, j) => wa + (wb - wa) * (j + 1) / (nA + 1)); };
           const zT = z1 - cvr(bd.cT.dia), zB = z1 - h + cvr(bd.cB.dia), hk = 0.25;
           const bar = (u1, u2, w, z, d, h1, h2, up) => { const pts = []; if (h1) pts.push(W(u1, w, z + (up ? hk : -hk))); pts.push(W(u1, w, z), W(u2, w, z)); if (h2) pts.push(W(u2, w, z + (up ? hk : -hk))); G.rod(pts, dm(d) / 2, bm(d)); };
-          add('aV', k, () => { for (const w of row(bd.cT.n, bd.cT.dia)) bar(uL, uR, w, zT, bd.cT.dia, extL, extR, false); for (const w of row(bd.cB.n, bd.cB.dia)) bar(uL + 0.03, uR - 0.03, w, zB, bd.cB.dia, extL, extR, true); });
-          add('aB', k, () => { const S_ = bd.S, lay = (ad, nC, z, dn) => (nC > 2 || ad.capas2 ? z + dn * (dm(ad.dia) + 0.025) : z);
+          ad({ t: 'b', al: e.pb.al, bay: e.pb.bay }, 'aV', k, () => { for (const w of row(bd.cT.n, bd.cT.dia)) bar(uL, uR, w, zT, bd.cT.dia, extL, extR, false); for (const w of row(bd.cB.n, bd.cB.dia)) bar(uL + 0.03, uR - 0.03, w, zB, bd.cB.dia, extL, extR, true); });
+          ad({ t: 'b', al: e.pb.al, bay: e.pb.bay }, 'aB', k, () => { const S_ = bd.S, lay = (ad, nC, z, dn) => (nC > 2 || ad.capas2 ? z + dn * (dm(ad.dia) + 0.025) : z);
             if (S_.TL && S_.TL.add && S_.TL.add.n) for (const w of mid(S_.TL.add.n, S_.TL.add.dia)) bar(uL + 0.02, ln / 3, w, lay(S_.TL.add, bd.cT.n, zT, -1), S_.TL.add.dia, extL, false, false);
             if (S_.TR && S_.TR.add && S_.TR.add.n) for (const w of mid(S_.TR.add.n, S_.TR.add.dia)) bar(ln - ln / 3, uR - 0.02, w, lay(S_.TR.add, bd.cT.n, zT, -1), S_.TR.add.dia, false, extR, false);
             const bc = S_.BC && S_.BC.add && S_.BC.add.n ? S_.BC.add : null; if (bc) for (const w of mid(bc.n, bc.dia)) bar(ln / 6, ln - ln / 6, w, lay(bc, bd.cB.n, zB, 1), bc.dia, false, false, true);
             for (const [q, u1, u2] of [['BL', uL + 0.05, ln / 4], ['BR', ln - ln / 4, uR - 0.05]]) { const ad = S_[q] && S_[q].add; if (ad && ad.n && ad.As > (bc ? bc.As : 0)) for (const w of mid(ad.n, ad.dia)) bar(u1, u2, w, lay(ad, bd.cB.n, zB, 1) + (bc ? dm(ad.dia) + 0.025 : 0), ad.dia, false, false, true); } });
           const lnc = ln * 100, sC = Math.max(5, bd.sConf || 15), sRt = Math.max(sC, bd.sRest || 20), xs = []; { let x = 5; xs.push(x); for (let i = 0; i < (bd.nConf || 0) && x + sC < lnc / 2; i++) { x += sC; xs.push(x); } while (x + sRt < lnc / 2) { x += sRt; xs.push(x); } }
-          add('aE', k, () => xs.forEach((x, i) => { for (const u of [x / 100, ln - x / 100]) G.hoop(W(u, 0, z1 - h / 2), [-sn, cs, 0], [0, 0, 1], b / 2 - 0.04 - re, h / 2 - 0.04 - re, re, me(), 2 + (i % 2)); }));
+          ad({ t: 'b', al: e.pb.al, bay: e.pb.bay }, 'aE', k, () => xs.forEach((x, i) => { for (const u of [x / 100, ln - x / 100]) G.hoop(W(u, 0, z1 - h / 2), [-sn, cs, 0], [0, 0, 1], b / 2 - 0.04 - re, h / 2 - 0.04 - re, re, me(), 2 + (i % 2)); }));
         }
       }
       if (k === 0 && hasF) {
         const mesh = (cx, cy, c, sn, Lu, Lw, fu, fw) => { const cv = 0.075, W = (u, w, z) => [cx + u * c - w * sn, cy + u * sn + w * c, z], du = dm(fu.dia), dw = dm(fw.dia), zu = zf + cv + du / 2, zw = zu + du / 2 + dw / 2, cnt = (f, L) => Math.max(2, f.n || Math.round((L - 2 * cv) / Math.max(0.05, (f.s || 15) / 100)) + 1), nu = cnt(fu, Lw), nw = cnt(fw, Lu);
           for (let i = 0; i < nu; i++) { const w = -Lw / 2 + cv + (Lw - 2 * cv) * i / (nu - 1); G.tube(W(-Lu / 2 + cv, w, zu), W(Lu / 2 - cv, w, zu), du / 2, bm(fu.dia)); }
           for (let j = 0; j < nw; j++) { const u = -Lu / 2 + cv + (Lu - 2 * cv) * j / (nw - 1); G.tube(W(u, -Lw / 2 + cv, zw), W(u, Lw / 2 - cv, zw), dw / 2, bm(fw.dia)); } };
-        for (const f of F) if (nOK(f.a) && f.fxx && f.fyy && f.fxx.dia && f.fyy.dia) add('aZ', -9, () => mesh(f.v.x, f.v.y, 1, 0, f.Bx, f.By, f.fxx, f.fyy));
-        for (const w of WF) if (nOK(w.a) && w.lon && w.tra && w.lon.dia && w.tra.dia) add('aZ', -9, () => mesh(w.v.x, w.v.y, w.v.s1[0], w.v.s1[1], w.Lz, w.Bz, w.lon, w.tra));
-        if (TB) for (const q of TB.list) if (nOK(q.i) && nOK(q.j) && q.bars && q.bars.dia) add('aC', -9, () => { const p = nd[q.i], e = nd[q.j], cs = (e.x - p.x) / q.L, sn = (e.y - p.y) / q.L, hzM = Math.max(0, ...F.map(f => f.hz), ...WF.map(w => w.hz)), zt = Math.min(zp - 0.12, zf + hzM + q.h / 100), b = q.bb / 100, h = q.h / 100, d = q.bars.dia, db = dm(d), cv = 0.05 + 2 * re + db / 2, nl = Math.max(2, q.bars.nl || Math.ceil((q.bars.n || 4) / 2)), W = (u, w, z) => [p.x + cs * u - sn * w, p.y + sn * u + cs * w, z];
+        for (const f of F) if (nOK(f.a) && f.fxx && f.fyy && f.fxx.dia && f.fyy.dia) ad({ t: 'zap', a: f.a }, 'aZ', -9, () => mesh(f.v.x, f.v.y, 1, 0, f.Bx, f.By, f.fxx, f.fyy));
+        for (const w of WF) if (nOK(w.a) && w.lon && w.tra && w.lon.dia && w.tra.dia) ad({ t: 'zapw', a: w.a }, 'aZ', -9, () => mesh(w.v.x, w.v.y, w.v.s1[0], w.v.s1[1], w.Lz, w.Bz, w.lon, w.tra));
+        if (TB) for (const q of TB.list) if (nOK(q.i) && nOK(q.j) && q.bars && q.bars.dia) ad({ t: 'vc', i: q.i, j: q.j }, 'aC', -9, () => { const p = nd[q.i], e = nd[q.j], cs = (e.x - p.x) / q.L, sn = (e.y - p.y) / q.L, hzM = Math.max(0, ...F.map(f => f.hz), ...WF.map(w => w.hz)), zt = Math.min(zp - 0.12, zf + hzM + q.h / 100), b = q.bb / 100, h = q.h / 100, d = q.bars.dia, db = dm(d), cv = 0.05 + 2 * re + db / 2, nl = Math.max(2, q.bars.nl || Math.ceil((q.bars.n || 4) / 2)), W = (u, w, z) => [p.x + cs * u - sn * w, p.y + sn * u + cs * w, z];
           for (const z of [zt - cv, zt - h + cv]) for (let i = 0; i < nl; i++) G.tube(W(0.05, -b / 2 + cv + (b - 2 * cv) * i / (nl - 1), z), W(q.L - 0.05, -b / 2 + cv + (b - 2 * cv) * i / (nl - 1), z), db / 2, bm(d));
           const m = /@\s*([\d.]+)/.exec(q.est || ''), sp = clamp(m ? +m[1] : 0.25, 0.08, 0.5); let i = 0; for (let u = 0.35; u < q.L - 0.3; u += sp, i++) G.hoop(W(u, 0, zt - h / 2), [-sn, cs, 0], [0, 0, 1], b / 2 - 0.05 - re, h / 2 - 0.05 - re, re, me(), 2 + (i % 2)); });
       }
     }
     /* tanque elevado (opcional, solo se dibuja): torre metálica, plataforma y tanque de 1 100 litros */
-    if (A.tanque && !R.roof) add('tanque', n, () => {
+    if (A.tanque && !R.roof) ad({ t: 'tanque' }, 'tanque', n, () => {
       const top = nd.filter(p => p.top === n), xs = top.map(p => p.x), ys = top.map(p => p.y), c = R.stairC && R.stairC.top >= n - 1 ? [(R.stairC.xa + R.stairC.xb) / 2, (R.stairC.ya + R.stairC.yb) / 2] : [Math.max(...xs) - 1.5, Math.max(...ys) - 1.5], z = zs[n], h = 2.3, a = 0.62;
       for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) G.box(c[0] + sx * a, c[1] + sy * a, 0.035, 0.035, 1, 0, z, z + h, MT.negro);
       for (const zb of [z + 0.85, z + h - 0.12]) for (const [dx, dy, hx, hy] of [[0, -a, a, 0.025], [0, a, a, 0.025], [-a, 0, 0.025, a], [a, 0, 0.025, a]]) G.box(c[0] + dx, c[1] + dy, hx, hy, 1, 0, zb, zb + 0.05, MT.negro);
@@ -8303,7 +8314,7 @@ void main(){
 }`;
   const VSE = 'attribute vec3 aP;uniform mat4 uMV;varying vec3 vP;void main(){vP=aP;gl_Position=uMV*vec4(aP,1.0);}';
   const FSE = 'precision highp float;varying vec3 vP;uniform vec4 uC1;uniform vec4 uC2;uniform vec4 uCol;void main(){if(dot(vP,uC1.xyz)>uC1.w||dot(vP,uC2.xyz)>uC2.w)discard;gl_FragColor=uCol;}';
-  let wrap = null, cv = null, ov = null, gl = null, pg = null, pe = null, B = {}, SC = null, src = {}, key = '', raf = 0, lost = false, sup = null, CAM = null, labSel = null, labT = 0, labP = 0, ro = null, OVR = null, REC = null;
+  let wrap = null, cv = null, ov = null, gl = null, pg = null, pe = null, B = {}, SC = null, src = {}, key = '', raf = 0, lost = false, sup = null, CAM = null, labSel = null, labT = 0, labP = 0, ro = null, OVR = null, REC = null, SEL = null, tip = null;
   function prog(vs, fs) { const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) || 'shader'); return o; }, p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link'); return p; }
   function setup() {
     gl.getExtension('OES_standard_derivatives'); pg = prog(VS, FS); pe = prog(VSE, FSE);
@@ -8340,7 +8351,7 @@ void main(){
     if (SC.st === 'cim') c1 = [0, 0, 1, SC.zcim];
     if (SC.st === 'corte') { const ax = SC.cax === 'X' ? 0 : 1, lo = b[ax], hi = b[ax + 3], pos = lo + clamp(S.cut, 0.02, 0.98) * (hi - lo), sg = f[ax] >= 0 ? -1 : 1; c1 = ax ? [0, sg, 0, sg * (f[ax] >= 0 ? pos : hi + lo - pos)] : [sg, 0, 0, sg * (f[ax] >= 0 ? pos : hi + lo - pos)]; }
     const proj = p => [lw / 2 + ((p[0] * r[0] + p[1] * r[1]) * s + tx) / d, lh / 2 - ((p[0] * u[0] + p[1] * u[1] + p[2] * u[2]) * s + ty) / d];
-    return CAM = { m, L, c1, c2, r, u, f, s, d, proj, lw, lh, y0: padT / d, y1: lh - padB / d, clip: SC.st === 'cim' || SC.st === 'corte' };
+    return CAM = { m, L, c1, c2, r, u, f, s, d, tx, ty, proj, lw, lh, y0: padT / d, y1: lh - padB / d, clip: SC.st === 'cim' || SC.st === 'corte' };
   }
   function draw() {
     raf = 0; if (!gl || lost || !SC || (!wrap.isConnected && !REC)) return; resize(); const C = camera(), dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme:dark)').matches);
@@ -8354,6 +8365,11 @@ void main(){
     gl.useProgram(pe); gl.uniformMatrix4fv(pe.u.uMV, false, C.m); gl.uniform4fv(pe.u.uC1, C.c1); gl.uniform4fv(pe.u.uC2, C.c2); gl.uniform4fv(pe.u.uCol, SC.st === 'acero' ? (dark ? [0.75, 0.80, 0.86, 0.45] : [0.20, 0.25, 0.32, 0.42]) : dark ? [0.05, 0.07, 0.10, 0.85] : [0.10, 0.13, 0.17, 0.78]); at(pe.a.P, B.E, 3); gl.drawArrays(gl.LINES, 0, SC.E.length / 3);
     if (SC.GP.length) { gl.useProgram(pg); gl.uniform1f(pg.u.uA, 0.17); gl.uniform1f(pg.u.uCut, 0); gl.disable(gl.CULL_FACE); gl.depthMask(false); at(pg.a.P, B.GP, 3); at(pg.a.N, B.GN, 3); at(pg.a.M, B.GM, 1); gl.drawArrays(gl.TRIANGLES, 0, SC.GP.length / 3); gl.depthMask(true); gl.disableVertexAttribArray(pg.a.N); gl.disableVertexAttribArray(pg.a.M); }
     if (SC.TP.length) { gl.useProgram(pg); gl.uniform1f(pg.u.uA, 0.62); gl.disable(gl.CULL_FACE); gl.depthMask(false); at(pg.a.P, B.TP, 3); at(pg.a.N, B.TN, 3); at(pg.a.M, B.TM, 1); gl.drawArrays(gl.TRIANGLES, 0, SC.TP.length / 3); gl.depthMask(true); gl.disableVertexAttribArray(pg.a.N); gl.disableVertexAttribArray(pg.a.M); }
+    if (SEL && SEL.rg && !REC) {   /* v8.1 · el elemento elegido, teñido de ámbar sobre su propia superficie */
+      gl.useProgram(pe); gl.uniformMatrix4fv(pe.u.uMV, false, C.m); gl.uniform4fv(pe.u.uC1, C.c1); gl.uniform4fv(pe.u.uC2, C.c2); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -3); gl.depthMask(false); if (C.clip) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
+      [[B.P, 0.50], [B.TP, 0.40], [B.GP, 0.22]].forEach(([buf, al], i) => { const l = SEL.rg[i]; if (!l.length) return; gl.uniform4fv(pe.u.uCol, [1.0, 0.58, 0.04, al]); at(pe.a.P, buf, 3); for (const [a, n] of l) gl.drawArrays(gl.TRIANGLES, a, n); });
+      gl.depthMask(true); gl.disable(gl.POLYGON_OFFSET_FILL);
+    }
     gl.disable(gl.BLEND);
     labels();
     if (S.spin) { S.az = (S.az + 0.35) % 360; req(); }
@@ -8376,32 +8392,62 @@ void main(){
     }
     return out;
   }
-  function layout() {
-    const W = CAM.lw, H = CAM.lh, T0 = OVR ? CAM.y0 + 8 : 16, T1 = OVR ? CAM.y1 - 8 : H - 16, L = (labSel || []).map(l => { const sp = CAM.proj(l.p); return { t: l.t, x: sp[0], y: sp[1], w: l.t.length * 6.9 + 18 }; }).filter(l => l.x > 4 && l.x < W - 4 && l.y > 4 && l.y < H - 4);
+  function layout(conSel) {
+    const W = CAM.lw, H = CAM.lh, T0 = OVR ? CAM.y0 + 8 : 16, T1 = OVR ? CAM.y1 - 8 : H - 16, L = (S.lab ? labSel || [] : []).concat(conSel && SEL && SEL.p ? [{ t: SEL.name, p: SEL.p, sel: 1 }] : []).map(l => { const sp = CAM.proj(l.p); return { t: l.t, x: sp[0], y: sp[1], w: l.t.length * 6.9 + 18, sel: l.sel }; }).filter(l => l.x > 4 && l.x < W - 4 && l.y > 4 && l.y < H - 4);
     for (const side of [0, 1]) { const g = L.filter(l => (l.x > W / 2 ? 1 : 0) === side).sort((a, b) => a.y - b.y); let y = T0; for (const l of g) { l.ly = Math.max(y, Math.min(T1, l.y - 26)); y = l.ly + 30; l.lx = side ? W - 8 - l.w : 8; l.side = side; } const over = g.length ? g[g.length - 1].ly - T1 : 0; if (over > 0) for (const l of g) l.ly = Math.max(T0, l.ly - over); }
     return L;
   }
   function labels() {
-    if (!S.lab || !SC) { ov.innerHTML = ''; labSel = REC ? [] : labSel; return; }
-    const now = Date.now(); if (!labSel || (labT && now - labT > 260) || ((S.spin || REC) && now - labP > (REC ? 650 : 900))) { labSel = pick(); labT = 0; labP = now; }
+    if ((!S.lab && !(SEL && SEL.p)) || !SC) { ov.innerHTML = ''; labSel = REC ? [] : labSel; return; }
+    const now = Date.now(); if (S.lab) if (!labSel || (labT && now - labT > 260) || ((S.spin || REC) && now - labP > (REC ? 650 : 900))) { labSel = pick(); labT = 0; labP = now; }
     if (REC) { ov.innerHTML = ''; return; }
-    ov.innerHTML = layout().map(l => { const ex = l.side ? l.lx : l.lx + l.w, mx = l.side ? ex - 12 : ex + 12; return `<path d="M${ex.toFixed(1)} ${l.ly.toFixed(1)}H${mx.toFixed(1)}L${l.x.toFixed(1)} ${l.y.toFixed(1)}" class="m3ln"/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="4.2" class="m3dt"/><rect x="${l.lx.toFixed(1)}" y="${(l.ly - 12).toFixed(1)}" width="${l.w.toFixed(1)}" height="24" rx="5" class="m3bx"/><text x="${(l.lx + l.w / 2).toFixed(1)}" y="${(l.ly + 4.2).toFixed(1)}" text-anchor="middle" class="m3tx">${esc(l.t)}</text>`; }).join('');
+    ov.innerHTML = layout(true).map(l => { const ex = l.side ? l.lx : l.lx + l.w, mx = l.side ? ex - 12 : ex + 12; return `<path d="M${ex.toFixed(1)} ${l.ly.toFixed(1)}H${mx.toFixed(1)}L${l.x.toFixed(1)} ${l.y.toFixed(1)}" class="m3ln${l.sel ? ' s' : ''}"/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="4.2" class="m3dt${l.sel ? ' s' : ''}"/><rect x="${l.lx.toFixed(1)}" y="${(l.ly - 12).toFixed(1)}" width="${l.w.toFixed(1)}" height="24" rx="5" class="m3bx${l.sel ? ' s' : ''}"/><text x="${(l.lx + l.w / 2).toFixed(1)}" y="${(l.ly + 4.2).toFixed(1)}" text-anchor="middle" class="m3tx">${esc(l.t)}</text>`; }).join('');
   }
   const moved = () => { labT = Date.now(); clearTimeout(moved.t); moved.t = setTimeout(() => { if (!S.spin) req(); }, 300); };
 
+  /* ---------- v8.1 · tocar un elemento del modelo ----------
+     La cámara es ortográfica: el punto de la pantalla da una recta paralela a la vista. Se prueban primero las cajas de las piezas y luego
+     sus triángulos; gana el cruce más cercano que no esté del lado descartado por un plano de corte. Devuelve la pieza y el punto. */
+  function hit(sx, sy) {
+    if (!SC || !CAM || REC) return null;
+    const C = CAM, r = C.r, u = C.u, f = C.f, a = ((sx - C.lw / 2) * C.d - C.tx) / C.s, b = ((C.lh / 2 - sy) * C.d - C.ty) / C.s, o = [a * r[0] + b * u[0], a * r[1] + b * u[1], b * u[2]];
+    const cut = (x, y, z) => x * C.c1[0] + y * C.c1[1] + z * C.c1[2] > C.c1[3] || x * C.c2[0] + y * C.c2[1] + z * C.c2[2] > C.c2[3], cand = [];
+    for (const it of SC.items) { if (!it.ref) continue; const bb = it.bb; let t0 = -1e9, t1 = 1e9, ok = true;
+      for (let i = 0; i < 3 && ok; i++) { if (Math.abs(f[i]) < 1e-9) { if (o[i] < bb[i] - 1e-6 || o[i] > bb[i + 3] + 1e-6) ok = false; } else { let x = (bb[i] - o[i]) / f[i], y = (bb[i + 3] - o[i]) / f[i]; if (x > y) { const z = x; x = y; y = z; } if (x > t0) t0 = x; if (y < t1) t1 = y; if (t0 > t1 + 1e-6) ok = false; } }
+      if (ok) cand.push([t0, it]); }
+    cand.sort((p, q) => p[0] - q[0]); let best = null;
+    const scan = (A, v0, v1, it) => { for (let v = v0; v < v1; v += 3) { const i = v * 3, ax = A[i], ay = A[i + 1], az = A[i + 2], e1x = A[i + 3] - ax, e1y = A[i + 4] - ay, e1z = A[i + 5] - az, e2x = A[i + 6] - ax, e2y = A[i + 7] - ay, e2z = A[i + 8] - az;
+        const px = f[1] * e2z - f[2] * e2y, py = f[2] * e2x - f[0] * e2z, pz = f[0] * e2y - f[1] * e2x, det = e1x * px + e1y * py + e1z * pz; if (det > -1e-12 && det < 1e-12) continue;
+        const inv = 1 / det, wx = o[0] - ax, wy = o[1] - ay, wz = o[2] - az, uu = (wx * px + wy * py + wz * pz) * inv; if (uu < -1e-6 || uu > 1 + 1e-6) continue;
+        const qx = wy * e1z - wz * e1y, qy = wz * e1x - wx * e1z, qz = wx * e1y - wy * e1x, vv = (f[0] * qx + f[1] * qy + f[2] * qz) * inv; if (vv < -1e-6 || uu + vv > 1 + 1e-6) continue;
+        const t = (e2x * qx + e2y * qy + e2z * qz) * inv; if (best && t >= best.t) continue; const x = o[0] + f[0] * t, y = o[1] + f[1] * t, z = o[2] + f[2] * t; if (cut(x, y, z)) continue; best = { t, p: [x, y, z], it }; } };
+    for (const [t0, it] of cand) { if (best && t0 > best.t) break; const q = it.r; scan(SC.P, q[0], q[3], it); scan(SC.TP, q[1], q[4], it); scan(SC.GP, q[2], q[5], it); }
+    return best;
+  }
+  /* un mismo elemento son varias piezas (la columna en cada piso, su acero): se resaltan todas las que comparten clave */
+  const rkey = r => (r ? [r.t, r.a, r.al, r.bay, r.i, r.j, /^(v|b|zap|zapw|vc)$/.test(r.t) ? '' : r.k, r.x, r.y].map(v => (v === undefined ? '' : v)).join(':') : '');
+  function ranges() { if (!SEL || !SC) return; const rg = [[], [], []], bb = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const it of SC.items) { if (!it.ref || rkey(it.ref) !== SEL.key) continue; for (let i = 0; i < 3; i++) { const a = it.r[i], n = it.r[i + 3] - a; if (n <= 0) continue; const l = rg[i], q = l[l.length - 1]; if (q && q[0] + q[1] === a) q[1] += n; else l.push([a, n]); } for (let i = 0; i < 3; i++) { bb[i] = Math.min(bb[i], it.bb[i]); bb[i + 3] = Math.max(bb[i + 3], it.bb[i + 3]); } } SEL.rg = rg; SEL.n = rg[0].length + rg[1].length + rg[2].length; SEL.c = SEL.n ? [(bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2, (bb[2] + bb[5]) / 2] : null; }
+  function select(ref, p) { if (!ref) { if (SEL) { SEL = null; req(); } return; } SEL = { ref, key: rkey(ref), p: p || null, name: typeof F3 !== 'undefined' ? F3.name(ref) : '' }; ranges(); req(); }
+  function tap(sx, sy) { const h = hit(sx, sy); if (!h) { select(null); return null; } select(h.it.ref, h.p); if (typeof F3 !== 'undefined') F3.open(h.it.ref); return h.it.ref; }
+  function hover(sx, sy) { const h = sx === undefined ? null : hit(sx, sy); cv.classList.toggle('pk', !!h); if (!tip) { tip = document.createElement('div'); tip.className = 'm3tip'; tip.hidden = true; wrap.appendChild(tip); }
+    if (!h || typeof F3 === 'undefined') { tip.hidden = true; return; } tip.textContent = F3.name(h.it.ref) + ' · clic para ver'; tip.hidden = false; const w = tip.offsetWidth || 160; tip.style.left = Math.max(4, Math.min(CAM.lw - w - 4, sx + 14)) + 'px'; tip.style.top = Math.max(4, sy - 30) + 'px'; }
+
   /* ---------- giro, desplazamiento y acercamiento con el dedo o el ratón ---------- */
   function bindPointer() {
-    const pts = new Map(); let g = null;
+    const pts = new Map(); let g = null, tp = null, hv = 0; const loc = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const snap = () => { const a = [...pts.values()]; g = { az: S.az, el: S.el, px: S.px, py: S.py, zoom: S.zoom, a: a.map(p => p.slice()), pan: false }; };
-    cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (x) { } pts.set(e.pointerId, [e.clientX, e.clientY]); snap(); g.pan = e.button === 2 || e.button === 1 || e.shiftKey; if (S.spin) { S.spin = false; document.querySelectorAll('[data-act="m3o"][data-v="spin"]').forEach(b => b.classList.remove('on')); } cv.classList.add('drag'); });
+    cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (x) { } pts.set(e.pointerId, [e.clientX, e.clientY]); snap(); g.pan = e.button === 2 || e.button === 1 || e.shiftKey; tp = pts.size === 1 && e.button === 0 && !e.shiftKey ? { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId } : null; hover(); if (S.spin) { S.spin = false; document.querySelectorAll('[data-act="m3o"][data-v="spin"]').forEach(b => b.classList.remove('on')); } cv.classList.add('drag'); });
     cv.addEventListener('pointermove', e => {
-      if (!pts.has(e.pointerId) || !g) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const a = [...pts.values()];
+      if (!pts.size && e.pointerType === 'mouse') { if (!hv) hv = requestAnimationFrame(() => { hv = 0; if (!pts.size) hover(...loc(e)); }); return; }
+      if (!pts.has(e.pointerId) || !g) return; if (tp && Math.hypot(e.clientX - tp.x, e.clientY - tp.y) < 6) return; tp = null; pts.set(e.pointerId, [e.clientX, e.clientY]); const a = [...pts.values()];
       if (a.length === 1) { const dx = a[0][0] - g.a[0][0], dy = a[0][1] - g.a[0][1]; if (g.pan) { S.px = g.px + dx; S.py = g.py - dy; } else { S.az = g.az - dx * 0.45; if (e.pointerType !== 'touch' || S.full) S.el = clamp(g.el + dy * 0.35, 3, 89); } }
       else if (a.length >= 2 && g.a.length >= 2) { const d0 = Math.hypot(g.a[0][0] - g.a[1][0], g.a[0][1] - g.a[1][1]) || 1, d1 = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); S.zoom = clamp(g.zoom * d1 / d0, 0.5, 14); S.px = g.px + (a[0][0] + a[1][0] - g.a[0][0] - g.a[1][0]) / 2; S.py = g.py - (a[0][1] + a[1][1] - g.a[0][1] - g.a[1][1]) / 2; }
       moved(); req();
     });
     const end = e => { pts.delete(e.pointerId); if (pts.size) snap(); else { g = null; cv.classList.remove('drag'); } };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    /* el toque se resuelve en «click», no al soltar: en el celular el navegador manda después un clic al mismo punto, y si la ficha ya estuviera abierta lo recibiría uno de sus botones */
+    let tk = null; cv.addEventListener('pointerup', e => { const t = tp; tp = null; end(e); tk = t && t.id === e.pointerId && !pts.size && Date.now() - t.t < 700 && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 6 ? { p: loc(e), t: Date.now() } : null; }); cv.addEventListener('pointercancel', e => { tp = null; tk = null; end(e); });
+    cv.addEventListener('click', () => { const k = tk; tk = null; if (k && Date.now() - k.t < 500) tap(k.p[0], k.p[1]); }); cv.addEventListener('pointerleave', () => { if (!pts.size) hover(); });
     cv.addEventListener('contextmenu', e => e.preventDefault());
     cv.addEventListener('wheel', e => { if (!S.full && !e.ctrlKey) return; e.preventDefault(); S.zoom = clamp(S.zoom * Math.exp(-e.deltaY * 0.0016), 0.5, 14); moved(); req(); }, { passive: false });
     cv.addEventListener('dblclick', () => { view0(); req(); });
@@ -8414,7 +8460,7 @@ void main(){
     const slot = typeof document !== 'undefined' && document.querySelector('[data-m3slot]'); if (!slot || !ST.R || !init()) return;
     if (wrap.parentNode !== slot) slot.appendChild(wrap);
     const R = ST.R, Dg = ST.Dg, k = [S.st, S.k, S.techo ? 1 : 0, S.piso ? 1 : 0, S.conc === false ? 0 : 1, S.eje, S.cax, (R.P.arq || {}).tanque ? 1 : 0].join('|');
-    if (src.R !== R || src.Dg !== Dg || key !== k) { try { SC = scene(R, Dg); } catch (e) { if (typeof console !== 'undefined') console.error(e); SC = null; slot.insertAdjacentHTML('beforeend', '<p class="err m3e">No se pudo armar el modelo 3D de este proyecto.</p>'); return; } upload(); src = { R, Dg }; key = k; labSel = null; }
+    if (src.R !== R || src.Dg !== Dg || key !== k) { try { SC = scene(R, Dg); } catch (e) { if (typeof console !== 'undefined') console.error(e); SC = null; slot.insertAdjacentHTML('beforeend', '<p class="err m3e">No se pudo armar el modelo 3D de este proyecto.</p>'); return; } upload(); src = { R, Dg }; key = k; labSel = null; if (SEL) { ranges(); if (!SEL.n) SEL = null; else { SEL.p = SEL.c; SEL.name = typeof F3 !== 'undefined' ? F3.name(SEL.ref) : SEL.name; } } }
     const lg = document.querySelector('[data-m3lg]'); if (lg && SC) lg.innerHTML = (SC.used || []).map(d => `<span><i style="background:${DIA[d][1]}"></i>ø ${esc(d)}</span>`).join('') || '<span>Este piso no tiene acero diseñado.</span>';
     resize(); draw();
   }
@@ -8442,7 +8488,7 @@ void main(){
       + `<div class="v3c" role="group" aria-label="Controles de la vista 3D">${b('m3v', 'l', '⟲', undefined, ' aria-label="Girar a la izquierda"')}${b('m3v', 'r', '⟳', undefined, ' aria-label="Girar a la derecha"')}${b('m3v', 'u', '▲', undefined, ' aria-label="Subir la vista"')}${b('m3v', 'd', '▼', undefined, ' aria-label="Bajar la vista"')}${b('m3v', 'in', '+', undefined, ' aria-label="Acercar"')}${b('m3v', 'out', '−', undefined, ' aria-label="Alejar"')}${b('m3v', 'iso', '3D')}${b('m3v', 'top', 'Planta')}${b('m3v', 'front', 'Frente')}${b('m3v', 'side', 'Lateral')}${b('m3o', 'lab', 'Etiquetas', !!S.lab)}${R.roof ? '' : b('m3o', 'tanque', 'Tanque elevado', !!(R.P.arq || {}).tanque)}${b('m3o', 'spin', 'Girar solo', !!S.spin)}${S.full ? '' : b('m3o', 'full', '⤢ Ampliar')}</div>`
       + `<div class="m3dl" role="group" aria-label="Descargas del modelo 3D"><span>Descargar</span>${b('m3png', '', 'Imagen')}${b('m3vid', 'giro', 'Video del giro')}${b('m3vid', 'obra', 'Video de la obra')}<label class="v3s"><span>Formato</span><select data-m3i="vf" aria-label="Formato del video">${Object.keys(VF).map(k => `<option value="${k}"${S.vf === k ? ' selected' : ''}>${VF[k][5]}</option>`).join('')}</select></label></div>`
       + `<div class="m3fx"><div class="m3k"><strong>${esc(fx[0][0])}</strong><span>${esc(fx[0][1])}</span></div><div class="m3k b"><strong>${esc(fx[1][0])}</strong><span>${esc(fx[1][1])}</span></div><p>${esc(fx[2])}</p></div>`
-      + `<div class="fc"><figcaption>${cap || ''} Arrastre para girar; con dos dedos (o Ctrl + rueda) acerca y desplaza.${(R.P.arq || {}).tanque ? ' El tanque elevado solo se dibuja: su peso no entra en el cálculo.' : ''}</figcaption></div></figure>`;
+      + `<div class="fc"><figcaption>${cap || ''} Toque un elemento para ver y cambiar sus propiedades. Arrastre para girar; con dos dedos (o Ctrl + rueda) acerca y desplaza.${(R.P.arq || {}).tanque ? ' El tanque elevado solo se dibuja: su peso no entra en el cálculo.' : ''}</figcaption></div></figure>`;
   }
   /* ---------- imagen y video: el lienzo 3D más fondo, etiquetas y rótulos, compuestos en un lienzo 2D ---------- */
   const rrect = (x, X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
@@ -8458,7 +8504,7 @@ void main(){
   }
   const etapa = () => (STG.find(q => q[0] === S.st) || STG[0])[1] + (S.st === 'corte' || S.st === 'acero' ? ' · piso ' + (SC.kc + 1) : '');
   async function png() {
-    if (!gl || !SC || REC) return; draw(); const W = cv.width, H = cv.height, d = CAM.d, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); compose(x, W, H, d, false);
+    if (!gl || !SC || REC) return; const s0 = SEL; SEL = null; draw(); const W = cv.width, H = cv.height, d = CAM.d, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); compose(x, W, H, d, false); SEL = s0; if (s0) req();   /* la imagen sale sin el resalte del elemento elegido */
     const nm = (ST.P.proy && ST.P.proy.nombre) || 'Proyecto'; x.fillStyle = '#0f2241'; x.font = `700 ${15 * d}px "Sora",system-ui,sans-serif`; x.fillText(nm, 14 * d, 24 * d); x.fillStyle = '#5b6672'; x.font = `500 ${11.5 * d}px "IBM Plex Sans",system-ui,sans-serif`; x.fillText(etapa(), 14 * d, 41 * d);
     x.textAlign = 'right'; x.fillText('ZUMA Ingenieros · Estructuras', W - 14 * d, H - 12 * d);
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return toast('No se pudo crear la imagen'); const r = await saveFile(`zuma-3d-${slug(nm)}-${S.st}.png`, blob); if (r === 'ok') toast('Imagen descargada'); else if (r === 'fail') toast('No se pudo descargar la imagen');
@@ -8517,8 +8563,114 @@ void main(){
   }
   /* centra la vista en un punto del proyecto (x, y, z) con el acercamiento dado */
   const look = (x, y, z, zoom) => { if (!SC || !gl) return; S.zoom = clamp(zoom || S.zoom, 0.5, 14); S.px = 0; S.py = 0; S.auto = false; camera(); const q = CAM.proj([x - SC.cx, y - SC.cy, z]); S.px = wrap.clientWidth / 2 - q[0]; S.py = q[1] - wrap.clientHeight / 2; labSel = null; draw(); };
-  return { fig, mount, ok: () => init(), png, video, rec: () => !!REC, req, look, now: () => { if (gl && SC) draw(); }, STG, dbg: () => ({ sup, tris: SC ? SC.nT : 0, items: SC ? SC.items.length : 0, edges: SC ? SC.E.length / 6 : 0, cats: SC ? [...new Set(SC.items.map(i => i.cat))] : [], labels: (labSel || []).map(l => l.t), bb: SC ? SC.bb : null, st: SC ? SC.st : '', w: cv ? cv.width : 0, h: cv ? cv.height : 0, lost }) };
+  /* para las pruebas y para elegir desde fuera: dónde cae en pantalla la primera pieza que cumple la condición */
+  const find = pred => { if (!SC || !CAM) return null; draw(); const W = CAM.lw, H = CAM.lh; let n = 0, first = null; for (let j = 0; j < 44; j++) for (let i = 0; i < 60; i++) { const x = (i + 0.5) * W / 60, y = (j + 0.5) * H / 44, h = hit(x, y); if (h && pred(h.it.ref, h.it)) { n++; if (!first) first = [x, y]; } } return first ? { x: first[0], y: first[1], n } : null; };
+  return { hit, tap, select, find, sel: () => (SEL ? { ref: SEL.ref, key: SEL.key, n: SEL.n, name: SEL.name } : null), fig, mount, ok: () => init(), png, video, rec: () => !!REC, req, look, now: () => { if (gl && SC) draw(); }, STG, dbg: () => ({ sup, tris: SC ? SC.nT : 0, items: SC ? SC.items.length : 0, edges: SC ? SC.E.length / 6 : 0, cats: SC ? [...new Set(SC.items.map(i => i.cat))] : [], labels: (labSel || []).map(l => l.t), bb: SC ? SC.bb : null, st: SC ? SC.st : '', w: cv ? cv.width : 0, h: cv ? cv.height : 0, lost }) };
 })();
+
+/* ===== v8.1 · Ficha de los elementos del modelo 3D =====
+   Al tocar un elemento del modelo de obra se abre su ficha. Columnas, placas y vigas usan la misma ficha de la planta de Estructura
+   (PROP, v7.2): ahí se cambia su tipo y su sección. Los demás (zapatas, vigas de cimentación, losas, muros, vanos, escalera, parapeto,
+   cimiento corrido…) tienen aquí una ficha propia: qué es, sus medidas, cómo quedó en el diseño, el dato del proyecto que lo gobierna
+   (editable ahí mismo cuando es un número) y el acceso a su diseño completo. La referencia de cada pieza la pone M3.scene (ref). */
+const F3 = (() => {
+  const piso = k => (k < 0 ? `sótano ${-k}` : `piso ${k + 1}`), n2 = v => nf(v, 2), okT = ok => `<b class="${ok ? 'good' : 'bad'}">${ok ? 'cumple' : 'no cumple'}</b>`;
+  const ctx = () => ({ R: ST.R, P: ST.P, Dg: ST.Dg });
+  const vert = (R, a) => R.vert.find(q => q.a === a), foot = (Dg, a) => (Dg && Dg.foots || []).find(f => f.a === a) || null, wfoot = (Dg, a) => (Dg && Dg.wfoots || []).find(f => f.a === a) || null;
+  const tie = (Dg, r) => (Dg && Dg.ties ? Dg.ties.list.find(q => (q.i === r.i && q.j === r.j) || (q.i === r.j && q.j === r.i)) : null) || null;
+  const bay = (R, r) => arqBays(R, r.k).find(w => (w.e.i === r.i && w.e.j === r.j)) || null, tab = (R, r) => arqTabs(R, r.k).find(t => Math.abs(t.x0 - r.x) < 1e-6 && Math.abs(t.y0 - r.y) < 1e-6) || null;
+  const vkind = w => (w.blind ? 'ciego' : w.roll ? 'enr' : w.door ? 'puerta' : 'vent');
+  const note = t => `<p class="f3n">${t}</p>`, go = (v, t) => `<div class="f3b"><button type="button" class="btn sm" data-act="f3go" data-v="${v}">${esc(t)}</button></div>`;
+  /* nombre corto: para el aviso al pasar el ratón y la etiqueta del elemento elegido */
+  function name(ref) {
+    try {
+      const { R, P, Dg } = ctx(); if (!R || !ref) return 'Elemento';
+      switch (ref.t) {
+        case 'v': { const v = vert(R, ref.a); return v ? `${v.kind === 'W' ? (v.mat === 'alb' ? 'Muro' : 'Placa') : 'Columna'} ${v.name}` : 'Columna'; }
+        case 'b': { const fr = R.frames[ref.al], gb = fr && R.geo.beams.find(b => b.al === ref.al && b.bay === ref.bay); return gb ? `Viga ${secNom(P)[R.vkey(gb)]} · eje ${fr.name}` : 'Viga'; }
+        case 'zap': { const f = foot(Dg, ref.a); return f ? `Zapata ${f.id}` : 'Zapata'; }
+        case 'zapw': { const f = wfoot(Dg, ref.a); return f ? `Zapata ${f.id}` : 'Zapata de placa'; }
+        case 'vc': { const q = tie(Dg, ref); return q ? `Viga de cimentación ${q.id}` : 'Viga de cimentación'; }
+        case 'platea': return 'Platea de cimentación';
+        case 'losa': return ref.k < 0 ? `Losa del ${piso(ref.k)}` : `Losa del techo del ${piso(ref.k)}`;
+        case 'muro': return `Muro de ladrillo · ${piso(ref.k)}`;
+        case 'tab': return `Tabique · ${piso(ref.k)}`;
+        case 'vano': { const w = bay(R, ref), t = w ? vkind(w) : 'vent'; return `${t === 'enr' ? 'Puerta enrollable' : t === 'puerta' ? 'Puerta' : 'Ventana'} · ${piso(ref.k)}`; }
+        case 'malb': return `Muro portante de albañilería · ${piso(ref.k)}`;
+        case 'sc': return 'Sobrecimiento'; case 'cc': return 'Cimiento corrido'; case 'fp': return 'Falso piso';
+        case 'esc': return `Escalera · ${piso(ref.k)}`; case 'par': return 'Parapeto de azotea'; case 'sot': return 'Muro de sótano';
+        case 'tanque': return 'Tanque elevado'; case 'techo': return 'Cobertura inclinada';
+      }
+    } catch (e) { }
+    return 'Elemento';
+  }
+  /* cada ficha: título, datos que se pueden cambiar (no se redibujan al escribir) e información que se recalcula */
+  const FICHA = {
+    zap(r, { R, P, Dg }) { const f = foot(Dg, r.a); if (!f) return null; const pd = Math.max(f.pun.Vu / f.pun.phiVn, f.cx.Vu / f.cx.phiVn, f.cy.Vu / f.cy.phiVn);
+      return { edit: suelo(), go: ['zapatas', 'Ver el diseño completo de esta zapata'], info: `<h4>Qué es</h4>${propRow([['Tipo', f.edge ? 'zapata excéntrica, junto al lindero' : 'zapata aislada'], ['Columna que recibe', esc(R.nodes[f.a].name)], ['Medidas', `${n2(f.Bx)} × ${n2(f.By)} m · peralte ${n2(f.hz)} m`], ['Fondo', `a −${n2(P.suelo.df)} m`]])}`
+        + `<h4>Cómo quedó en el diseño</h4>${propRow([['Cargas de servicio CM · CV', `${nf(f.PD, 1)} · ${nf(f.PL, 1)} t`], ['Presión por gravedad', `${nf(f.q1, 1)} ≤ ${nf(f.qn, 1)} t/m²`], ['Presión con sismo', `${nf(f.q2, 1)} ≤ ${nf(f.qns, 1)} t/m²`], ['Acero paralelo a X', esc(f.fxx.txt)], ['Acero paralelo a Y', esc(f.fyy.txt)], ['Punzonamiento y corte (D/C)', propDC(pd)], ['Resultado', okT(f.ok !== false)]])}` }; },
+    zapw(r, { R, P, Dg }) { const f = wfoot(Dg, r.a); if (!f) return null; const q = (f.qs || []).reduce((a, b) => (!a || b.q / b.lim > a.q / a.lim ? b : a), null);
+      return { edit: suelo(), go: ['zapatas', 'Ver el diseño completo de esta zapata'], info: `<h4>Qué es</h4>${propRow([['Tipo', f.alb ? 'zapata corrida de muro portante' : 'zapata de placa'], ['Medidas', `${n2(f.Lz)} × ${n2(f.Bz)} m · peralte ${n2(f.hz)} m`], ['Fondo', `a −${n2(P.suelo.df)} m`]])}`
+        + `<h4>Cómo quedó en el diseño</h4>${propRow([q ? ['Presión que manda', `${nf(q.q, 1)} ≤ ${nf(q.lim, 1)} t/m² · ${esc(q.n)}`] : null, ['Acero inferior a lo largo', esc(f.lon.txt)], ['Acero inferior transversal', esc(f.tra.txt)], f.sup && f.sup.txt ? ['Acero superior', esc(f.sup.txt)] : null, ['Resultado', okT(f.ok !== false)]])}` }; },
+    vc(r, { R, Dg }) { const q = tie(Dg, r); if (!q) return null;
+      return { go: ['zapatas', 'Ver el diseño de la cimentación'], info: `<h4>Qué es</h4>${propRow([['Tipo', q.con ? 'viga de conexión: equilibra una zapata excéntrica' : 'viga de amarre entre zapatas'], ['Une', `${esc(R.nodes[q.i].name)} y ${esc(R.nodes[q.j].name)} · ${n2(q.L)} m entre ejes`], ['Sección', `${nf(q.bb, 0)} × ${nf(q.h, 0)} cm`]])}`
+        + `<h4>Cómo quedó en el diseño</h4>${propRow([['Acero arriba y abajo', esc(q.txt || (q.bars && q.bars.txt) || '—')], ['Estribos', esc(q.est || '—')], ['Momento último', `${nf(q.Mu, 1)} t·m`], ['Demanda / capacidad', propDC(q.dc)]])}`
+        + note('Su sección y su acero salen del diseño. Los muros del primer piso que van encima se apoyan en ella, con sobrecimiento.') }; },
+    platea(r, { P, Dg }) { const m = Dg && Dg.mat; if (!m) return null;
+      return { edit: suelo(), go: ['zapatas', 'Ver el diseño de la platea'], info: `<h4>Qué es</h4>${propRow([['Tipo', 'losa de cimentación bajo todo el edificio'], ['Espesor', `${n2(m.h)} m`], ['Fondo', `a −${n2(P.suelo.df)} m`]])}` }; },
+    losa(r, { R, P, Dg }) { const lo = P.sec.losa, sl = Dg && Dg.slab, L = r.k >= 0 ? R.levels[r.k] : null, tipo = lo.tipo === 'alig' ? 'aligerada en una dirección' : lo.tipo === 'mac2' ? 'maciza en dos direcciones' : 'maciza en una dirección', bad = sl && sl.secs ? sl.secs.filter(s => s.ok === false).length : 0;
+      return { edit: `<h4>Espesor</h4><div class="pg">${propNum('sec.losa.h', 'Espesor de la losa', 'cm')}</div><p class="hint">Vale para todos los pisos. El tipo de losa y la dirección de las viguetas se cambian en Estructura.</p>`, go: Dg && Dg.alc && Dg.alc.losa === false ? null : ['losa', 'Ver el diseño de la losa'],
+        info: `<h4>Qué es</h4>${propRow([['Tipo', tipo], ['Espesor', `${nf(lo.h, 0)} cm`], lo.tipo === 'alig' ? ['Viguetas', `cada 40 cm, paralelas a ${(R.ldir || lo.dir) === 'X' ? 'X' : 'Y'}`] : null, L ? ['Área del piso', `${nf(L.A, 1)} m²`] : null, ['Cargas', `acabados ${nf(P.cargas.acab, 0)} · tabiquería ${nf(P.cargas.tab, 0)} · sobrecarga ${nf(P.cargas.cv, 0)} kg/m²`]])}`
+        + (sl && sl.secs ? `<h4>Cómo quedó en el diseño</h4>${propRow([...sl.secs.slice(0, 7).map(s => [esc(s.name), `${esc(s.txt)}${s.ok === false ? ' · <b class="bad">no cumple</b>' : ''}`]), ['Resultado', okT(sl.ok !== false && !bad)]])}` : '') }; },
+    muro(r, { R, P }) { const w = bay(R, r); if (!w) return null; const k = vkind(w);
+      return { edit: `<h4>Su peso en el cálculo</h4><div class="pg">${propNum('cargas.perim', 'Muro sobre vigas perimetrales', 'kg/m')}</div><p class="hint">Es la carga que cada viga de borde recibe del muro que lleva encima, en todos los pisos. Con 0 no se considera.</p>`,
+        info: `<h4>Qué es</h4>${propRow([['Tipo', `muro de ladrillo de soga, 15 cm${w.lind ? ' · medianera, sin vanos' : ''}`], ['Entre', `${esc(w.p.name)} y ${esc(w.q.name)}`], ['Largo libre × alto', `${n2(w.L)} × ${n2(w.hh)} m`], ['Vano', k === 'ciego' ? 'no lleva' : `${k === 'enr' ? 'puerta enrollable' : k === 'puerta' ? 'puerta' : 'ventana'} de ${n2(w.ww)} × ${n2(w.head - (k === 'vent' ? w.sill : 0))} m`]])}`
+        + note('No es portante: no entra al modelo como elemento resistente. El programa lo coloca en el borde del piso; se metra en «Metrado y costo».') }; },
+    vano(r, { R }) { const w = bay(R, r); if (!w) return null; const k = vkind(w);
+      return { info: `<h4>Qué es</h4>${propRow([['Tipo', k === 'enr' ? 'puerta enrollable metálica' : k === 'puerta' ? 'puerta de ingreso' : 'ventana de aluminio y vidrio'], ['Entre', `${esc(w.p.name)} y ${esc(w.q.name)}`], ['Ancho × alto', `${n2(w.ww)} × ${n2(w.head - (k === 'vent' ? w.sill : 0))} m`], k === 'vent' ? ['Alféizar', `${n2(w.sill)} m`] : null, ['Dintel', `a ${n2(w.head)} m del piso`]])}`
+        + note(k === 'enr' ? 'Las puertas enrollables del frente se eligen en Estructura › Arquitectura: puertas enrollables.' : 'El programa coloca los vanos según el frente, los linderos y el largo de cada paño. Se metran en «Metrado y costo».') }; },
+    tab(r, { R, P }) { const t = tab(R, r); if (!t) return null;
+      return { edit: `<h4>Su peso en el cálculo</h4><div class="pg">${propNum('cargas.tab', 'Tabiquería repartida', 'kg/m²')}</div><p class="hint">El peso de todos los tabiques entra como carga repartida en la losa de cada piso.</p>`,
+        info: `<h4>Qué es</h4>${propRow([['Tipo', `tabique de ladrillo de ${nf(t.t * 100, 0)} cm`], ['Largo', `${n2(t.L)} m`], ['Puerta', t.door ? 'de 0.90 × 2.10 m' : 'no lleva'], ['Piso', piso(r.k)]])}`
+        + note('Se dibuja y se metra; no entra al modelo como elemento resistente. Se crea, mueve o borra en Estructura › Arquitectura: tabiques interiores.') }; },
+    malb(r, { R }) { const w = (R.pans || []).find(q => q.k === r.k && q.i === r.i && q.j === r.j); if (!w) return null;
+      return { go: ['alba', 'Ver el diseño de la albañilería'], info: `<h4>Qué es</h4>${propRow([['Tipo', 'muro portante de albañilería confinada'], ['Entre', `${esc(R.nodes[w.i].name)} y ${esc(R.nodes[w.j].name)}`], ['Largo × alto', `${n2(w.Lm)} × ${n2(w.hm)} m`], ['Espesor', `${nf(w.t * 100, 0)} cm`]])}`
+        + note('Entra al análisis sísmico y se verifica con la norma E.070.') }; },
+    sc(r, c) { return FICHA.cc(r, c, true); },
+    cc(r, { R, Dg }, soloSc) { const c = cimCorr(R, Dg); if (!c.on) return null; const w = soloSc && r.i >= 0 ? c.walls[r.i] : null;
+      return { edit: suelo(), go: ['zapatas', 'Ver la cimentación'], info: `<h4>Qué es</h4>${propRow([w ? ['Sobrecimiento de este muro', `${nf(w.t * 100, 0)} cm de ancho × ${n2(w.hs)} m de alto · ${w.tie ? 'sobre la viga de cimentación' : 'sobre el cimiento corrido'}`] : null, c.nc ? ['Cimiento corrido', `${n2(c.b)} × ${n2(c.hc)} m, fondo a −${n2(c.Df)} m · ${nf(c.Lc, 1)} m en total`] : null, c.nc ? ['Presión sobre el suelo', `${n2(c.sig)} ≤ ${n2(c.sadm)} kg/cm² · ${okT(c.ok)}`] : null, c.nv ? ['Muros sobre viga de cimentación', `${nf(c.Lv, 1)} m, solo con sobrecimiento`] : null, ['Material', 'concreto ciclópeo: cimiento 1:10 + 30 % de piedra grande; sobrecimiento 1:8 + 25 % de piedra mediana']])}`
+        + note('Lleva los muros del primer piso que no son portantes. Su ancho sale de la presión admisible del suelo, con un mínimo de 0.40 m.') }; },
+    fp(r, { R, Dg }) { const c = cimCorr(R, Dg);
+      return { info: `<h4>Qué es</h4>${propRow([['Tipo', R.sot ? 'losa de piso del sótano' : 'falso piso de concreto simple, e = 4"'], !R.sot && c.fp > 0 ? ['Área', `${nf(c.fp, 1)} m²`] : null, !R.sot ? ['Mezcla', '1:8 cemento - hormigón'] : null])}`
+        + note(R.sot ? 'Va sobre el terreno, entre los muros del sótano.' : 'Va sobre el terreno compactado, entre los muros del primer piso. No es estructural; se metra en «Metrado y costo».') }; },
+    esc(r, { P, Dg }) { const e = P.esc || {}, s = Dg && Dg.stair;
+      return { edit: `<h4>Medidas</h4><div class="pg">${propNum('esc.ancho', 'Ancho del tramo', 'm')}${propNum('esc.paso', 'Paso', 'cm')}${propNum('esc.cp', 'Contrapaso', 'cm')}${propNum('esc.t', 'Garganta', 'cm')}</div><p class="hint">Valen para la escalera de todos los pisos.</p>`, go: s ? ['escalera', 'Ver el diseño de la escalera'] : null,
+        info: s ? `<h4>Cómo quedó en el diseño</h4>${propRow([['Acero inferior a lo largo', esc(s.pos.txt)], ['Acero superior en los apoyos', esc(s.neg.txt)], ['Acero transversal', esc(s.tmp.txt)], ['Demanda / capacidad a flexión', propDC(s.dcF)], ['Demanda / capacidad a cortante', propDC(s.dcV)], ['Resultado', okT(s.ok !== false)]])}` : note('La escalera se dibuja con dos tramos y descanso a media altura.') }; },
+    par(r, { R, P }) { const p = R.par || {};
+      return { edit: `<h4>Medidas</h4><div class="pg">${propNum('geo.hpar', 'Altura del parapeto', 'm')}</div><p class="hint">Con 0 la azotea queda sin parapeto.</p>`,
+        info: `<h4>Qué es</h4>${propRow([['Tipo', 'parapeto de ladrillo de 15 cm, confinado'], ['Altura', `${n2(p.h || 0)} m`], ['Peso en el cálculo', `${nf(P.cargas.parapeto, 0)} kg/m sobre las vigas de borde de la azotea`]])}`
+        + note('Las columnas y placas del borde suben hasta la altura del parapeto para confinarlo.') }; },
+    sot(r, { R, Dg }) { const s = R.sot, w = Dg && Dg.sotano && Dg.sotano.wall;
+      return { go: Dg && Dg.sotano ? ['sotano', 'Ver el diseño del sótano'] : null, info: `<h4>Qué es</h4>${propRow([['Tipo', 'muro de contención del sótano, de concreto armado'], s ? ['Sótanos', `${s.n} de ${n2(s.h)} m · ${n2(s.H)} m bajo el terreno`] : null, w && w.t ? ['Espesor', `${nf(w.t, 0)} cm`] : null])}` }; },
+    tanque() { return { info: `<h4>Qué es</h4>${propRow([['Tipo', 'tanque elevado de 1 100 litros sobre torre metálica'], ['Altura de la torre', '2.30 m sobre la azotea']])}` + note('Solo se dibuja: su peso no entra en el cálculo. Si lo va a construir, agréguelo en Cargas › Cargas especiales por zona.') + `<div class="f3b"><button type="button" class="btn sm" data-act="f3tanque">Quitar el tanque del modelo</button></div>` }; },
+    techo(r, { R }) { const f = R.roof || {};
+      return { info: `<h4>Qué es</h4>${propRow([['Tipo', f.gable ? 'cobertura inclinada a dos aguas' : 'cobertura inclinada a un agua'], ['Nivel', 'techo del último piso']])}` + note('La inclinación se define en Estructura. Las vigas del último piso siguen la pendiente.') }; }
+  };
+  const suelo = () => `<h4>Suelo de cimentación</h4><div class="pg">${propNum('suelo.df', 'Profundidad de cimentación', 'm')}${propNum('suelo.qadm', 'Presión admisible', 'kg/cm²')}</div><p class="hint">Valen para toda la cimentación: al cambiarlos se rediseñan las zapatas.</p>`;
+  const ficha = ref => { try { const c = ctx(); if (!c.R || !ref || !FICHA[ref.t]) return null; return FICHA[ref.t](ref, c); } catch (e) { if (typeof console !== 'undefined') console.warn('ficha 3D:', e && e.message); return null; } };
+  const info = () => { const s = PROP.sel, f = s && s.kind === 'x' ? ficha(s.ref) : null; return f ? f.info + (f.go ? go(f.go[0], f.go[1]) : '') : '<p class="hint">Este elemento ya no existe con los datos actuales.</p>'; };
+  function view() { const s = PROP.sel, f = s && s.kind === 'x' ? ficha(s.ref) : null; if (!f) return [s ? name(s.ref) : 'Propiedades', '<p class="hint">No hay más datos de este elemento.</p>']; return [name(s.ref), `<div class="prop">${f.edit || ''}<div id="prop-info">${info()}</div></div>`]; }
+  /* del modelo a la ficha: columnas, placas y vigas van a la ficha de siempre */
+  function open(ref) { if (!ref || !ST.R) return; PROP.sel = ref.t === 'v' ? { kind: 'v', a: ref.a } : ref.t === 'b' ? { kind: 'b', al: ref.al, bay: ref.bay } : { kind: 'x', ref }; if (PROP.sel.kind === 'x' && !ficha(ref)) { toast(name(ref)); return; } openDlg('prop'); }
+  return { name, open, view, info, ficha };
+})();
+{ const v0 = DLG.prop; DLG.prop = () => (PROP.sel && PROP.sel.kind === 'x' ? F3.view() : v0()); }
+{ const p0 = propInfo; propInfo = () => (PROP.sel && PROP.sel.kind === 'x' ? F3.info() : p0()); }
+Object.assign(ACT, {
+  /* de la ficha al diseño completo del elemento, con él ya elegido */
+  f3go: d => { const s = PROP.sel, r = s && s.ref, Dg = ST.Dg; if (r && Dg) { if (r.t === 'zap') { const f = (Dg.foots || []).find(q => q.a === r.a); if (f) { ST.sel.fi = f.i; ST.sel.fj = f.j; } } else if (r.t === 'zapw') { const i = (Dg.wfoots || []).findIndex(q => q.a === r.a); if (i >= 0) ST.sel.wf = i; } } ST.sub = d.v; closeDlg(); goTab('diseno'); renderAll(); },
+  f3tanque: () => { if (ST.P.arq) ST.P.arq.tanque = 0; saveProject(); closeDlg(); M3.select(null); renderAll(); }
+});
 
 licInicio(function boot() {
   licSync();

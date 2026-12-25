@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.0
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.1
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,16 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.1
+- Tocar el modelo 3D: al pasar el ratón el modelo dice qué elemento hay debajo, y con un clic o un toque
+  se abre su ficha y el elemento queda resaltado. Arrastrar sigue girando la vista.
+- Columnas, placas y vigas abren la misma ficha de la planta, donde se cambia su tipo y su sección.
+- Fichas nuevas para zapatas, vigas de cimentación, platea, losas, escalera, parapeto, muros, tabiques,
+  ventanas, puertas, cimiento corrido, sobrecimiento, falso piso, muros de sótano y tanque: qué es, sus
+  medidas, cómo quedó en el diseño y el acceso a su diseño completo. Donde el elemento depende de un dato
+  del proyecto (espesor de la losa, suelo, escalera, altura del parapeto, peso de los muros), se cambia
+  ahí mismo y todo se recalcula.
 
 NOVEDADES DE LA VERSIÓN 8.0
 - Cimiento corrido, sobrecimiento y falso piso: el programa los dimensiona y los metra. El muro del
