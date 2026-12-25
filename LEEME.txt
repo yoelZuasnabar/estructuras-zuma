@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.8
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 7.9
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,14 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 7.9
+- Acero en 3D: nueva etapa «Acero» del modelo de obra. Muestra las barras, los bastones y los estribos
+  de columnas, placas y vigas, y con el primer piso las parrillas de las zapatas y el acero de las vigas
+  de cimentación, dentro del concreto translúcido y con un color por diámetro. Se elige el piso y se
+  puede aislar un eje. Empalmes, anclajes y estribos del nudo van esquemáticos.
+- Video para redes: se descarga el giro de la vista o la secuencia de la obra (cimentación, estructura,
+  edificio completo y azotea), en vertical 9:16 o cuadrado, con el nombre del proyecto y sus datos.
 
 NOVEDADES DE LA VERSIÓN 7.8
 - Modelo 3D «de obra»: el edificio se ve como se construye, con muros de ladrillo, concreto, losas,
