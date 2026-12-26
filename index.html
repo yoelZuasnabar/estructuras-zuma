@@ -972,6 +972,8 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
 .dw .plrl,.dw .plrl2{fill:var(--mk-gt)}.dw .plrv,.dw .plt,.dw .plk,.dw .plrn{fill:var(--mk-n)}
 .dw.cadw .plf{stroke:#0f2241}.dw.cadw .plrb{fill:#0f2241}.dw.cadw .plrk{fill:#e2a72e}.dw.cadw .plf2{stroke:#fff;stroke-opacity:.28}
 .dw.cadw .plrl{fill:#e2a72e}.dw.cadw .plrv,.dw.cadw .plt{fill:#fff}.dw.cadw .plrl2,.dw.cadw .plrn,.dw.cadw .plk{fill:#0f2241}
+/* v8.6 · planta de cimentación de albañilería */
+.dw .ccor.bad{stroke:var(--bad);stroke-width:1.8;fill-opacity:.3}
 
 </style>
 </head>
@@ -990,7 +992,7 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.5 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.6 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -1362,7 +1364,7 @@ function exampleCircular() { return ejBase('Centro cultural de planta circular, 
 
 /* Albañilería confinada: la vivienda de 3 pisos de 8 × 15 m que trae el programa y una de 2 pisos en lote de 6 × 20 m (6 × 14 m construidos) */
 function exampleAlb(pisos) { const P = defaultProject(); P.sistema = 'ALB';
-  if (pisos !== 2) { Object.assign(P.proy, { nombre: 'Vivienda de albañilería confinada de 3 pisos · 8 × 15 m', ubic: 'Zona 2, suelo S2 (datos típicos)', prop: '' }); return P; }
+  if (pisos !== 2) { Object.assign(P.proy, { nombre: 'Vivienda de albañilería confinada de 3 pisos · 8 × 15 m', ubic: 'Zona 2, suelo S2 (datos típicos)', prop: '' }); Object.assign(P.suelo, { qadm: 2.0, df: 1.0 }); return P; }
   Object.assign(P.proy, { nombre: 'Vivienda de albañilería confinada de 2 pisos · lote 6 × 20 m', ubic: 'Piura · zona 4, suelo S2 (datos típicos)', prop: '' });
   Object.assign(P.alb, { Lx: 6, Ly: 14, np: 2, h: 2.5, tlosa: 0.2, unidad: 'kkInd', fm: 65, vm: 8.1, tipoU: 'arcilla', fcConf: 175, wLosa: 300, acab: 100, tab: 0, cv: 200, cvt: 100,
     muros: [{ id: 'X1', d: 'X', x: 0, y: 0, L: 1.6, t: 23 }, { id: 'X2', d: 'X', x: 4.4, y: 0, L: 1.6, t: 23 }, { id: 'X3', d: 'X', x: 0, y: 3.6, L: 3.2, t: 23 }, { id: 'X4', d: 'X', x: 2.8, y: 7.2, L: 3.2, t: 23 }, { id: 'X5', d: 'X', x: 0, y: 10.6, L: 3.2, t: 23 }, { id: 'X6', d: 'X', x: 0, y: 14, L: 2.2, t: 23 }, { id: 'X7', d: 'X', x: 3.8, y: 14, L: 2.2, t: 23 },
@@ -4066,7 +4068,7 @@ const m3Memo = (R, cap) => { const a = ST.R === R ? m3Vista('todo', 'Vista 3D de
 function m3Vistas(R) {
   if (!ST.inMemo || ST.R !== R || !m3Vista('todo', '')) return ''; const Dg = ST.Dg, ca = R.P.sistema === 'CA', zap = ca ? Dg && Dg.alc && Dg.alc.zap !== false && ((Dg.foots || []).length + (Dg.wfoots || []).length > 0 || !!Dg.mat) : true;
   const L = [[m3Vista('est', 'Vista 3D de la estructura'), ca ? 'Estructura de concreto armado: columnas, placas, vigas, losas y escalera.' : 'Confinamientos: columnas y vigas soleras que encierran cada muro; los muros y las losas se ven translúcidos.'],
-    zap ? [m3Vista('cim', 'Vista 3D de la cimentación'), ca ? `Cimentación: ${Dg.mat ? 'platea' : 'zapatas y vigas de cimentación'}, con el arranque de columnas, placas y muros.` : 'Cimiento corrido y sobrecimiento esquemáticos (la cimentación no forma parte de este cálculo), con el arranque de los muros y de las columnas.'] : null,
+    zap ? [m3Vista('cim', 'Vista 3D de la cimentación'), ca ? `Cimentación: ${Dg.mat ? 'platea' : 'zapatas y vigas de cimentación'}, con el arranque de columnas, placas y muros.` : 'Cimentación: cimiento corrido y sobrecimiento de cada muro, con el arranque de los muros y de las columnas de confinamiento.'] : null,
     ca && Dg && Dg.alc && Dg.alc.vigas ? [m3Vista('acero', 'Vista 3D del acero del primer piso'), 'Acero del primer piso como salió del diseño: barras, bastones y estribos de columnas, placas y vigas.'] : null].filter(q => q && q[0]);
   return L.length ? card('Vistas 3D del modelo', `<div class="g2 m3vs">${L.map(q => fig(q[0], q[1])).join('')}</div>`) : '';
 }
@@ -4899,6 +4901,13 @@ function checksALB(R) {
   const p = E030.permitido(sm.cat, sm.zona, 'alba'); if (!p.ok) add('E.030', 'Sistema estructural', p.msg, 'bad', 'Tabla 9');
   if (R.Ia < 1 || R.Ip < 1) add('E.030', 'Regularidad estructural', `irregular: Ia = ${nf(R.Ia)}, Ip = ${nf(R.Ip)}`, R.restr === 'ninguna' ? 'bad' : 'warn', 'Tablas 11 a 13');
   for (const nt of R.site.notes) add('E.030', 'Parámetros de sitio', nt, 'warn', 'Art. 17');
+  { const c = albCim(R);   /* v8.6 · cimiento corrido */
+    if (c.sinSuelo) add('E.050', 'Cimiento corrido: presión por gravedad', `con ${nf(c.sadm, 2)} kg/cm² y el fondo a ${nf(c.Df, 2)} m el suelo no alcanza: revise los datos del suelo`, 'bad', 'cimentación');
+    else { const g = c.gov, an = c.walls.filter(q => !q.okB);
+      add('E.050', 'Cimiento corrido: presión por gravedad', an.length ? `${an.map(q => q.id).join(', ')}: el ancho pasa de ${nf(ACIM.bMax, 2)} m; use zapata corrida armada o mejore el suelo` : `presión/admisible máx = ${nf(g.dc, 2)} en ${g.id} · anchos de ${nf(c.bMin, 2)}${c.bMax > c.bMin ? ` a ${nf(c.bMax, 2)}` : ''} m`, c.okG ? 'ok' : 'bad', 'cimentación');
+      if (c.sinSis) add('E.050', 'Cimentación: presión con sismo', 'no se pudo revisar: las fuerzas de sismo no son válidas; revise los parámetros sísmicos', 'warn', 'cimentación');
+      else add('E.050', 'Cimentación: presión con sismo', `${nf(Math.max(c.sis.qX, c.sis.qY), 1)} ${c.okSis ? '≤' : '>'} 1.3·σadm = ${nf(c.sis.lim, 1)} t/m²${c.add > 0 ? ` · anchos aumentados ${nf(c.add * 100, 0)} cm` : ''}${c.levanta ? ' · hay levantamiento en un borde' : ''}`, c.okSis ? (c.levanta ? 'warn' : 'ok') : 'bad', 'cimentación');
+      const bv = c.walls.filter(q => !q.okVol); add('E.060', 'Cimiento corrido: volado sin refuerzo', bv.length ? `en ${bv.map(q => q.id).join(', ')} el volado pasa de la mitad del peralte (${nf(c.hc, 2)} m): profundice la cimentación o use zapata corrida armada` : `volado máx ${nf(c.gv.vol * 100, 0)} cm ≤ la mitad del peralte (${nf(c.hc * 50, 0)} cm)`, bv.length ? 'warn' : 'ok', 'concreto simple'); } }
   const hz = R.W.filter(w => w.st[0].hor); if (hz.length) add('E.070', 'Refuerzo horizontal', `requerido en ${hz.length} muro(s) del primer piso`, 'info', 'Art. 27.1');
   return C;
 }
@@ -5023,7 +5032,7 @@ const KEY = 'zumatic-estructuras-v1';
 const ST = { sug: { rows: [], n: 0 }, v3: { az: 45, el: 30, spin: false, res: 'mod', rsel: 'def', caso: 'SX', play: !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches), amp: 1, t: Math.PI / 2 }, P: null, tab: 'proyecto', sub: 'vigas', R: null, Dg: null, checks: [], err: null, railOpen: false,
   sel: { fr: 'X1', caso: 'ENV', diag: 'M', labels: true, bk: 0, ba: 0, ci: 1, cj: 1, ck: 0, wall: 0, wf: 0, fi: 1, fj: 1, zm: 1, muro: null, piso: 0 } };
 const TABS = { CA: [['proyecto', 'Proyecto'], ['estructura', 'Estructura'], ['cargas', 'Cargas'], ['sismo', 'Sismo'], ['analisis', 'Análisis'], ['porticos', 'Pórticos'], ['diseno', 'Diseño'], ['planos', 'Planos'], ['metrado', 'Metrado y costo'], ['memoria', 'Memoria']],
-  ALB: [['proyecto', 'Proyecto'], ['estructura', 'Muros'], ['cargas', 'Cargas'], ['sismo', 'Sismo'], ['analisis', 'Verificación'], ['diseno', 'Confinamientos'], ['planos', 'Planos'], ['memoria', 'Memoria']] };
+  ALB: [['proyecto', 'Proyecto'], ['estructura', 'Muros'], ['cargas', 'Cargas'], ['sismo', 'Sismo'], ['analisis', 'Verificación'], ['diseno', 'Confinamientos'], ['cimiento', 'Cimentación'], ['planos', 'Planos'], ['memoria', 'Memoria']] };
 const $ = id => document.getElementById(id);
 const getP = (o, path) => path.split('.').reduce((a, k) => a == null ? a : a[k], o);
 const setP = (o, path, v) => { const ks = path.split('.'), last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; };
@@ -6205,7 +6214,7 @@ Object.assign(ACT, {
 });
 
 /* ===== Vistas: albañilería confinada ===== */
-const HIP_ALB = ['Muros portantes de albañilería confinada iguales en todos los pisos, con losas que actúan como diafragmas rígidos.', 'Rigidez lateral de cada muro en voladizo, con deformaciones por flexión y por corte (Gm = 0.4·Em).', 'Análisis estático de fuerzas equivalentes (E.030, Art. 33.2) con torsión real y accidental de 5 %, más 30 % del efecto de la dirección perpendicular.', 'Sismo moderado igual a la mitad del sismo severo de la E.030 (E.070, Art. 23.2).', 'El área tributaria de cada muro se estima asignando cada punto de la losa al muro más cercano; puede ingresarla manualmente.', 'Los confinamientos se diseñan para el primer piso, con columnas cada 2h o 5 m como máximo (Art. 20.1).'];
+const HIP_ALB = ['Muros portantes de albañilería confinada iguales en todos los pisos, con losas que actúan como diafragmas rígidos.', 'Rigidez lateral de cada muro en voladizo, con deformaciones por flexión y por corte (Gm = 0.4·Em).', 'Análisis estático de fuerzas equivalentes (E.030, Art. 33.2) con torsión real y accidental de 5 %, más 30 % del efecto de la dirección perpendicular.', 'Sismo moderado igual a la mitad del sismo severo de la E.030 (E.070, Art. 23.2).', 'El área tributaria de cada muro se estima asignando cada punto de la losa al muro más cercano; puede ingresarla manualmente.', 'Los confinamientos se diseñan para el primer piso, con columnas cada 2h o 5 m como máximo (Art. 20.1).', 'Cimiento corrido de concreto ciclópeo bajo cada muro portante, dimensionado con su carga de servicio; con sismo, todos los cimientos se revisan como una sola base rígida.'];
 const VIEWS_ALB = {
   proyecto: {
     form: formProyecto,
@@ -6265,6 +6274,8 @@ const VIEWS_ALB = {
         + card('Cuadro de confinamientos del primer piso', tbl(['Muro', 'Nc', 'Columna extrema', 'Refuerzo', 'Columna interior', 'Refuerzo', 'Solera', 'Ref. horizontal'], R.W.map(x => ({ c: [esc(x.id), x.conf.Nc, `${x.t} × ${x.conf.ext.Dc}`, x.conf.ext.txt, x.conf.int ? `${x.t} × ${x.conf.int.Dc}` : '—', x.conf.int ? x.conf.int.txt : '—', x.conf.solTxt, x.st[0].hor ? 'Sí' : '—'], cls: x === w ? 'hl' : '', attr: ` data-act="selmuro" data-id="${esc(x.id)}"` })), 'pickrows'));
     }
   },
+  /* v8.6 · cimiento corrido de los muros portantes */
+  cimiento: { form: () => grp('Suelo de cimentación', fld('Presión admisible', 'suelo.qadm', { unit: 'kg/cm²', step: 0.1, min: 0.3 }) + fld('Profundidad de cimentación Df', 'suelo.df', { unit: 'm', step: 0.1, min: 0.5 }), 'Del estudio de mecánica de suelos (E.050). El fondo del cimiento no se toma a menos de 0.80 m.'), out: () => albCimOut(ST.R) },
   planos: { out: () => planosView() },
   memoria: { out: () => memoriaView() }
 };
@@ -6678,6 +6689,7 @@ function memoriaHTML_() {
     ['Diseño de la losa', 'Se calcula el acero de la losa por franjas de un metro y se comprueban el cortante y las deflexiones.', 'El acero se da como diámetro y separación; la deflexión calculada debe ser menor que la admisible.'],
     ['Diseño de la escalera', 'Cada tramo se diseña como una losa inclinada apoyada en sus extremos.', 'Se indica el espesor de la garganta, el acero principal y el de reparto.'],
     ['Sótano', 'Se revisan las columnas con la carga adicional de los sótanos y se diseña el muro perimetral contra el empuje del suelo.', 'El muro lleva dos mallas: la vertical de la cara interior resiste el momento entre losas.'],
+    ['Cimiento corrido', 'Se dimensiona el cimiento corrido de cada muro portante con su carga de servicio y la presión admisible del suelo, y se revisa el conjunto con sismo (E.050).', 'La presión de cada muro debe ser menor o igual que la admisible; con sismo se admite 1.3 veces ese valor.'],
     ['Cimentación', 'Cada zapata se dimensiona para que la presión sobre el suelo no pase de la admisible, y se verifican el punzonamiento, el cortante y la flexión (E.050 y E.060, capítulo 15).', 'Con cargas de servicio, q ≤ qadm; con sismo se admite 1.3·qadm. Las zapatas del borde quedan dentro del límite de propiedad.'],
     ['Resumen de verificaciones', 'Se reúnen todas las comprobaciones del proyecto con su resultado y la norma que las pide.', 'Verde: cumple. Ámbar: advertencia que conviene revisar. Rojo: no cumple y debe corregirse antes de construir.'],
     ['Conclusiones y recomendaciones', 'Se resumen los resultados del análisis y del diseño, y se dan las recomendaciones para la construcción.', 'Las conclusiones salen de las verificaciones de esta memoria; las recomendaciones son de cumplimiento en obra.'],
@@ -6699,6 +6711,7 @@ function memoriaHTML_() {
     'Diseño de la losa': 'El refuerzo de la losa se determinó por franjas de un metro de ancho y se verificaron el cortante y las deflexiones.',
     'Diseño de la escalera': 'Cada tramo de la escalera se diseñó como una losa inclinada apoyada en sus extremos.',
     'Sótano': 'Se verificaron las columnas con la carga adicional de los sótanos y se diseñó el muro perimetral para el empuje del suelo.',
+    'Cimiento corrido': 'El cimiento corrido de cada muro portante se dimensionó con su carga de servicio para que la presión transmitida al suelo no supere la admisible, y el conjunto de la cimentación se verificó con el sismo en servicio, conforme a la norma E.050.',
     'Cimentación': 'Las zapatas se dimensionaron para que la presión transmitida al suelo no supere la admisible y se verificaron por punzonamiento, cortante y flexión, conforme a la norma E.050 y al capítulo 15 de la norma E.060.',
     'Resumen de verificaciones': 'El cuadro reúne las verificaciones del proyecto, con su resultado y el artículo de la norma que las exige.',
     'Conclusiones y recomendaciones': 'De los resultados del análisis y del diseño se desprenden las conclusiones siguientes, y se dan las recomendaciones para la ejecución de la obra.' };
@@ -6758,7 +6771,7 @@ function memoriaHTML_() {
       + (A.vigas ? nx('Diseño de vigas', cuadroV + DSUB.vigas(R, Dg, s)) : '')
       + (hasC || hasW ? nx('Diseño de ' + [hasC ? 'columnas' : '', hasW ? 'placas' : ''].filter(Boolean).join(' y '), (hasC ? cuadroC + DSUB.columnas(R, Dg, s) : '') + (hasW ? cuadroP + DSUB.placas(R, Dg, s) : '')) : '')
       + (Dg.mwalls && Dg.mwalls.length ? nx('Muros de albañilería confinada', DSUB.alba(R, Dg, s)) : '') + (A.losa ? nx('Diseño de la losa', DSUB.losa(R, Dg, s)) : '') + (Dg.stair ? nx('Diseño de la escalera', DSUB.escalera(R, Dg, s)) : '') + (Dg.sotano ? nx('Sótano', DSUB.sotano(R, Dg, s)) : '') + (A.zap && (Dg.foots.length + Dg.wfoots.length || Dg.mat) ? nx('Cimentación', DSUB.zapatas(R, Dg, s)) : '') + nx('Resumen de verificaciones', chk);
-  } else body += sec(2, 'Muros portantes', V.estructura.out()) + sec(3, 'Metrado de cargas', V.cargas.out()) + sec(4, 'Análisis sísmico', V.sismo.out()) + sec(5, 'Verificación de la albañilería', V.analisis.out()) + sec(6, 'Diseño de los confinamientos', V.diseno.out()) + sec(7, 'Resumen de verificaciones', chk);
+  } else body += sec(2, 'Muros portantes', V.estructura.out()) + sec(3, 'Metrado de cargas', V.cargas.out()) + sec(4, 'Análisis sísmico', V.sismo.out()) + sec(5, 'Verificación de la albañilería', V.analisis.out()) + sec(6, 'Diseño de los confinamientos', V.diseno.out()) + sec(7, 'Cimiento corrido', V.cimiento.out()) + sec(8, 'Resumen de verificaciones', chk);
   /* glosario y resumen inicial */
   const nb = ST.checks.filter(c => c.st === 'bad'), nw = ST.checks.filter(c => c.st === 'warn'), nok = ST.checks.filter(c => c.st === 'ok').length, vered = nb.length ? `El proyecto tiene ${nb.length} verificación${nb.length > 1 ? 'es' : ''} que no cumple${nb.length > 1 ? 'n' : ''} (${nb.slice(0, 3).map(c => esc(c.t)).join('; ')}${nb.length > 3 ? '…' : ''}): debe corregirse antes de usar estos resultados.` : nw.length ? `La estructura cumple las verificaciones de las normas, con ${nw.length} advertencia${nw.length > 1 ? 's' : ''} que conviene revisar (${nw.slice(0, 2).map(c => esc(c.t)).join('; ')}).` : 'La estructura cumple todas las verificaciones de las normas aplicadas.';
   /* v6.3 · conclusiones y recomendaciones del expediente: salen de los resultados y de las verificaciones */
@@ -6774,6 +6787,7 @@ function memoriaHTML_() {
     const el = (ca ? [it('vigas', /^Vigas: flexión y cortante/), it('columnas', /^Columnas: flexocompresión/), it('placas', /^Placas: flexocompresión/), it('losa', /^Losa: flexión y cortante/)] : [it('densidad de muros en X', /^Densidad de muros en X/), it('densidad de muros en Y', /^Densidad de muros en Y/), it('control de fisuración', /^Control de fisuración/), it('resistencia al sismo severo en X', /^Resistencia al sismo severo en X/), it('resistencia al sismo severo en Y', /^Resistencia al sismo severo en Y/)]).filter(Boolean);
     if (el.length) CN.push(`${ca ? 'En el diseño de los elementos de concreto armado con la norma E.060 se obtuvo lo siguiente' : 'En la verificación de la albañilería con la norma E.070 se obtuvo lo siguiente'}: ${el.join('; ')}.`);
     const ci = [it('zapatas', /^Zapatas: presiones y cortantes/), it('zapatas de placas', /^Zapatas de placas/), it('platea, presión por gravedad', /^Platea: presión por gravedad/), it('platea, punzonamiento', /^Platea: punzonamiento/)].filter(Boolean), dt = ck(/^Cimentación dentro del terreno/);
+    if (!ca) { const c = albCim(R); if (!c.sinSuelo) CN.push(`La cimentación es de cimientos corridos de concreto ciclópeo de ${nf(c.bMin, 2)}${c.bMax > c.bMin ? ` a ${nf(c.bMax, 2)}` : ''} m de ancho y ${nf(c.hc, 2)} m de peralte, con el fondo a ${nf(c.Df, 2)} m de profundidad, dimensionados con la norma E.050 para una presión admisible de ${nf(c.sadm, 2)} kg/cm². Por gravedad, la presión llega al ${nf(c.gov.dc * 100, 0)} % de la admisible en el muro ${esc(c.gov.id)}${c.okG ? '' : ' (no cumple)'}; con sismo, la presión máxima del conjunto es de ${nf(Math.max(c.sis.qX, c.sis.qY), 1)} t/m² frente a un límite de ${nf(c.sis.lim, 1)} t/m²${c.okSis ? '' : ' (no cumple)'}.${c.okVol ? '' : ' En algunos muros el volado del cimiento pasa de la mitad de su peralte: debe profundizarse o armarse.'}`); }
     if (ci.length) CN.push(`La cimentación se diseñó con las normas E.050 y E.060 para una presión admisible de ${nf(su.qadm, 2)} kg/cm² a ${nf(su.df, 2)} m de profundidad: ${ci.join('; ')}.${dt && dt.st === 'ok' ? (R.lot && R.lot.def ? ' Toda la cimentación queda dentro del terreno.' : ' La cimentación no sale de las caras exteriores del edificio.') : ''}`);
     CN.push(nok === tot ? `Se efectuaron ${tot} verificaciones y todas cumplen: la estructura satisface las exigencias de las normas aplicadas.` : `De las ${tot} verificaciones efectuadas cumplen ${nok}. ${vered}`);
     for (const c of nb) CN.push(`No cumple. ${esc(c.t)}: ${esc(c.v)}.`); for (const c of nw) CN.push(`Advertencia. ${esc(c.t)}: ${esc(c.v)}.`);
@@ -6985,7 +6999,7 @@ function plSpecs(R) {
     : [`Sobrecarga: ${P.alb.cv} kg/m² en los pisos y ${P.alb.cvt} kg/m² en la azotea.`, `Peso de la losa: ${P.alb.wLosa} kg/m²; piso terminado: ${P.alb.acab} kg/m².`, `Peso sísmico del edificio: ${nf(R.Ptot, 0)} t.`];
   const lug = P.proy.dep && P.proy.prov ? ` (${UBI.txt(P.proy)})` : '', sis = ca ? [`Zona ${P.sismo.zona}${lug}: Z = ${nf(R.Z)} · U = ${nf(R.U)} · S = ${nf(R.S, 2)} · TP = ${nf(R.TP)} s · TL = ${nf(R.TL)} s.`, `Dirección X: ${R.D.X.sis.n.toLowerCase()}, R = ${nf(R.D.X.R, 2)}, cortante en la base ${nf(R.D.X.stories[0].V, 1)} t, deriva máxima ${pm(R.D.X.driftMax)}.`, `Dirección Y: ${R.D.Y.sis.n.toLowerCase()}, R = ${nf(R.D.Y.R, 2)}, cortante en la base ${nf(R.D.Y.stories[0].V, 1)} t, deriva máxima ${pm(R.D.Y.driftMax)}.`, `Deriva admisible: ${driftLim(R, 'X') === driftLim(R, 'Y') ? pm(R.limit) : 'X ' + pm(driftLim(R, 'X')) + ', Y ' + pm(driftLim(R, 'Y'))}. Junta sísmica entre edificios: s = ${nf(R.junta * 100, 1)} cm. Retiro mínimo del límite de propiedad: ${nf(Math.max(2 / 3 * R.D.X.dmaxRoof, R.junta / 2) * 100, 1)} cm en X y ${nf(Math.max(2 / 3 * R.D.Y.dmaxRoof, R.junta / 2) * 100, 1)} cm en Y.`]
     : [`Zona ${P.sismo.zona}${lug}: Z = ${nf(R.Z)} · U = ${nf(R.U)} · S = ${nf(R.S, 2)} · TP = ${nf(R.TP)} s · TL = ${nf(R.TL)} s · R = ${nf(R.R, 2)}.`, `Cortante en la base (sismo severo): ${nf(R.V, 1)} t. Densidad de muros: ${nf(R.dens.X.val * 100, 2)} % en X y ${nf(R.dens.Y.val * 100, 2)} % en Y.`, `Deriva admisible: ${pm(R.limit)}.`];
-  const sue = ca ? [`Presión admisible considerada: ${nf(su.qadm, 2)} kg/cm² a Df = ${nf(su.df, 2)} m de profundidad; perfil de suelo ${P.sismo.perfil}.`, 'Estos valores deben confirmarse con el estudio de mecánica de suelos antes de construir (E.050).', 'No cimentar sobre relleno, suelo orgánico ni desmonte.'] : ['La cimentación de los muros (cimientos corridos) no forma parte de este cálculo: se dimensiona con el estudio de mecánica de suelos (E.050).'];
+  const sue = ca ? [`Presión admisible considerada: ${nf(su.qadm, 2)} kg/cm² a Df = ${nf(su.df, 2)} m de profundidad; perfil de suelo ${P.sismo.perfil}.`, 'Estos valores deben confirmarse con el estudio de mecánica de suelos antes de construir (E.050).', 'No cimentar sobre relleno, suelo orgánico ni desmonte.'] : (c => [`Presión admisible considerada: ${nf(su.qadm, 2)} kg/cm²; fondo del cimiento a −${nf(c.Df, 2)} m.`, `Cimiento corrido de concreto ciclópeo, cemento - hormigón 1:10 + 30 % de piedra grande (máx. 6"), de ${nf(c.bMin, 2)}${c.bMax > c.bMin ? ` a ${nf(c.bMax, 2)}` : ''} m de ancho y ${nf(c.hc, 2)} m de peralte.`, `Sobrecimiento de concreto simple, cemento - hormigón 1:8 + 25 % de piedra mediana (máx. 3"), del ancho del muro y ${nf(c.hs, 2)} m de alto.`, 'Estos valores deben confirmarse con el estudio de mecánica de suelos antes de construir (E.050).', 'No cimentar sobre relleno, suelo orgánico ni desmonte.'])(albCim(R));
   const emp = ['Longitudes del cuadro calculadas con la E.060 (Tabla 12.1): ld = fy·ψt·db / (8.2·√f′c) para ø ≤ 3/4" y fy·ψt·db / (6.6·√f′c) para diámetros mayores; ψt = 1.3 en barras superiores con más de 30 cm de concreto debajo. Empalme por traslape clase B: 1.3·ld.', 'Vigas: no empalmar dentro de los nudos ni a menos de 2h de la cara del apoyo; colocar estribos cerrados en toda la longitud del traslape.', 'Columnas y núcleos de placas: empalmar en la mitad central de la altura libre, nunca en las zonas de confinamiento.', 'No empalmar más de la mitad de las barras en una misma sección; alternar los empalmes.'];
   const gen = ['Las medidas de los planos están en metros y las de las secciones en centímetros, salvo indicación.', 'Verificar en obra ejes, niveles y medidas con los planos de arquitectura antes de vaciar.', 'Los planos resultan del cálculo del programa y deben ser revisados, completados y firmados por el ingeniero responsable.'];
   return { fc, fy, lap, cover, mat, car, sis, sue, emp, gen };
@@ -7155,9 +7169,9 @@ function planosCA(R, Dg) {
 function plVistas3D(R, Dg, out, LX, LW, RX, RW) {
   if (typeof M3 === 'undefined' || !M3.snap || ST.R !== R) return; const ca = R.P.sistema === 'CA', v = st => M3.snap(st), a = v('todo'); if (!a) return;
   const zap = ca ? Dg && Dg.alc && Dg.alc.zap !== false && ((Dg.foots || []).length + (Dg.wfoots || []).length > 0 || !!Dg.mat) : true, b = v('est'), c = zap ? v('cim') : null, d = ca ? (Dg && Dg.alc && Dg.alc.vigas ? v('acero') : v('azo')) : v('corte');
-  const its = [[a, 'EDIFICIO', ca ? 'estructura, muros, vanos y azotea' : 'muros portantes, confinamientos y losas'], b && [b, ca ? 'ESTRUCTURA' : 'CONFINAMIENTOS', ca ? 'columnas, placas, vigas, losas y escalera' : 'columnas y soleras sólidas; muros y losas translúcidos'], c && [c, ca ? 'CIMENTACIÓN' : 'CIMENTACIÓN ESQUEMÁTICA', ca ? (Dg.mat ? 'platea y arranque de columnas, placas y muros' : 'zapatas, vigas de cimentación y arranque de columnas') : 'cimiento corrido y sobrecimiento con medidas usuales: no se calculan aquí'], d && (ca ? [d, Dg && Dg.alc && Dg.alc.vigas ? 'ACERO DEL PRIMER PISO' : 'AZOTEA', Dg && Dg.alc && Dg.alc.vigas ? 'barras, bastones y estribos como salieron del diseño' : 'parapetos y remate de la estructura'] : [d, 'PRIMER PISO EN CORTE', 'muros portantes y columnas de confinamiento'])].filter(Boolean);
+  const its = [[a, 'EDIFICIO', ca ? 'estructura, muros, vanos y azotea' : 'muros portantes, confinamientos y losas'], b && [b, ca ? 'ESTRUCTURA' : 'CONFINAMIENTOS', ca ? 'columnas, placas, vigas, losas y escalera' : 'columnas y soleras sólidas; muros y losas translúcidos'], c && [c, 'CIMENTACIÓN', ca ? (Dg.mat ? 'platea y arranque de columnas, placas y muros' : 'zapatas, vigas de cimentación y arranque de columnas') : 'cimiento corrido, sobrecimiento y arranque de muros y columnas'], d && (ca ? [d, Dg && Dg.alc && Dg.alc.vigas ? 'ACERO DEL PRIMER PISO' : 'AZOTEA', Dg && Dg.alc && Dg.alc.vigas ? 'barras, bastones y estribos como salieron del diseño' : 'parapetos y remate de la estructura'] : [d, 'PRIMER PISO EN CORTE', 'muros portantes y columnas de confinamiento'])].filter(Boolean);
   const col = (x, w, l) => plColF(x, w, l.map(q => plImg(q[0], q[1], q[2] + ' · vista sin escala'))).g, h = Math.ceil(its.length / 2);
-  out.push({ code: ca ? 'E' : 'A-04', title: 'Vistas 3D del modelo', body: col(LX, LW, its.slice(0, h)) + col(RX, RW, its.slice(h)), img: true, what: ca ? 'Vistas en tres dimensiones del modelo de obra: el edificio, su estructura, su cimentación' + (its.length > 3 ? (Dg && Dg.alc && Dg.alc.vigas ? ' y el acero del primer piso.' : ' y la azotea.') : '.') : 'Vistas en tres dimensiones del modelo de obra: el edificio, sus confinamientos, la cimentación esquemática y el primer piso en corte.',
+  out.push({ code: ca ? 'E' : 'A', title: 'Vistas 3D del modelo', body: col(LX, LW, its.slice(0, h)) + col(RX, RW, its.slice(h)), img: true, what: ca ? 'Vistas en tres dimensiones del modelo de obra: el edificio, su estructura, su cimentación' + (its.length > 3 ? (Dg && Dg.alc && Dg.alc.vigas ? ' y el acero del primer piso.' : ' y la azotea.') : '.') : 'Vistas en tres dimensiones del modelo de obra: el edificio, sus confinamientos, su cimentación y el primer piso en corte.',
     read: ['Son vistas del mismo modelo 3D de la pestaña Estructura, con las medidas y el acero que salieron del diseño.', 'Sirven para entender el conjunto; las medidas se leen en las demás láminas.', 'Esta lámina es una imagen: sale en el PDF de planos y en su descarga, pero no en el DXF.'] });
 }
 
@@ -7165,6 +7179,13 @@ function plVistas3D(R, Dg, out, LX, LW, RX, RW) {
 function planosALB(R) {
   const P = R.P, sp = plSpecs(R), out = [], LX = 60, LW = 780, RX = 860, RW = 780, add = (code, title, body, what, read) => out.push({ code, title, body, what, read });
   const gv = d => { const l = R.W.filter(w => w.d === d && w.conf); return l.length ? l.reduce((a, b) => (b.st[0].Vm > a.st[0].Vm ? b : a)) : null; }, wx = gv('X'), wy = gv('Y');
+  { const C = albCim(R);   /* v8.6 · cimentación: planta, cortes por tipo y cuadro */
+    if (!C.sinSuelo) { const reps = C.tipos.map(t => t.walls.reduce((a, q) => (!a || q.dc > a.dc ? q : a), null)).slice(-2).reverse();
+      const f1 = plColF(LX, LW, [plFig(drawAlbCim(R), 'PLANTA DE CIMENTACIÓN', 'escala gráfica · medidas en metros', 900)]);
+      const f2 = plColF(RX, RW, [plTab('CUADRO DE CIMIENTOS CORRIDOS', [['Tipo', 0.12], ['Ancho (m)', 0.14, 'c'], ['Peralte (m)', 0.15, 'c'], ['Muros', 0.43], ['Largo (m)', 0.16, 'r']], C.tipos.map(t => [t.tipo, nf(t.b, 2), nf(C.hc, 2), t.walls.map(q => q.id).join(', '), nf(t.L, 1)])),
+        ...reps.map(q => plFig(drawAlbCimSec(R, q), `CIMIENTO ${q.tipo}`, 'corte típico · medidas en metros', 300)),
+        plNote('NOTAS DE CIMENTACIÓN', [`Presión admisible considerada: ${nf(C.sadm, 2)} kg/cm²; fondo del cimiento a −${nf(C.Df, 2)} m. Confirmar con el estudio de mecánica de suelos (E.050).`, 'Cimiento corrido de concreto ciclópeo: cemento - hormigón 1:10 + 30 % de piedra grande (máx. 6").', `Sobrecimiento de concreto simple: cemento - hormigón 1:8 + 25 % de piedra mediana (máx. 3"), del ancho del muro y ${nf(C.hs, 2)} m de alto.`, 'Las columnas de confinamiento nacen en el cimiento: dejar su acero anclado antes de vaciarlo.', 'El cimiento sigue de corrido bajo los vanos de puerta. No cimentar sobre relleno, suelo orgánico ni desmonte.'])]);
+      add('A', 'Cimentación: planta, cortes y cuadro', f1.g + f2.g, 'Planta de los cimientos corridos con su tipo, el corte de cada tipo y el cuadro de anchos.', ['Cada muro lleva su nombre y el tipo de su cimiento (CC-1, CC-2…); el cuadro da el ancho y el peralte de cada tipo.', 'El corte muestra el cimiento, el sobrecimiento y el arranque del muro, con sus medidas.']); } }
   const c1 = plColF(LX, LW, [plFig(drawAlbPlan(R, null), 'PLANTA DE MUROS PORTANTES', 'escala gráfica · medidas en metros', 900)]);
   const c2 = plColF(RX, RW, [plTab('CUADRO DE MUROS', [['Muro', 0.12], ['Dirección', 0.14, 'c'], ['L (m)', 0.14, 'r'], ['t (cm)', 0.12, 'r'], ['Columnas', 0.14, 'c'], ['Solera', 0.34]], R.W.map(w => [w.id, w.d, nf(w.L, 2), w.t, w.conf ? w.conf.Nc : '—', w.conf ? w.conf.solTxt : '—'])),
     plNote('NOTAS DE LA PLANTA', [`Edificación de ${R.n} piso${R.n > 1 ? 's' : ''} de ${nf(R.h, 2)} m de altura cada uno, con muros portantes de albañilería confinada en las dos direcciones.`, 'Los cuadros negros son las columnas de confinamiento: van en los extremos de cada muro y en los cruces, separadas no más de dos veces la altura del piso ni más de 5 m.', 'Todos los muros portantes llevan viga solera en cada nivel.', `Densidad de muros: ${nf(R.dens.X.val * 100, 2)} % en X y ${nf(R.dens.Y.val * 100, 2)} % en Y (mínimo ${nf(R.dens.X.req * 100, 2)} %).`])]);
@@ -7178,6 +7199,7 @@ function planosALB(R) {
   const e2 = plColF(RX, RW, [plNote('MATERIALES Y PROCESO CONSTRUCTIVO (E.070)', sp.mat), plNote('CARGAS', sp.car), plNote('PARÁMETROS SÍSMICOS (E.030-2026)', sp.sis), plNote('CIMENTACIÓN', sp.sue), plNote('NOTAS GENERALES', sp.gen)]);
   add('A-03', 'Detalles típicos y especificaciones técnicas', e1.g + e2.g, 'Detalles típicos del refuerzo, longitudes de anclaje, recubrimientos y especificaciones del proyecto.', ['Las especificaciones resumen los datos con que se calculó el proyecto: albañilería, concreto, cargas y sismo.']);
   plVistas3D(R, null, out, LX, LW, RX, RW);   /* v8.4 */
+  out.forEach((q, i) => { q.code = 'A-' + String(i + 1).padStart(2, '0'); });   /* v8.6: la cimentación va primero y las láminas se numeran en orden */
   return out;
 }
 function planos() { const R = ST.R; if (!R) return []; const L = ST.P.sistema === 'CA' ? planosCA(R, ST.Dg) : planosALB(R); return L.map((s, i) => ({ ...s, svg: plSheet(s.code, s.title, s.body, i + 1, L.length, s.img) })); }
@@ -7702,7 +7724,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '8.5', dlg: null, del: null, dp: null, sw: false,
+  ver: '8.6', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -7907,6 +7929,7 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['8.6', 'Albañilería confinada: cimentación calculada', [['Pestaña nueva «Cimentación»: el ancho del cimiento corrido de cada muro sale de su carga y de la presión admisible del suelo, con sus tipos, su corte y la revisión con sismo.', 'cimiento'], ['Lámina de cimentación, capítulo en la memoria y modelo 3D con las medidas calculadas.', 'planos']]],
   ['8.5', 'Rótulo de las láminas con los colores de la marca', [['El membrete de cada lámina va en azul marino y dorado, los colores del logo: en pantalla, en la descarga de la lámina y en el PDF de planos. En «En un solo tono» no lleva fondo, para ahorrar tinta.', 'planos']]],
   ['8.4', 'Vistas 3D en la memoria y en los planos, y albañilería en 3D', [['La memoria lleva vistas 3D del modelo de obra: el edificio, la estructura, la cimentación y el acero del primer piso. Salen también en el PDF y en el Word.', 'memoria'], ['Lámina nueva «Vistas 3D del modelo» en Planos y en el PDF de planos.', 'planos'], ['Los proyectos de albañilería confinada ya tienen modelo 3D de obra: muros, columnas de confinamiento, soleras y losas, con sus etapas. Toque un elemento para ver sus datos.', 'estructura']]],
   ['8.3', 'Cisterna enterrada y tanque que se mueve', [['Cisterna de concreto armado: capacidad por la dotación diaria, medidas, ubicación entre las zapatas, diseño de muros, tapa y fondo, y metrado. Se activa en Estructura › Cisterna enterrada; su diseño está en Diseño › Cimentación.', 'estructura'], ['El tanque elevado se puede mover desde su ficha, y el programa revisa la losa bajo sus patas: si las viguetas no resisten, calcula las vigas chatas que hacen falta.', 'estructura']]],
@@ -7953,15 +7976,112 @@ $('file2').addEventListener('change', e => { const f = e.target.files && e.targe
 for (const k of ['mpdf', 'plpdf', 'mxlsx', 'mdocx', 'revdocx', 'pldxf', 'etabs', 'despcsv', 'metjson', 'metcopy']) { const fn = ACT[k]; if (fn) ACT[k] = (...a) => licOK() ? fn(...a) : location.reload(); }
 
 /* ===== Arranque ===== */
+/* ===== v8.6 · Albañilería confinada: cimiento corrido de los muros portantes =====
+   Cada muro portante descansa en un sobrecimiento de su mismo ancho sobre un cimiento corrido de concreto ciclópeo. Aquí se dimensiona.
+   - Carga por metro: la carga de servicio del muro en su base (CM + CV de todos los pisos, con su peso propio: st[0].PD + st[0].PL)
+     entre su largo, más el sobrecimiento y el cimiento (2 300 kg/m³).
+   - Ancho: el que pide la presión admisible del suelo, con un mínimo constructivo de 0.40 m, en múltiplos de 10 cm
+     (pocos anchos distintos en obra). Los muros con el mismo ancho forman un tipo: CC-1, CC-2…
+   - Fondo: a la profundidad de cimentación del proyecto, no menor de 0.80 m. Sobrecimiento de 0.40 m.
+   - Sin refuerzo: el peralte del cimiento no debe ser menor que el doble de su volado (criterio usual para concreto simple).
+     Si no se cumple se avisa: hay que profundizar o pasar a una zapata corrida armada.
+   - Con sismo: los cimientos de todos los muros se toman como una sola base rígida (están unidos en los cruces). Con la carga total
+     y el momento de volteo del sismo en servicio (0.8 del sismo de la E.030) la presión en el borde no debe pasar de 1.3·σadm.
+     Si pasa, el programa ensancha todos los cimientos de 10 en 10 cm hasta que cumpla.
+   El resultado se guarda por análisis (R). Lo usan la pestaña Cimentación, las verificaciones, la lámina, el modelo 3D y el metrado. */
+const ACIM = { gCs: 2.3, bMin: 0.40, hSc: 0.40, dfMin: 0.80, bMax: 1.50, tFp: 0.10, paso: 0.10 };
+const ALB_CIM = new WeakMap();
+function albCim(R) {
+  if (ALB_CIM.has(R)) return ALB_CIM.get(R);
+  const P = R.P, su = P.suelo || {}, sadm = Math.max(0, +su.qadm || 0) * 10, df = Math.max(0, +su.df || 0), Df = Math.max(ACIM.dfMin, df), hs = ACIM.hSc, hc = Df - hs, net = sadm - ACIM.gCs * hc;
+  const cP = v => Math.ceil(v / ACIM.paso - 1e-9) * ACIM.paso, r2 = v => Math.round(v * 100) / 100;
+  const walls = R.W.map((w, i) => { const o = w.st[0], wm = (o.PD + o.PL) / w.L, ws = ACIM.gCs * w.tm * hs, bReq = net > 0 ? (wm + ws) / net : Infinity; return { i, id: w.id, w, wm, ws, bReq, b0: Number.isFinite(bReq) ? r2(Math.max(ACIM.bMin, cP(bReq))) : NaN }; });
+  const sinSuelo = !(net > 0) || walls.some(q => !Number.isFinite(q.b0));
+  /* la base de todos los cimientos, por muestreo: área, centro e inercias de la unión de las franjas */
+  const base = add => { const st = walls.map(q => { const w = q.w, b = (Number.isFinite(q.b0) ? q.b0 : ACIM.bMin) + add; return w.X ? [w.x - b / 2, w.y - b / 2, w.x2 + b / 2, w.y + b / 2] : [w.x - b / 2, w.y - b / 2, w.x + b / 2, w.y2 + b / 2]; });
+    const x0 = Math.min(...st.map(s => s[0])), y0 = Math.min(...st.map(s => s[1])), x1 = Math.max(...st.map(s => s[2])), y1 = Math.max(...st.map(s => s[3])), h = 0.05, nx = Math.ceil((x1 - x0) / h), ny = Math.ceil((y1 - y0) / h), dA = h * h;
+    let A = 0, sx = 0, sy = 0; const pts = [];
+    for (let j = 0; j < ny; j++) { const y = y0 + (j + 0.5) * h; for (let i = 0; i < nx; i++) { const x = x0 + (i + 0.5) * h; if (st.some(s => x >= s[0] && x <= s[2] && y >= s[1] && y <= s[3])) { A += dA; sx += x * dA; sy += y * dA; pts.push(x, y); } } }
+    const xg = sx / A, yg = sy / A; let Ixx = 0, Iyy = 0, cx = 0, cy = 0; for (let k = 0; k < pts.length; k += 2) { const dx = pts[k] - xg, dy = pts[k + 1] - yg; Iyy += dx * dx * dA; Ixx += dy * dy * dA; if (Math.abs(dx) > cx) cx = Math.abs(dx); if (Math.abs(dy) > cy) cy = Math.abs(dy); }
+    return { A, xg, yg, Ixx, Iyy, cx: cx + h / 2, cy: cy + h / 2, bb: [x0, y0, x1, y1] }; };
+  const Mo0 = 0.8 * R.F.reduce((s, f, k) => s + f * (R.levels[k].z + Df), 0), sinSis = !Number.isFinite(Mo0), Mo = sinSis ? 0 : Mo0;   /* momento de volteo en servicio, al fondo del cimiento; sin fuerzas de sismo válidas no se revisa */
+  const sis = add => { const B = base(add), Wm = walls.reduce((s, q) => s + q.wm * q.w.L, 0), Ws = walls.reduce((s, q) => s + q.ws * q.w.L, 0), Wc = ACIM.gCs * hc * B.A, N = Wm + Ws + Wc;
+    const xp = (walls.reduce((s, q) => s + (q.wm + q.ws) * q.w.L * q.w.xc, 0) + Wc * B.xg) / N, yp = (walls.reduce((s, q) => s + (q.wm + q.ws) * q.w.L * q.w.yc, 0) + Wc * B.yg) / N, ex = xp - B.xg, ey = yp - B.yg;
+    const q0 = N / B.A, gx = Math.abs(N * ex) * B.cx / B.Iyy, gy = Math.abs(N * ey) * B.cy / B.Ixx, sX = Mo * B.cx / B.Iyy, sY = Mo * B.cy / B.Ixx;
+    return { B, N, Wm, Ws, Wc, ex, ey, q0, qg: q0 + gx + gy, qX: q0 + gx + gy + sX, qY: q0 + gx + gy + sY, qmin: q0 - gx - gy - Math.max(sX, sY), lim: 1.3 * sadm }; };
+  let add = 0, S = sis(0); if (!sinSuelo) while (Math.max(S.qX, S.qY) > S.lim + 1e-9 && add < 0.6 - 1e-9) { add = r2(add + ACIM.paso); S = sis(add); }
+  for (const q of walls) { const w = q.w; q.b = Number.isFinite(q.b0) ? r2(q.b0 + add) : NaN; q.q = Number.isFinite(q.b) ? (q.wm + q.ws + ACIM.gCs * q.b * hc) / q.b : Infinity; q.dc = sadm > 0 ? q.q / sadm : Infinity; q.vol = Number.isFinite(q.b) ? Math.max(0, (q.b - w.tm) / 2) : 0; q.okVol = hc >= 2 * q.vol - 1e-9; q.okB = Number.isFinite(q.b) && q.b <= ACIM.bMax + 1e-9; q.ok = q.okB && q.q <= sadm + 1e-9; }
+  /* tipos: un tipo por ancho, del más angosto al más ancho */
+  const bs = [...new Set(walls.filter(q => Number.isFinite(q.b)).map(q => q.b))].sort((a, b) => a - b), tipos = bs.map((b, k) => ({ tipo: 'CC-' + (k + 1), b, walls: walls.filter(q => q.b === b), L: walls.filter(q => q.b === b).reduce((s, q) => s + q.w.L, 0) }));
+  for (const t of tipos) for (const q of t.walls) q.tipo = t.tipo;
+  const gov = walls.reduce((a, q) => (!a || q.dc > a.dc ? q : a), null), gv = walls.reduce((a, q) => (!a || q.vol > a.vol ? q : a), null);
+  /* cantidades para el metrado: el cimiento por el área real de la base (los cruces no se cuentan dos veces) */
+  const G = typeof albGeoBase === 'function' ? albGeoBase(R) : null, Lseg = G ? G.segs.reduce((s, l, i) => s + l.reduce((t, [a, e]) => t + (e - a), 0), 0) : walls.reduce((s, q) => s + q.w.L, 0), Aseg = G ? G.segs.reduce((s, l, i) => s + l.reduce((t, [a, e]) => t + (e - a) * R.W[i].tm, 0), 0) : walls.reduce((s, q) => s + q.w.L * q.w.tm, 0), Acol = G ? G.cols.reduce((s, c) => s + c.bx * c.by, 0) : 0;
+  const A = S.B.A, fpA = Math.max(0, (G ? (G.bb[2] - G.bb[0]) * (G.bb[3] - G.bb[1]) : R.Ap) - Aseg - Acol);
+  const out = { on: true, sinSuelo, sinSis, sadm: sadm / 10, sadmT: sadm, df, Df, hs, hc, net, walls, tipos, gov, gv, add, Mo, sis: S, okSis: !sinSuelo && Math.max(S.qX, S.qY) <= S.lim + 1e-9, okG: !sinSuelo && walls.every(q => q.ok), okVol: walls.every(q => q.okVol), levanta: S.qmin < -1e-9,
+    bMin: bs.length ? bs[0] : NaN, bMax: bs.length ? bs[bs.length - 1] : NaN, Ltot: walls.reduce((s, q) => s + q.w.L, 0),
+    cant: { exc: A * Df, vcc: A * hc, vsc: Aseg * hs, esc: 2 * hs * Lseg, rel: Math.max(0, A - Aseg - Acol) * (hs - ACIM.tFp), fp: fpA, Lseg } };
+  out.ok = out.okG && out.okSis;
+  ALB_CIM.set(R, out); return out;
+}
+/* planta de cimentación: las franjas del cimiento corrido con su tipo, los muros y las columnas de confinamiento */
+function drawAlbCim(R) {
+  const C = albCim(R), bb = C.sis.B.bb, W = 620, mL = 70, mT = 34, mR = 70, mB = 72, Lx = bb[2] - bb[0], Ly = bb[3] - bb[1], s = Math.min((W - mL - mR) / Lx, 470 / Ly), pw = Lx * s, ph = Ly * s, H = mT + ph + mB, x0 = mL + (W - mL - mR - pw) / 2, y0 = mT;
+  const X = x => x0 + (x - bb[0]) * s, Y = y => y0 + (bb[3] - y) * s; let g = '', lab = '';
+  for (const q of C.walls) { const w = q.w, b = Number.isFinite(q.b) ? q.b : ACIM.bMin, rx = w.X ? X(w.x - b / 2) : X(w.x - b / 2), ry = w.X ? Y(w.y + b / 2) : Y(w.y2 + b / 2), rw = (w.X ? w.L + b : b) * s, rh = (w.X ? b : w.L + b) * s;
+    g += S.rect(rx, ry, rw, rh, 'ccor' + (q.ok ? '' : ' bad'), S.tip(`${w.id}: cimiento ${q.tipo || ''} de ${nf(b, 2)} m · ${nf(q.wm, 1)} t/m · presión ${nf(q.q, 1)} de ${nf(C.sadmT, 1)} t/m²`)); }
+  const G = typeof albGeoBase === 'function' ? albGeoBase(R) : null;
+  for (const q of C.walls) { const w = q.w, t = Math.max(w.tm * s, 3); g += w.X ? S.rect(X(w.x), Y(w.y) - t / 2, w.L * s, t, 'mx') : S.rect(X(w.x) - t / 2, Y(w.y2), t, w.L * s, 'mx');
+    lab += w.X ? S.text(X(w.xc), Y(w.y - q.b / 2) + 11, `${w.id} · ${q.tipo || '—'}`, 'bt') : S.text(X(w.x + q.b / 2) + 4, Y(w.yc) + 3, `${w.id} · ${q.tipo || '—'}`, 'bt', 'start'); }
+  if (G) for (const c of G.cols) g += S.rect(X(c.x0), Y(c.y1), Math.max(c.bx * s, 4), Math.max(c.by * s, 4), 'colm');
+  g += lab + S.dimH(X(0), X(R.Lx), y0 + ph + 18, nf(R.Lx) + ' m', true) + S.dimV(Y(R.Ly), Y(0), x0 - 20, nf(R.Ly) + ' m');
+  const yf = H - 30, xa = 30; g += S.arrow(xa, yf + 12, xa + 24, yf + 12, 'ln', 4) + S.arrow(xa, yf + 12, xa, yf - 12, 'ln', 4) + S.text(xa + 30, yf + 15, 'X', 'bt', 'start') + S.text(xa, yf - 16, 'Y', 'bt') + S.scaleBar(xa + 62, yf + 2, s);
+  let lx_ = W - 14; for (const [c, t] of [['colm', 'Columna'], ['mx', 'Muro'], ['ccor', 'Cimiento corrido']]) { const w = t.length * 5.8; lx_ -= w; g += S.text(lx_, yf + 9, t, 'tk', 'start'); lx_ -= 16; g += S.rect(lx_, yf, 11, 11, c + ' lgsw'); lx_ -= 12; }
+  return S.svg(W, H, g, 'Planta de cimentación: cimientos corridos de los muros portantes', 'plan');
+}
+/* corte del cimiento de un muro: cimiento, sobrecimiento, muro y falso piso, con sus medidas */
+function drawAlbCimSec(R, q) {
+  const C = albCim(R), w = q.w, b = q.b, t = w.tm, W = 560, k = Math.min(260 / Math.max(b, 0.6), 200 / (C.Df + 0.5)), xc = 214, yN = 126, xb = xc - b * k / 2, yF = yN + C.Df * k, H = Math.round(yF + 46), yS = yN + C.hs * k, xr = xc + b * k / 2 + 22, lx = xr + 18; let g = '';
+  g += S.rect(xb - 62, yN + ACIM.tFp * k, xr - xb + 62, (C.Df - ACIM.tFp) * k + 24, 'soil');
+  g += S.rect(xb, yS, b * k, C.hc * k, 'conc') + S.rect(xc - t * k / 2, yN, t * k, C.hs * k, 'conc') + S.rect(xc - t * k / 2, yN - 0.45 * k, t * k, 0.45 * k, 'brick');
+  g += S.rect(xc + t * k / 2, yN, xr - xc - t * k / 2, ACIM.tFp * k, 'sol') + S.line(xb - 62, yN + ACIM.tFp * k, xc - t * k / 2, yN + ACIM.tFp * k, 'ln2');
+  g += S.dimH(xb, xb + b * k, yF + 20, `b = ${nf(b, 2)} m`, true) + S.dimV(yS, yF, xb - 20, nf(C.hc, 2)) + S.dimV(yN, yS, xb - 20, nf(C.hs, 2)) + S.dimV(yN, yF, xb - 50, `Df = ${nf(C.Df, 2)}`);
+  g += S.dimH(xc - t * k / 2, xc + t * k / 2, yN - 0.45 * k - 12, `t = ${nf(w.t, 0)} cm`);
+  g += S.text(xb - 68, yN + ACIM.tFp * k + 3, 'terreno', 'tk', 'end');
+  g += S.leader(xc + t * k / 2 - 2, yN - 0.25 * k, lx, yN - 0.36 * k, `Muro portante ${w.id}`) + S.leader(xr - 6, yN + ACIM.tFp * k / 2, lx, yN + 4, 'Falso piso de 10 cm · NPT ±0.00') + S.leader(xc + t * k / 2 - 2, yN + C.hs * k * 0.7, lx, Math.max(yN + 30, yN + C.hs * k * 0.7 + 4), 'Sobrecimiento de concreto simple') + S.leader(xc + b * k / 2 - 4, yS + C.hc * k * 0.55, lx, Math.max(yN + 58, yS + C.hc * k * 0.55 + 4), 'Cimiento corrido de concreto ciclópeo');
+  g += S.text(20, 18, `Cimiento ${q.tipo} · corte por el muro ${w.id}`, 'ttl', 'start') + S.text(W - 14, 18, 'medidas en metros', 'tk', 'end');
+  return S.svg(W, H, g, `Corte del cimiento corrido ${q.tipo} bajo el muro ${w.id}`, 'detail');
+}
+/* cuadros de la pestaña Cimentación (y del capítulo de la memoria) */
+function albCimOut(R) {
+  const C = albCim(R), S_ = C.sis, memo = ST.inMemo, st = q => (q.ok ? 'ok' : 'bad');
+  if (C.sinSuelo) return card('Cimiento corrido', `<p class="err">Con una presión admisible de ${nf(C.sadm, 2)} kg/cm² y el fondo a ${nf(C.Df, 2)} m, el peso del propio cimiento ya agota el suelo. Revise la presión admisible o la profundidad de cimentación.</p>`);
+  const filas = C.walls.map(q => [esc(q.id), q.w.d, nf(q.w.L, 2), nf(q.wm, 2), nf(q.bReq, 2), `<b>${nf(q.b, 2)}</b>`, nf(q.q, 1), pill(st(q), nf(q.dc, 2)), `${nf(q.vol * 100, 0)}${q.okVol ? '' : ' ⚠'}`, q.tipo]);
+  const tip = C.tipos.map(t => [`<b>${t.tipo}</b>`, `${nf(t.b, 2)} × ${nf(C.hc, 2)}`, t.walls.map(q => esc(q.id)).join(', '), nf(t.L, 1)]);
+  const gq = C.gov, gt = C.tipos.find(t => t.tipo === gq.tipo) || C.tipos[0], rep = C.tipos[C.tipos.length - 1].walls.reduce((a, q) => (!a || q.dc > a.dc ? q : a), null);
+  return card('Planta de cimentación', fig(drawAlbCim(R), `Cimiento corrido bajo cada muro portante, con su tipo. ${memo ? '' : 'Pase el cursor o toque una franja para leer su carga y su presión.'}`), { ref: 'E.050' })
+    + card('Cimiento corrido de cada muro', tbl(['Muro', 'Dir.', 'L (m)', 'Carga de servicio (t/m)', 'Ancho requerido (m)', 'Ancho b (m)', 'Presión (t/m²)', 'Presión / admisible', 'Volado (cm)', 'Tipo'], filas, 'num')
+      + kv([['Presión admisible', `${nf(C.sadm, 2)} kg/cm² = ${nf(C.sadmT, 1)} t/m²`, 'del estudio de suelos'], ['Fondo del cimiento', `−${nf(C.Df, 2)} m`, C.df < ACIM.dfMin ? 'se usó el mínimo de 0.80 m' : 'profundidad de cimentación'], ['Peralte del cimiento · sobrecimiento', `${nf(C.hc, 2)} m · ${nf(C.hs, 2)} m`], ['Muro que manda', `${esc(gq.id)}: ${nf(gq.wm, 2)} t/m → presión ${nf(gq.q, 1)} t/m²`, `${nf(gq.dc * 100, 0)} % de la admisible`]])
+      + `<p class="hint">Carga de servicio: carga muerta más carga viva de todos los pisos en la base del muro, entre su largo. A ella se suman el sobrecimiento y el cimiento (2.3 t/m³). El ancho se redondea a 10 cm, con un mínimo de 0.40 m.${C.add > 0 ? ` Todos los anchos se aumentaron ${nf(C.add * 100, 0)} cm para cumplir la presión con sismo.` : ''}${C.okVol ? '' : ' ⚠ En los muros marcados el volado pasa de la mitad del peralte: profundice la cimentación o use una zapata corrida armada.'}</p>`, { ref: 'E.050' })
+    + `<div class="g2">${card('Tipos de cimiento', tbl(['Tipo', 'Ancho × peralte (m)', 'Muros', 'Largo (m)'], tip) + fig(drawAlbCimSec(R, rep), `Corte del cimiento más ancho (${rep.tipo}). Los demás tipos solo cambian el ancho b.`))
+      + card('Presión con sismo, con todos los cimientos como una sola base', kv([['Área de la base', `${nf(S_.B.A, 1)} m²`], ['Carga total de servicio', `${nf(S_.N, 0)} t`, `muros ${nf(S_.Wm, 0)} + sobrecimientos ${nf(S_.Ws, 0)} + cimientos ${nf(S_.Wc, 0)}`], ['Presión media', `${nf(S_.q0, 1)} t/m²`], ['Momento de volteo en servicio', `${nf(C.Mo, 0)} t·m`, '0.8 × sismo de la E.030, al fondo del cimiento'], ['Presión máxima con sismo en X', `${nf(S_.qX, 1)} ≤ ${nf(S_.lim, 1)} t/m²`, S_.qX <= S_.lim + 1e-9 ? 'cumple' : 'no cumple'], ['Presión máxima con sismo en Y', `${nf(S_.qY, 1)} ≤ ${nf(S_.lim, 1)} t/m²`, S_.qY <= S_.lim + 1e-9 ? 'cumple' : 'no cumple'], ['Presión mínima', `${nf(S_.qmin, 1)} t/m²`, C.levanta ? 'hay levantamiento en un borde' : 'toda la base en compresión']])
+        + '<p class="hint">Los cimientos están unidos en los cruces de los muros, así que se revisan juntos como una base rígida: carga total entre el área, más el efecto del momento de volteo. Con sismo se admite 1.3 veces la presión admisible.</p>', { ref: 'E.050 · E.030' })}</div>`;
+}
+
 /* ===== v8.4 · Albañilería confinada: las piezas del modelo 3D de obra =====
    De los muros del análisis (R.W) salen las piezas que se dibujan y se pueden tocar:
    - columnas de confinamiento: las que pide cada muro (E.070), en sus extremos y cada 2h o 5 m; las que se tocan en esquinas y cruces se unen en una sola;
    - paños de ladrillo entre columnas, vigas soleras sobre cada muro y la losa de cada piso;
-   - cimiento corrido y sobrecimiento ESQUEMÁTICOS: la cimentación no forma parte del cálculo de albañilería (se dimensiona con el estudio de suelos, E.050),
-     así que se dibuja con medidas usuales y se dice que lo son.
-   El resultado se guarda por análisis (R): lo usan el modelo 3D (M3) y las fichas (F3). */
-const ALB_GEO = new WeakMap();
+   - cimiento corrido y sobrecimiento con las medidas que dimensiona albCim() (v8.6): el ancho de cada muro por su carga y la presión admisible.
+   El resultado se guarda por análisis (R): lo usan el modelo 3D (M3), las fichas (F3), la planta de cimentación y el metrado.
+   albGeoBase() da las columnas, los paños y el contorno (no depende de la cimentación); albGeo() le agrega las medidas del cimiento. */
+const ALB_GEO = new WeakMap(), ALB_GEO2 = new WeakMap();
 function albGeo(R) {
+  if (ALB_GEO2.has(R)) return ALB_GEO2.get(R);
+  const g = albGeoBase(R), c = albCim(R), bw = c.walls.map(q => (Number.isFinite(q.b) ? q.b : ACIM.bMin)), o = Object.assign({}, g, { cim: { Df: c.Df, hs: c.hs, hc: c.hc, b: Math.max(...bw), bMin: Math.min(...bw), bw } });
+  ALB_GEO2.set(R, o); return o;
+}
+function albGeoBase(R) {
   if (ALB_GEO.has(R)) return ALB_GEO.get(R);
   const W = R.W, raw = [], r5 = v => Math.round(v * 20) / 20;
   W.forEach((w, wi) => { const c = w.conf, nc = c ? c.Nc : 2, t = w.tm;
@@ -7979,12 +8099,11 @@ function albGeo(R) {
     for (const [a, b] of iv) { if (a - u > 0.03) out.push([u, Math.min(a, w.L)]); u = Math.max(u, b); } if (w.L - u > 0.03) out.push([u, w.L]); return out; });
   let x0 = 0, y0 = 0, x1 = R.Lx, y1 = R.Ly; for (const w of W) { const t = w.tm / 2; x0 = Math.min(x0, w.X ? w.x : w.x - t); x1 = Math.max(x1, w.X ? w.x2 : w.x + t); y0 = Math.min(y0, w.X ? w.y - t : w.y); y1 = Math.max(y1, w.X ? w.y + t : w.y2); }
   for (const c of cols) { x0 = Math.min(x0, c.x0); x1 = Math.max(x1, c.x1); y0 = Math.min(y0, c.y0); y1 = Math.max(y1, c.y1); }
-  const su = R.P.suelo || {}, Df = Math.max(0.8, Math.min(+su.df || 1, 1.2)), hs = 0.40, cim = { Df, hs, hc: Df - hs, b: r5(0.40 + 0.05 * R.n), esq: true };
-  const g = { cols, segs, bb: [x0, y0, x1, y1], cim, colOf: (wi, k) => { const q = raw.filter(p => p.wi === wi)[k]; return q ? cols.find(c => c.parts.includes(q)) : null; } };
+  const g = { cols, segs, bb: [x0, y0, x1, y1], colOf: (wi, k) => { const q = raw.filter(p => p.wi === wi)[k]; return q ? cols.find(c => c.parts.includes(q)) : null; } };
   ALB_GEO.set(R, g); return g;
 }
 /* cuántas columnas de confinamiento y cuántos metros de solera tiene el edificio (para los datos de cada etapa) */
-const albCuenta = R => { const g = albGeo(R); return { cols: g.cols.length, sol: R.W.reduce((a, w) => a + w.L, 0), muros: R.W.length }; };
+const albCuenta = R => { const g = albGeoBase(R); return { cols: g.cols.length, sol: R.W.reduce((a, w) => a + w.L, 0), muros: R.W.length }; };
 
 /* ===== v8.3 · Cisterna enterrada de concreto armado =====
    P.cist = { on, dot (dotación diaria, L/día), vol (capacidad útil, m³; 0 = la calcula con la dotación), hu (altura de agua, m), x, y (centro; vacío = automático) }.
@@ -8373,7 +8492,7 @@ const M3 = (() => {
     const fpOn = want('fp', -9), zt0 = fpOn ? -0.10 : 0, rect = c => [[c.x0, c.y0], [c.x1, c.y0], [c.x1, c.y1], [c.x0, c.y1]];
     const along = (w, a, e) => [w.X ? w.x + (a + e) / 2 : w.x, w.X ? w.y : w.y + (a + e) / 2, (e - a) / 2, w.tm / 2, w.X ? 1 : 0, w.X ? 0 : 1];
     /* cimentación: cimiento corrido bajo cada muro, sobrecimiento entre columnas y arranque de las columnas */
-    R.W.forEach((w, wi) => { ad({ t: 'acc', id: w.id }, 'cc', -9, () => { const q = along(w, -C.b / 2, w.L + C.b / 2); G.box(q[0], q[1], q[2], C.b / 2, q[4], q[5], -C.Df, -C.hs, MT.conc); });
+    R.W.forEach((w, wi) => { const bw = C.bw[wi]; ad({ t: 'acc', id: w.id }, 'cc', -9, () => { const q = along(w, -bw / 2, w.L + bw / 2); G.box(q[0], q[1], q[2], bw / 2, q[4], q[5], -C.Df, -C.hs, MT.conc); });
       for (const [a, e] of A.segs[wi]) ad({ t: 'asc', id: w.id }, 'sc', -9, () => { const q = along(w, a, e); G.box(q[0], q[1], q[2], q[3], q[4], q[5], -C.hs, zt0, MT.ciclo, { ntl: fpOn }); }); });
     for (const c of A.cols) ad({ t: 'ac', i: c.i }, 'ccf', -9, () => G.prism(rect(c), -C.hs, zt0, MT.conc, { ntl: fpOn }));
     ad({ t: 'afp' }, 'fp', -9, () => G.prism(foot, -0.10, 0, MT.conc, { top: MT.piso }));
@@ -8774,8 +8893,8 @@ void main(){
   }
   /* datos de cada etapa: dos cifras grandes y una línea, tomadas del proyecto */
   function factsAlb(R, st) {
-    const n = R.n, q = albCuenta(R), C = albGeo(R).cim, t = Math.max(...R.W.map(w => w.t)), kc = clamp(S.k | 0, 0, n - 1), pc = v => nf(v * 100, 2) + ' %';
-    if (st === 'cim') return [[`${nf(C.b, 2)} × ${nf(C.hc, 2)} m`, 'cimiento corrido · esquemático'], ['E.050', 'se dimensiona con el estudio de suelos'], 'El cimiento corrido y el sobrecimiento se dibujan con medidas usuales: la cimentación no forma parte del cálculo de albañilería.'];
+    const n = R.n, q = albCuenta(R), t = Math.max(...R.W.map(w => w.t)), kc = clamp(S.k | 0, 0, n - 1), pc = v => nf(v * 100, 2) + ' %';
+    if (st === 'cim') { const cc = albCim(R); return [[cc.bMin === cc.bMax ? `${nf(cc.bMax, 2)} m` : `${nf(cc.bMin, 2)} a ${nf(cc.bMax, 2)} m`, 'ancho del cimiento corrido'], [`${nf(cc.sadm, 2)} kg/cm²`, 'presión admisible del suelo'], `Cimiento corrido de concreto ciclópeo de ${nf(cc.hc, 2)} m de peralte, con el fondo a −${nf(cc.Df, 2)} m, y sobrecimiento de ${nf(cc.hs, 2)} m. El ancho de cada muro sale de su carga: está en la pestaña Cimentación.`]; }
     if (st === 'est') return [[`${q.cols} columna${q.cols === 1 ? '' : 's'}`, 'de confinamiento por piso'], [`${nf(t, 0)} × ${nf(R.tls * 100, 0)} cm`, 'viga solera'], 'Columnas en los extremos de cada muro y cada 2h o 5 m como máximo, y solera sobre todos los muros. Su sección y su acero están en Confinamientos.'];
     if (st === 'corte') return [[`${nf(R.tls * 100, 0)} cm`, 'losa'], [`Piso ${kc + 1}`, `altura ${nf(R.h, 2)} m`], `Muros portantes de ${[...new Set(R.W.map(w => w.t))].sort((a, b) => a - b).join(' y ')} cm con sus columnas de confinamiento.`];
     return [[`${n} piso${n === 1 ? '' : 's'}`, `${nf(R.hn, 2)} m de altura`], [`${nf(R.Lx, 1)} × ${nf(R.Ly, 1)} m`, 'planta'], `Albañilería confinada · ${q.muros} muros portantes · densidad de muros ${pc(R.dens.X.val)} en X y ${pc(R.dens.Y.val)} en Y`];
@@ -9022,7 +9141,10 @@ const F3 = (() => {
     as(r, { R }) { const w = R.W.find(q => q.id === r.id); if (!w || !w.conf) return null;
       return { go: ['', 'Ver el diseño de los confinamientos'], info: `<h4>Qué es</h4>${propRow([['Tipo', 'viga solera: amarra el muro por arriba, dentro del espesor de la losa'], ['Muro', esc(w.id)], ['Sección', `${nf(w.t, 0)} × ${nf(R.tls * 100, 0)} cm`], ['Largo', `${n2(w.L)} m`], ['Acero', esc(w.conf.solTxt)], ['Tracción de diseño', `${nf(w.conf.Ts, 1)} t`]])}` + note('Va sobre todos los muros portantes, en cada piso.') }; },
     al(r, { R }) { const L = R.levels[r.k]; return { info: `<h4>Qué es</h4>${propRow([['Tipo', 'losa de techo: actúa como diafragma rígido'], ['Espesor', `${nf(R.tls * 100, 0)} cm`], ['Área', `${nf(R.Ap, 1)} m²`], L ? ['Peso sísmico del nivel', `${nf(L.P, 1)} t`] : null])}` + note('Su espesor y su peso se cambian en Estructura y en Cargas. El diseño de la losa no forma parte del cálculo de albañilería.') }; },
-    acc(r, { R }) { const C = albGeo(R).cim; return { info: `<h4>Qué es</h4>${propRow([['Tipo', 'cimiento corrido de concreto ciclópeo, bajo todos los muros'], ['Medidas dibujadas', `${n2(C.b)} × ${n2(C.hc)} m · fondo a −${n2(C.Df)} m`], ['Sobrecimiento', `del ancho del muro × ${n2(C.hs)} m`]])}` + note('<b>Es esquemático.</b> La cimentación no forma parte del cálculo de albañilería: su ancho y su profundidad se definen con el estudio de mecánica de suelos (E.050).') }; },
+    acc(r, { R }) { const C = albCim(R), q = C.walls.find(x => x.id === r.id); if (!q || C.sinSuelo) return null;
+      return { edit: suelo(), go: ['cim', 'Ver la cimentación completa'], info: `<h4>Qué es</h4>${propRow([['Tipo', `cimiento corrido ${q.tipo} de concreto ciclópeo, bajo el muro ${esc(q.id)}`], ['Ancho × peralte', `${n2(q.b)} × ${n2(C.hc)} m · fondo a −${n2(C.Df)} m`], ['Sobrecimiento', `${nf(q.w.t, 0)} cm × ${n2(C.hs)} m`]])}`
+        + `<h4>Cómo quedó en el diseño</h4>${propRow([['Carga de servicio del muro', `${nf(q.wm, 2)} t/m`], ['Ancho que pide el suelo', `${n2(q.bReq)} m`], ['Presión sobre el suelo', `${nf(q.q, 1)} ≤ ${nf(C.sadmT, 1)} t/m² · ${okT(q.ok)}`], ['Volado', `${nf(q.vol * 100, 0)} cm ${q.okVol ? '≤' : '>'} la mitad del peralte${q.okVol ? '' : ' · <b class="bad">profundizar o armar</b>'}`], ['Con sismo (todos los cimientos)', `${nf(Math.max(C.sis.qX, C.sis.qY), 1)} ≤ ${nf(C.sis.lim, 1)} t/m² · ${okT(C.okSis)}`]])}`
+        + note('Su ancho sale de la carga del muro y de la presión admisible del suelo, con un mínimo de 0.40 m. Confirme la presión admisible con el estudio de mecánica de suelos (E.050).') }; },
     asc(r, c) { return FICHA.acc(r, c); },
     afp(r, { R }) { return { info: `<h4>Qué es</h4>${propRow([['Tipo', 'falso piso de concreto simple de 10 cm'], ['Área', `${nf(R.Ap, 1)} m²`]])}` + note('Se dibuja como referencia; no es estructural.') }; },
     techo(r, { R }) { const f = R.roof || {};
@@ -9040,7 +9162,7 @@ const F3 = (() => {
 { const p0 = propInfo; propInfo = () => (PROP.sel && PROP.sel.kind === 'x' ? F3.info() : p0()); }
 Object.assign(ACT, {
   /* de la ficha al diseño completo del elemento, con él ya elegido */
-  f3go: d => { const s = PROP.sel, r = s && s.ref, Dg = ST.Dg; if (r && r.t === 'aw') ST.sel.muro = r.id; else if (r && (r.t === 'as' || r.t === 'ac') && ST.R && ST.R.W) { const id = r.t === 'as' ? r.id : (albGeo(ST.R).cols[r.i] || { parts: [] }).parts.map(q => q.w.id)[0]; if (id) ST.sel.muro = id; } if (r && Dg) { if (r.t === 'zap') { const f = (Dg.foots || []).find(q => q.a === r.a); if (f) { ST.sel.fi = f.i; ST.sel.fj = f.j; } } else if (r.t === 'zapw') { const i = (Dg.wfoots || []).findIndex(q => q.a === r.a); if (i >= 0) ST.sel.wf = i; } } ST.sub = d.v; closeDlg(); goTab('diseno'); renderAll(); },
+  f3go: d => { const s = PROP.sel, r = s && s.ref, Dg = ST.Dg; if (d.v === 'cim' && ST.P.sistema === 'ALB') { closeDlg(); goTab('cimiento'); renderAll(); return; } if (r && r.t === 'aw') ST.sel.muro = r.id; else if (r && (r.t === 'as' || r.t === 'ac') && ST.R && ST.R.W) { const id = r.t === 'as' ? r.id : (albGeo(ST.R).cols[r.i] || { parts: [] }).parts.map(q => q.w.id)[0]; if (id) ST.sel.muro = id; } if (r && Dg) { if (r.t === 'zap') { const f = (Dg.foots || []).find(q => q.a === r.a); if (f) { ST.sel.fi = f.i; ST.sel.fj = f.j; } } else if (r.t === 'zapw') { const i = (Dg.wfoots || []).findIndex(q => q.a === r.a); if (i >= 0) ST.sel.wf = i; } } ST.sub = d.v; closeDlg(); goTab('diseno'); renderAll(); },
   cistauto: () => { if (ST.P.cist) { ST.P.cist.x = null; ST.P.cist.y = null; } recalc(); renderAll(); saveProject(); },
   f3tanque: d => { ST.P.arq = ST.P.arq || {}; if (d.v === 'auto') { ST.P.arq.tx = null; ST.P.arq.ty = null; } else ST.P.arq.tanque = tanqCap(d.v); if (!ST.P.arq.tanque) { closeDlg(); M3.select(null); } recalc(); renderAll(); saveProject(); if (APP.dlg === 'prop') renderDlg(); }
 });

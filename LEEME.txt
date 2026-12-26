@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.5
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.6
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,13 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.6
+- Albañilería confinada: el programa ya calcula la cimentación. Pestaña nueva «Cimentación» con el cimiento
+  corrido de cada muro: ancho por su carga de servicio y la presión admisible del suelo, tipos CC-1, CC-2…,
+  corte con medidas y revisión con sismo de todos los cimientos como una sola base (se ensanchan solos si hace falta).
+- Tres verificaciones nuevas (presión por gravedad, presión con sismo y volado sin refuerzo), lámina de
+  cimentación con planta, cortes y cuadro, capítulo en la memoria y el modelo 3D con las medidas calculadas.
 
 NOVEDADES DE LA VERSIÓN 8.5
 - El rótulo (membrete) de las láminas va con los colores de la marca: franja azul marino con letras blancas,
