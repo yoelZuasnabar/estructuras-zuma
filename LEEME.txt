@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.6
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.7
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,13 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.7
+- Albañilería confinada: pestaña nueva «Metrado y costo». Saca las cantidades del casco (zanjas, cimiento corrido,
+  sobrecimiento, falso piso, columnas de confinamiento, vigas soleras, losa y muros portantes), su costo, el resumen
+  por nivel, la planilla de acero y el archivo para Presupuestos ZUMA, donde todas las partidas se enlazan solas.
+- El acero de la losa va estimado (el programa no diseña la losa en albañilería) y la partida lo dice.
+- Los precios de referencia de los muros de ladrillo quedaron iguales a los de Presupuestos ZUMA.
 
 NOVEDADES DE LA VERSIÓN 8.6
 - Albañilería confinada: el programa ya calcula la cimentación. Pestaña nueva «Cimentación» con el cimiento
