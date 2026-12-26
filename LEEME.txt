@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.4
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.5
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,13 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.5
+- El rótulo (membrete) de las láminas va con los colores de la marca: franja azul marino con letras blancas,
+  etiquetas y filete dorados, el logo sobre blanco y el número de lámina sobre dorado. Sale así en pantalla,
+  en la descarga de cada lámina y en el PDF de planos.
+- En el estilo «En un solo tono» el rótulo no lleva fondo (ahorra tinta): líneas y letras en azul marino y
+  etiquetas en dorado. En el DXF, el rótulo va en azul y sus etiquetas en dorado, en capas propias.
 
 NOVEDADES DE LA VERSIÓN 8.4
 - Vistas 3D en la memoria: el capítulo de Estructuración lleva el edificio, la estructura, la cimentación y el acero

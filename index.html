@@ -961,6 +961,17 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
 .m3bx.s{fill:#b85c00;stroke:#fff}
 .prop .f3n{margin:10px 0 0;padding:9px 11px;border-left:3px solid var(--accent);background:var(--accent-bg);border-radius:0 6px 6px 0;font-size:.86rem;line-height:1.45}
 .prop .f3b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+/* v8.5 · rótulo de las láminas con los colores de la marca: azul marino y dorado del logo.
+   «A color» (cadw): franja azul con letras blancas, etiquetas doradas, logo sobre blanco y número de lámina sobre dorado.
+   «En un solo tono»: sin fondo; líneas y letras en azul marino (claras en tema oscuro) y etiquetas en dorado. */
+:root{--mk-n:#0f2241;--mk-gt:#8a6100}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mk-n:#dfe8f6;--mk-gt:#e2a72e}}
+:root[data-theme="dark"]{--mk-n:#dfe8f6;--mk-gt:#e2a72e}
+.dw .plrb,.dw .plrk{fill:none;stroke:none}.dw .plrg{fill:#e2a72e;stroke:none}.dw .pllg{fill:#fff;stroke:none}
+.dw .plf{stroke:var(--mk-n)}.dw .plf2{stroke:var(--mk-n);stroke-opacity:.4}
+.dw .plrl,.dw .plrl2{fill:var(--mk-gt)}.dw .plrv,.dw .plt,.dw .plk,.dw .plrn{fill:var(--mk-n)}
+.dw.cadw .plf{stroke:#0f2241}.dw.cadw .plrb{fill:#0f2241}.dw.cadw .plrk{fill:#e2a72e}.dw.cadw .plf2{stroke:#fff;stroke-opacity:.28}
+.dw.cadw .plrl{fill:#e2a72e}.dw.cadw .plrv,.dw.cadw .plt{fill:#fff}.dw.cadw .plrl2,.dw.cadw .plrn,.dw.cadw .plk{fill:#0f2241}
 
 </style>
 </head>
@@ -979,7 +990,7 @@ table.mniv thead th[colspan]{text-align:center;border-bottom:1px solid var(--lin
   <main id="main"><div id="form"></div><div id="out"></div></main>
   <aside id="rail" aria-label="Verificaciones"></aside>
 </div>
-<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.4 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
+<footer class="foot"><span id="lic-de"></span><span>ZUMA Ingenieros · Estructuras v8.5 · Autor: Ing. Yoel R. Zuasnabar M.</span><span>Herramienta de apoyo al diseño: los resultados deben ser validados por el ingeniero responsable.</span></footer>
 <div id="viewer" class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t" hidden><div class="vw-bar"><strong id="vw-t"></strong><div class="vw-btn"><button type="button" data-act="vzoom" data-v="-1" aria-label="Alejar">−</button><button type="button" data-act="vzoom" data-v="0">Ajustar</button><button type="button" data-act="vzoom" data-v="1" aria-label="Acercar">+</button><button type="button" data-act="vpng">Descargar PNG</button><button type="button" data-act="vclose" aria-label="Cerrar">✕</button></div></div><div class="vw-body" id="vw-b"></div></div>
 <nav class="bb" id="bb" aria-label="Pasos del cálculo"><button type="button" data-act="step" data-v="-1" id="bb-p"><b aria-hidden="true">‹</b><span></span></button><button type="button" data-act="dlg" data-v="chk" id="bb-st" class="bbs"></button><button type="button" data-act="menu" class="bbm" aria-haspopup="dialog"><b aria-hidden="true">☰</b><span>Menú</span></button><button type="button" data-act="step" data-v="1" id="bb-n"><span></span><b aria-hidden="true">›</b></button></nav>
 <button type="button" id="jump" class="jmp" data-act="jump" hidden></button>
@@ -6876,15 +6887,19 @@ function plCol(x, w, items, y = PL.top, yMax = PL.bot) { let g = ''; for (const 
 /* marco y rótulo */
 function plSheet(code, title, body, idx, total, sinEsc) {
   const P = ST.P, { x0, y0, x1, y1, yr } = PL, cw = [286, 420, 388, 196, 204, 118], xs = [x0]; cw.forEach(w => xs.push(xs[xs.length - 1] + w));
-  let g = S.rect(8, 8, PL.W - 16, PL.H - 16, 'plo') + body + (licDe() ? S.text(x0, PL.H - 12, 'Licencia de uso: ' + licDe(), 'pll', 'start') : '') + S.rect(x0, y0, x1 - x0, y1 - y0, 'plf') + S.line(x0, yr, x1, yr, 'plf');
+  /* v8.5 · rótulo con los colores de la marca: franja azul marino con letras blancas, etiquetas y filete dorados, el logo sobre blanco y el número de lámina sobre dorado.
+     En el estilo «En un solo tono» no lleva fondo (ahorra tinta): líneas y letras en azul marino con las etiquetas y el filete en dorado. Los fondos no van al DXF. */
+  let g = S.rect(8, 8, PL.W - 16, PL.H - 16, 'plo') + body + (licDe() ? S.text(x0, PL.H - 12, 'Licencia de uso: ' + licDe(), 'pll', 'start') : '')
+    + S.rect(x0, yr, x1 - x0, y1 - yr, 'plrb') + S.rect(xs[0], yr, cw[0], PL.rot, 'pllg') + S.rect(xs[5], yr, cw[5], PL.rot, 'plrk') + S.line(x0, yr, x1, yr, 'plf');
   for (let i = 1; i < cw.length; i++) g += S.line(xs[i], yr, xs[i], y1, 'plf2');
-  const lab = (i, y, t) => S.text(xs[i] + 10, yr + y, t, 'pll', 'start'), val = (i, y, t, cls, max) => S.text(xs[i] + 10, yr + y, plCut(t, max), 'plv ' + (cls || ''), 'start');
-  g += S.rect(xs[0] + 8, yr + 8, cw[0] - 16, PL.rot - 16, 'pllg') + `<image href="${LOGO_FULL}" x="${xs[0] + 18}" y="${yr + 13}" width="${cw[0] - 36}" height="${PL.rot - 26}" preserveAspectRatio="xMidYMid meet"/>`;
+  g += S.rect(x0, yr - 2.5, x1 - x0, 5, 'plrg') + S.rect(x0, y0, x1 - x0, y1 - y0, 'plf');
+  const lab = (i, y, t) => S.text(xs[i] + 10, yr + y, t, 'pll plrl', 'start'), val = (i, y, t, cls, max) => S.text(xs[i] + 10, yr + y, plCut(t, max), 'plv plrv ' + (cls || ''), 'start');
+  g += `<image href="${LOGO_FULL}" x="${xs[0] + 18}" y="${yr + 13}" width="${cw[0] - 36}" height="${PL.rot - 26}" preserveAspectRatio="xMidYMid meet"/>`;
   g += lab(1, 17, 'PROYECTO') + val(1, 34, P.proy.nombre || 'Proyecto sin nombre', 'b', 44) + lab(1, 53, 'UBICACIÓN') + val(1, 68, P.proy.ubic || '—', '', 52) + lab(1, 86, 'PROPIETARIO') + val(1, 100, P.proy.prop || '—', '', 52);
   const tl = plWrap(title.toUpperCase(), 27).slice(0, 2); g += lab(2, 17, 'PLANO'); tl.forEach((l, k) => { g += S.text(xs[2] + 10, yr + 42 + k * 22, l, 'plt', 'start'); }); g += lab(2, 86, 'ESPECIALIDAD') + val(2, 100, /^A-/.test(String(code)) && P.sistema === 'CA' ? 'Arquitectura · esquemática' : 'Estructuras · ' + (P.sistema === 'CA' ? 'concreto armado' : 'albañilería confinada'), '', 48);
   g += lab(3, 17, 'ESCALA') + val(3, 34, sinEsc ? 'Sin escala' : 'Gráfica (indicada)', 'b', 24) + lab(3, 53, 'FECHA') + val(3, 68, fechaPE(P.proy.fecha) || '—', '', 24) + lab(3, 86, 'FORMATO') + val(3, 100, 'A3 · 420 × 297 mm', '', 24);
   g += lab(4, 17, 'PROFESIONAL RESPONSABLE') + val(4, 34, P.proy.ing || '—', 'b', 26) + lab(4, 53, 'REGISTRO') + val(4, 68, P.proy.cip ? 'CIP N.° ' + P.proy.cip : 'CIP N.° ______', '', 26) + lab(4, 86, 'NORMAS') + val(4, 100, P.sistema === 'CA' ? 'E.020 E.030 E.050 E.060' : 'E.020 E.030 E.060 E.070', '', 26);
-  g += lab(5, 17, 'LÁMINA') + S.text(xs[5] + cw[5] / 2, yr + 66, code, 'plk') + S.text(xs[5] + cw[5] / 2, yr + 92, `${idx} de ${total}`, 'pll');
+  g += S.text(xs[5] + 10, yr + 17, 'LÁMINA', 'pll plrl2', 'start') + S.text(xs[5] + cw[5] / 2, yr + 66, code, 'plk') + S.text(xs[5] + cw[5] / 2, yr + 92, `${idx} de ${total}`, 'pll plrn');
   const est = typeof ST !== 'undefined' && ST.P && ST.P.planos ? ST.P.planos.estilo : 'cadw';
   return `<svg viewBox="0 0 ${PL.W} ${PL.H}" class="dw plano${est === 'std' ? '' : ' cadw'}" role="img" aria-label="${esc('Lámina ' + code + ' · ' + title)}" style="--vw:1300">${DEFS}${g}</svg>`;
 }
@@ -7591,10 +7606,10 @@ const EXP = (() => {
        ejes con línea de centro, acero y estribos con grosor, barras en corte como círculos llenos y columnas y placas con relleno en su propia capa. */
 /* v7.1 · colores elegidos para leerse sobre fondo BLANCO (el que usa el autor): fuera el amarillo, el verde claro, el celeste y el magenta.
        Se usan los tonos oscuros de la paleta de AutoCAD (terminados en 2 o 4), que también se distinguen sobre fondo negro. */
-    const LAY = [['EST-EJES', 8, 'CENTER'], ['EST-COTAS', 94], ['EST-COLUMNAS', 152], ['EST-PLACAS', 12], ['EST-VIGAS', 42], ['EST-LOSA', 8], ['EST-ZAPATAS', 132], ['EST-VIGAS-CIM', 192], ['EST-CIM-CORRIDO', 30], ['EST-CISTERNA', 150], ['EST-CONCRETO', 7], ['EST-ACERO', 1], ['EST-BASTONES', 32], ['EST-ESTRIBOS', 5], ['EST-CARGAS', 212], ['EST-TERRENO', 34], ['EST-RELLENO', 9], ['EST-LINEAS', 8], ['EST-TEXTO', 7], ['EST-TITULOS', 172], ['EST-CUADROS', 8], ['EST-ROTULO', 7], ['ARQ-EJES', 8, 'CENTER'], ['ARQ-MUROS', 7], ['ARQ-VANOS', 152], ['ARQ-MOBILIARIO', 8], ['ARQ-LOSAS', 9], ['ARQ-ESTRUCTURA', 5], ['ARQ-VOLUMEN', 8], ['ARQ-TEXTO', 7]], F = 0.25, f3 = v => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3);
-    const SKIP = /\b(hov|plot|band|pltz|zn0|zn1|zbad|soil|zconf|sb0|sb1|plth|bktx|aglint)\b/;
+    const LAY = [['EST-EJES', 8, 'CENTER'], ['EST-COTAS', 94], ['EST-COLUMNAS', 152], ['EST-PLACAS', 12], ['EST-VIGAS', 42], ['EST-LOSA', 8], ['EST-ZAPATAS', 132], ['EST-VIGAS-CIM', 192], ['EST-CIM-CORRIDO', 30], ['EST-CISTERNA', 150], ['EST-CONCRETO', 7], ['EST-ACERO', 1], ['EST-BASTONES', 32], ['EST-ESTRIBOS', 5], ['EST-CARGAS', 212], ['EST-TERRENO', 34], ['EST-RELLENO', 9], ['EST-LINEAS', 8], ['EST-TEXTO', 7], ['EST-TITULOS', 172], ['EST-CUADROS', 8], ['EST-ROTULO', 172], ['EST-ROTULO-ETIQUETAS', 42], ['ARQ-EJES', 8, 'CENTER'], ['ARQ-MUROS', 7], ['ARQ-VANOS', 152], ['ARQ-MOBILIARIO', 8], ['ARQ-LOSAS', 9], ['ARQ-ESTRUCTURA', 5], ['ARQ-VOLUMEN', 8], ['ARQ-TEXTO', 7]], F = 0.25, f3 = v => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3);
+    const SKIP = /\b(hov|plot|band|pltz|zn0|zn1|zbad|soil|zconf|sb0|sb1|plth|bktx|aglint|plrb|plrk|plrg|pllg)\b/;
     const layOf = (c, txt) => { const h = re => re.test(c);
-      if (txt) return h(/\brn\b|\bfrt\b/) ? 'EST-BASTONES' : h(/\brp\b/) ? 'EST-ACERO' : h(/\b(dimt|cutt)\b/) ? 'EST-COTAS' : h(/\bbubt\b/) ? 'EST-EJES' : h(/\b(plc|plh|ttl)\b/) ? 'EST-TITULOS' : h(/\b(pltd|pltht)\b/) ? 'EST-CUADROS' : h(/\b(pll|plv|plk|plt)\b/) ? 'EST-ROTULO' : h(/\b(lott|rett)\b/) ? 'EST-TERRENO' : h(/\btiet\b/) ? 'EST-VIGAS-CIM' : h(/\b(ambn|ambt)\b/) ? 'ARQ-TEXTO' : h(/\bvact\b/) ? 'EST-LOSA' : 'EST-TEXTO';
+      if (txt) return h(/\brn\b|\bfrt\b/) ? 'EST-BASTONES' : h(/\brp\b/) ? 'EST-ACERO' : h(/\b(dimt|cutt)\b/) ? 'EST-COTAS' : h(/\bbubt\b/) ? 'EST-EJES' : h(/\b(plc|plh|ttl)\b/) ? 'EST-TITULOS' : h(/\b(pltd|pltht)\b/) ? 'EST-CUADROS' : h(/\bplrl2?\b/) ? 'EST-ROTULO-ETIQUETAS' : h(/\b(pll|plv|plk|plt)\b/) ? 'EST-ROTULO' : h(/\b(lott|rett)\b/) ? 'EST-TERRENO' : h(/\btiet\b/) ? 'EST-VIGAS-CIM' : h(/\b(ambn|ambt)\b/) ? 'ARQ-TEXTO' : h(/\bvact\b/) ? 'EST-LOSA' : 'EST-TEXTO';
       return h(/\b(lot|lotf|agnd|ln2)\b/) ? 'EST-TERRENO' : h(/\b(rneg|rnegf|frb)\b/) ? 'EST-BASTONES' : h(/\b(rebar|bar|leadp|rpos|rposf)\b/) ? 'EST-ACERO' : h(/\b(stir\w*|stl|stv)\b/) ? 'EST-ESTRIBOS' : h(/\b(dim|dimk|dime|cutl|cutm|cuta|lvl|lead)\b/) ? 'EST-COTAS' : h(/\b(axis|bub|igrid)\b/) ? 'EST-EJES' : h(/\baaxis\b/) ? 'ARQ-EJES'
         : h(/\b(pltf|pltl)\b/) ? 'EST-CUADROS' : h(/\bplcu\b/) ? 'EST-TITULOS' : h(/\b(plo|plf|plf2|pll|plv|pllg|plk|plt)\b/) ? 'EST-ROTULO' : h(/\b(col|cc|ccl|colm|cmk)\b/) ? 'EST-COLUMNAS' : h(/\bwallp\b/) ? 'EST-PLACAS' : h(/\bbeam\b/) ? 'EST-VIGAS' : h(/\bccor\b/) ? 'EST-CIM-CORRIDO' : h(/\bcist\b/) ? 'EST-CISTERNA' : h(/\btie\b/) ? 'EST-VIGAS-CIM' : h(/\b(foot|sol)\b/) ? 'EST-ZAPATAS'
         : h(/\b(slab|vig|sdir|hole|vacx|vacz|vacp|ret|brick)\b/) ? 'EST-LOSA' : h(/\bconc\b/) ? 'EST-CONCRETO' : h(/\baconc\b/) ? 'ARQ-ESTRUCTURA' : h(/\b(awall|awcut|atab)\b/) ? 'ARQ-MUROS' : h(/\b(awin|aglass|adoor|adoorp|aframe|asill|aknob|aroll\w?|aenr|apool\d?)\b/) ? 'ARQ-VANOS' : h(/\b(amol|amob|aline)\b/) ? 'ARQ-MOBILIARIO' : h(/\b(aslab|afloor)\b/) ? 'ARQ-LOSAS' : h(/\b(prs|prsb)\b/) ? 'EST-CARGAS' : !c.trim() ? 'ARQ-VOLUMEN' : 'EST-LINEAS'; };
@@ -7687,7 +7702,7 @@ const EXP = (() => {
 
 /* ===== Aplicación: menú, «Mis proyectos», instalación, navegación táctil y uso sin conexión ===== */
 const APP = {
-  ver: '8.4', dlg: null, del: null, dp: null, sw: false,
+  ver: '8.5', dlg: null, del: null, dp: null, sw: false,
   pwa: !!document.querySelector('link[rel="manifest"]'),
   alone: () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
   ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
@@ -7892,6 +7907,7 @@ APP.checkUpdate = () => { if (!APP.pwa || !/^https?:$/.test(location.protocol) |
 APP.updateNow = async () => { toast('Buscando la versión nueva…'); try { const reg = APP.reg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if (reg) await reg.update(); } catch (e) { } const j = await APP.checkUpdate(); if (j && j.ver && !APP.newer(j.ver, APP.ver)) { toast(`Ya tiene la última versión: ${APP.ver}`); return; } try { saveProject(); } catch (e) { } setTimeout(() => location.reload(), 1800); };
 ACT.updnow = () => APP.updateNow();
 const NOVEDADES = [
+  ['8.5', 'Rótulo de las láminas con los colores de la marca', [['El membrete de cada lámina va en azul marino y dorado, los colores del logo: en pantalla, en la descarga de la lámina y en el PDF de planos. En «En un solo tono» no lleva fondo, para ahorrar tinta.', 'planos']]],
   ['8.4', 'Vistas 3D en la memoria y en los planos, y albañilería en 3D', [['La memoria lleva vistas 3D del modelo de obra: el edificio, la estructura, la cimentación y el acero del primer piso. Salen también en el PDF y en el Word.', 'memoria'], ['Lámina nueva «Vistas 3D del modelo» en Planos y en el PDF de planos.', 'planos'], ['Los proyectos de albañilería confinada ya tienen modelo 3D de obra: muros, columnas de confinamiento, soleras y losas, con sus etapas. Toque un elemento para ver sus datos.', 'estructura']]],
   ['8.3', 'Cisterna enterrada y tanque que se mueve', [['Cisterna de concreto armado: capacidad por la dotación diaria, medidas, ubicación entre las zapatas, diseño de muros, tapa y fondo, y metrado. Se activa en Estructura › Cisterna enterrada; su diseño está en Diseño › Cimentación.', 'estructura'], ['El tanque elevado se puede mover desde su ficha, y el programa revisa la losa bajo sus patas: si las viguetas no resisten, calcula las vigas chatas que hacen falta.', 'estructura']]],
   ['8.2', 'Tanque elevado con su peso, barandas y pasamanos', [['El tanque elevado se elige por capacidad (600, 1 100 o 2 500 L) y su peso lleno entra al cálculo: va a las vigas y al peso sísmico de la azotea, y aparece en Cargas › Cargas especiales por zona. Si ya lo había puesto a mano como carga especial, borre esa zona.', 'estructura'], ['Pasamanos de la escalera y barandas en balcones y vacíos: se dibujan en el modelo 3D y se metran por metro en Carpintería.', 'metrado']]],
