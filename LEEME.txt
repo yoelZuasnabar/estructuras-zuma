@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.2
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.3
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,15 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.3
+- Cisterna enterrada de concreto armado (Estructura › Cisterna enterrada): el programa calcula su capacidad
+  con la dotación diaria (3/4 de la dotación; el tanque elevado, 1/3), la dimensiona, la ubica entre las
+  zapatas, diseña muros, tapa y losa de fondo (empuje del relleno y del agua, presión sobre el suelo) y la
+  lleva a Diseño › Cimentación, a la planta y la lámina de cimentación, al DXF, al modelo 3D y al metrado.
+- Tanque elevado: ahora se puede mover (coordenadas de su centro, en su ficha) y el programa revisa la losa
+  bajo sus patas. Si las viguetas no resisten, calcula las dos vigas chatas que hacen falta.
+- La partida de baranda y pasamanos ya se enlaza sola en Presupuestos ZUMA 3.3.5.
 
 NOVEDADES DE LA VERSIÓN 8.2
 - Tanque elevado con su peso: se elige la capacidad (600, 1 100 o 2 500 litros) en el modelo 3D. El
