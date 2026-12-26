@@ -1,4 +1,4 @@
-ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.3
+ZUMA Ingenieros · Estructuras — aplicación instalable, versión 8.4
 ZUMA Ingenieros
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
@@ -22,6 +22,15 @@ index.html            la aplicación
 manifest.webmanifest  nombre, colores e íconos de instalación
 sw.js                 uso sin conexión y actualización de versiones
 icons/  fonts/  screenshots/
+
+NOVEDADES DE LA VERSIÓN 8.4
+- Vistas 3D en la memoria: el capítulo de Estructuración lleva el edificio, la estructura, la cimentación y el acero
+  del primer piso, tomados del modelo de obra. Salen también en el PDF y en el Word.
+- Lámina nueva «Vistas 3D del modelo», con las cuatro vistas, en la pestaña Planos y en el PDF de planos
+  (es una imagen: no va en el DXF).
+- Albañilería confinada con modelo 3D de obra: muros de ladrillo, columnas de confinamiento, vigas soleras y losas,
+  con las etapas Completo, Cimentación, Confinamientos y Piso en corte. Se toca cada elemento para ver sus datos.
+  La cimentación se dibuja esquemática: no forma parte del cálculo de albañilería.
 
 NOVEDADES DE LA VERSIÓN 8.3
 - Cisterna enterrada de concreto armado (Estructura › Cisterna enterrada): el programa calcula su capacidad
